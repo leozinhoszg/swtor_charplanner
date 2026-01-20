@@ -1,0 +1,3986 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/x-icon" href="saber.ico">
+    <title>SWTOR Character Manager</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Animations - Framer Motion style */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .animate-fadeInUp {
+            animation: fadeInUp 0.4s ease-out forwards;
+        }
+
+        .animate-fadeIn {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+
+        .animate-scaleIn {
+            animation: scaleIn 0.3s ease-out forwards;
+        }
+
+        .animate-slideInLeft {
+            animation: slideInLeft 0.3s ease-out forwards;
+        }
+
+        /* Staggered animations */
+        .stagger-1 { animation-delay: 0.05s; opacity: 0; }
+        .stagger-2 { animation-delay: 0.1s; opacity: 0; }
+        .stagger-3 { animation-delay: 0.15s; opacity: 0; }
+        .stagger-4 { animation-delay: 0.2s; opacity: 0; }
+        .stagger-5 { animation-delay: 0.25s; opacity: 0; }
+        .stagger-6 { animation-delay: 0.3s; opacity: 0; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #00050D;
+            color: #96D6F1;
+            min-height: 100vh;
+            padding: 0;
+            display: flex;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 300px;
+            min-width: 300px;
+            background: linear-gradient(180deg, #0a1929 0%, #00050D 100%);
+            border-right: 2px solid #1a4a6a;
+            height: 100vh;
+            overflow-y: auto;
+            position: sticky;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            padding: 12px 15px;
+            border-bottom: 2px solid #1a4a6a;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .sidebar-title {
+            color: #00bfff;
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        /* Navigation */
+        .nav-section {
+            padding: 10px;
+            border-bottom: 2px solid #1a4a6a;
+            flex-shrink: 0;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid #1a4a6a;
+            border-radius: 5px;
+            cursor: pointer;
+            color: #6AB6D2;
+            font-size: 12px;
+            transition: all 0.2s;
+            text-decoration: none;
+            margin-bottom: 6px;
+            width: 100%;
+        }
+
+        .nav-btn:hover {
+            background: rgba(0, 191, 255, 0.1);
+            border-color: #00bfff;
+        }
+
+        .nav-btn.active {
+            background: rgba(0, 191, 255, 0.2);
+            border-color: #00bfff;
+            color: #00bfff;
+        }
+
+        .nav-icon {
+            font-size: 16px;
+        }
+
+        /* Server Dropdown */
+        .server-dropdown-section {
+            padding: 10px;
+            border-bottom: 2px solid #1a4a6a;
+            flex-shrink: 0;
+        }
+
+        .server-dropdown {
+            width: 100%;
+            padding: 10px 12px;
+            background: #0a1929;
+            border: 2px solid #1a4a6a;
+            border-radius: 5px;
+            color: #fff;
+            font-size: 13px;
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%2300bfff'%3E%3Cpath d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+        }
+
+        .server-dropdown:focus {
+            outline: none;
+            border-color: #00bfff;
+        }
+
+        .server-dropdown option {
+            background: #0a1929;
+            color: #fff;
+        }
+
+        /* Faction Filter */
+        .faction-filter-section {
+            padding: 8px 10px;
+            border-bottom: 2px solid #1a4a6a;
+            flex-shrink: 0;
+        }
+
+        .faction-filter {
+            display: flex;
+            gap: 6px;
+        }
+
+        .faction-filter-btn {
+            flex: 1;
+            padding: 6px 8px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid #1a4a6a;
+            border-radius: 4px;
+            cursor: pointer;
+            color: #6AB6D2;
+            font-size: 11px;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .faction-filter-btn:hover {
+            background: rgba(0, 191, 255, 0.1);
+            border-color: #00bfff;
+        }
+
+        .faction-filter-btn.active {
+            background: rgba(0, 191, 255, 0.2);
+            border-color: #00bfff;
+            color: #00bfff;
+        }
+
+        .faction-filter-btn.empire.active {
+            background: rgba(231, 76, 60, 0.2);
+            border-color: #e74c3c;
+            color: #e74c3c;
+        }
+
+        .faction-filter-btn.republic.active {
+            background: rgba(52, 152, 219, 0.2);
+            border-color: #3498db;
+            color: #3498db;
+        }
+
+        .faction-filter-btn img {
+            width: 14px;
+            height: 14px;
+        }
+
+        /* Character List */
+        .character-list-section {
+            flex: 1;
+            overflow-y: auto;
+            border-bottom: 2px solid #1a4a6a;
+        }
+
+        .character-list-header {
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid #1a4a6a;
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
+
+        .character-list-title {
+            font-size: 11px;
+            color: #00bfff;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .character-count {
+            font-size: 11px;
+            color: #ffd700;
+            background: rgba(255, 215, 0, 0.2);
+            padding: 2px 8px;
+            border-radius: 3px;
+        }
+
+        .add-char-btn {
+            padding: 4px 10px;
+            background: rgba(76, 175, 80, 0.2);
+            border: 1px solid #4caf50;
+            border-radius: 3px;
+            color: #4caf50;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .add-char-btn:hover {
+            background: rgba(76, 175, 80, 0.3);
+        }
+
+        /* Backup Section */
+        .backup-section {
+            padding: 10px;
+            border-top: 2px solid #1a4a6a;
+            flex-shrink: 0;
+        }
+
+        .backup-section-title {
+            font-size: 10px;
+            color: #6AB6D2;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .backup-buttons {
+            display: flex;
+            gap: 6px;
+        }
+
+        .backup-btn {
+            flex: 1;
+            padding: 8px 10px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid #1a4a6a;
+            border-radius: 4px;
+            cursor: pointer;
+            color: #6AB6D2;
+            font-size: 11px;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .backup-btn:hover {
+            background: rgba(0, 191, 255, 0.1);
+            border-color: #00bfff;
+            color: #00bfff;
+        }
+
+        .backup-btn.export {
+            border-color: #4caf50;
+            color: #4caf50;
+        }
+
+        .backup-btn.export:hover {
+            background: rgba(76, 175, 80, 0.2);
+        }
+
+        .backup-btn.import {
+            border-color: #ff9800;
+            color: #ff9800;
+        }
+
+        .backup-btn.import:hover {
+            background: rgba(255, 152, 0, 0.2);
+        }
+
+        .backup-btn-icon {
+            font-size: 14px;
+        }
+
+        #importFileInput {
+            display: none;
+        }
+
+        /* Creator Credit */
+        .creator-credit {
+            padding: 10px;
+            border-top: 2px solid #1a4a6a;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .creator-credit-label {
+            font-size: 9px;
+            color: #6AB6D2;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            opacity: 0.7;
+        }
+
+        .creator-logo {
+            width: 80px;
+            height: auto;
+            opacity: 0.8;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+
+        .creator-logo:hover {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+
+        .discord-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 10px;
+            padding: 8px 12px;
+            background: rgba(88, 101, 242, 0.2);
+            border: 1px solid #5865F2;
+            border-radius: 6px;
+            text-decoration: none;
+            color: #96D6F1;
+            font-size: 12px;
+            transition: all 0.2s ease;
+        }
+
+        .discord-link:hover {
+            background: rgba(88, 101, 242, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(88, 101, 242, 0.3);
+        }
+
+        .discord-icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Gear Build Section */
+        .gear-build-summary {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .gear-stat-card {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid #1a4a6a;
+            border-radius: 6px;
+            padding: 12px 8px;
+            text-align: center;
+        }
+
+        .gear-stat-card .stat-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .gear-stat-card .stat-label {
+            font-size: 10px;
+            color: #6AB6D2;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        .gear-stat-card .stat-value.rating {
+            color: #ffd700;
+        }
+
+        .gear-stat-card.critical .stat-value {
+            color: #f44336;
+        }
+
+        .gear-stat-card.accuracy .stat-value {
+            color: #ffd700;
+        }
+
+        .gear-stat-card.alacrity .stat-value {
+            color: #4caf50;
+        }
+
+        .augment-distribution {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        .aug-count {
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .aug-count.critical {
+            color: #f44336;
+        }
+
+        .aug-count.accuracy {
+            color: #ffd700;
+        }
+
+        .aug-count.alacrity {
+            color: #4caf50;
+        }
+
+        .gear-tier-info {
+            text-align: center;
+            font-size: 11px;
+            color: #6AB6D2;
+            padding: 8px;
+            background: rgba(0, 191, 255, 0.1);
+            border-radius: 4px;
+        }
+
+        .open-calculator-btn {
+            padding: 6px 12px;
+            background: rgba(0, 191, 255, 0.2);
+            border: 1px solid #00bfff;
+            border-radius: 4px;
+            color: #00bfff;
+            font-size: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .open-calculator-btn:hover {
+            background: rgba(0, 191, 255, 0.3);
+            box-shadow: 0 0 8px rgba(0, 191, 255, 0.3);
+        }
+
+        .gear-build-empty {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .gear-build-empty-icon {
+            font-size: 36px;
+            opacity: 0.4;
+            margin-bottom: 10px;
+        }
+
+        .gear-build-empty-text {
+            font-size: 13px;
+            color: #6AB6D2;
+            margin-bottom: 5px;
+        }
+
+        .gear-build-empty-hint {
+            font-size: 11px;
+            color: #4a8aa8;
+        }
+
+        /* Guild Management Section */
+        .guild-management-section {
+            padding: 10px;
+            border-bottom: 2px solid #1a4a6a;
+        }
+
+        .guild-section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .guild-section-title {
+            font-size: 11px;
+            color: #6AB6D2;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .guild-add-btn {
+            padding: 4px 8px;
+            background: rgba(76, 175, 80, 0.2);
+            border: 1px solid #4caf50;
+            border-radius: 3px;
+            color: #4caf50;
+            font-size: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .guild-add-btn:hover {
+            background: rgba(76, 175, 80, 0.3);
+            box-shadow: 0 0 6px rgba(76, 175, 80, 0.3);
+        }
+
+        .guild-list {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+
+        .guild-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 6px 8px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid #1a4a6a;
+            border-radius: 4px;
+            font-size: 11px;
+        }
+
+        .guild-item:hover {
+            background: rgba(0, 191, 255, 0.1);
+        }
+
+        .guild-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .guild-name {
+            color: #96D6F1;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .guild-yield-badge {
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 9px;
+            font-weight: bold;
+            text-transform: uppercase;
+            flex-shrink: 0;
+        }
+
+        .guild-yield-badge.none {
+            background: rgba(128, 128, 128, 0.3);
+            color: #888;
+        }
+
+        .guild-yield-badge.small {
+            background: rgba(255, 193, 7, 0.3);
+            color: #ffc107;
+        }
+
+        .guild-yield-badge.medium {
+            background: rgba(255, 152, 0, 0.3);
+            color: #ff9800;
+        }
+
+        .guild-yield-badge.large {
+            background: rgba(76, 175, 80, 0.3);
+            color: #4caf50;
+        }
+
+        .guild-actions {
+            display: flex;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .guild-action-btn {
+            padding: 3px 6px;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 3px;
+            color: #6AB6D2;
+            font-size: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .guild-action-btn:hover {
+            background: rgba(0, 191, 255, 0.2);
+            border-color: #00bfff;
+        }
+
+        .guild-action-btn.delete:hover {
+            background: rgba(244, 67, 54, 0.2);
+            border-color: #f44336;
+            color: #f44336;
+        }
+
+        .guild-empty {
+            text-align: center;
+            padding: 12px;
+            color: #4a8aa8;
+            font-size: 11px;
+        }
+
+        /* Guild Modal */
+        .guild-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s;
+        }
+
+        .guild-modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .guild-modal {
+            background: linear-gradient(180deg, #0d2840 0%, #051525 100%);
+            border: 2px solid #1a4a6a;
+            border-radius: 8px;
+            padding: 20px;
+            width: 300px;
+            max-width: 90%;
+            transform: scale(0.9);
+            transition: transform 0.2s;
+        }
+
+        .guild-modal-overlay.active .guild-modal {
+            transform: scale(1);
+        }
+
+        .guild-modal-header {
+            font-size: 16px;
+            color: #96D6F1;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .guild-form-group {
+            margin-bottom: 12px;
+        }
+
+        .guild-form-label {
+            display: block;
+            font-size: 11px;
+            color: #6AB6D2;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .guild-form-input {
+            width: 100%;
+            padding: 8px 10px;
+            background: #0a1929;
+            border: 1px solid #1a4a6a;
+            border-radius: 4px;
+            color: #96D6F1;
+            font-size: 13px;
+            box-sizing: border-box;
+        }
+
+        .guild-form-input:focus {
+            outline: none;
+            border-color: #00bfff;
+        }
+
+        .guild-yield-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        .guild-yield-option {
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid #1a4a6a;
+            border-radius: 5px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .guild-yield-option:hover {
+            background: rgba(0, 191, 255, 0.1);
+        }
+
+        .guild-yield-option.selected {
+            border-color: #00bfff;
+            background: rgba(0, 191, 255, 0.2);
+        }
+
+        .guild-yield-option.selected.none { border-color: #888; }
+        .guild-yield-option.selected.small { border-color: #ffc107; }
+        .guild-yield-option.selected.medium { border-color: #ff9800; }
+        .guild-yield-option.selected.large { border-color: #4caf50; }
+
+        .guild-yield-label {
+            font-size: 12px;
+            font-weight: bold;
+            color: #96D6F1;
+        }
+
+        .guild-yield-value {
+            font-size: 10px;
+            color: #6AB6D2;
+            margin-top: 3px;
+        }
+
+        .guild-modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .guild-modal-btn {
+            flex: 1;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .guild-modal-btn.cancel {
+            background: rgba(128, 128, 128, 0.2);
+            border: 1px solid #666;
+            color: #888;
+        }
+
+        .guild-modal-btn.cancel:hover {
+            background: rgba(128, 128, 128, 0.3);
+        }
+
+        .guild-modal-btn.save {
+            background: rgba(0, 191, 255, 0.2);
+            border: 1px solid #00bfff;
+            color: #00bfff;
+        }
+
+        .guild-modal-btn.save:hover {
+            background: rgba(0, 191, 255, 0.3);
+            box-shadow: 0 0 10px rgba(0, 191, 255, 0.3);
+        }
+
+        /* Character Guild Selector */
+        .char-guild-selector {
+            width: 100%;
+            padding: 8px 10px;
+            background: #0a1929;
+            border: 1px solid #1a4a6a;
+            border-radius: 4px;
+            color: #96D6F1;
+            font-size: 12px;
+        }
+
+        .char-guild-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 10px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 4px;
+            margin-top: 8px;
+        }
+
+        .char-guild-name {
+            color: #96D6F1;
+            font-weight: 500;
+        }
+
+        .character-list {
+            padding: 6px;
+        }
+
+        .char-list-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 10px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid transparent;
+            border-left: 3px solid transparent;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.15s;
+            margin-bottom: 4px;
+        }
+
+        .char-list-item:hover {
+            background: rgba(0, 191, 255, 0.1);
+            border-color: #1a4a6a;
+        }
+
+        .char-list-item.selected {
+            background: rgba(0, 191, 255, 0.2);
+            border-color: #00bfff;
+            border-left-color: #00bfff;
+        }
+
+        .char-list-item.empire {
+            border-left-color: #e74c3c;
+        }
+
+        .char-list-item.republic {
+            border-left-color: #3498db;
+        }
+
+        .char-list-item.conquest-done {
+            background: rgba(76, 175, 80, 0.15);
+        }
+
+        .char-list-item.conquest-done.selected {
+            background: rgba(76, 175, 80, 0.25);
+        }
+
+        .char-list-faction {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        .char-list-faction img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .char-list-avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 3px;
+            background: #0a1929;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .char-list-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .char-list-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .char-list-name {
+            font-size: 12px;
+            font-weight: bold;
+            color: #fff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .char-list-class {
+            font-size: 10px;
+            color: #6AB6D2;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .char-list-conquest {
+            width: 16px;
+            height: 16px;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            flex-shrink: 0;
+        }
+
+        .char-list-conquest.done {
+            background: rgba(76, 175, 80, 0.3);
+            color: #4caf50;
+        }
+
+        .char-list-conquest.pending {
+            background: rgba(255, 152, 0, 0.2);
+            color: #ff9800;
+            opacity: 0.5;
+        }
+
+        /* Top Info Bar */
+        .top-info-bar {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 12px 20px;
+            background: linear-gradient(180deg, #0a1929 0%, #00050D 100%);
+            border-bottom: 2px solid #1a4a6a;
+            flex-wrap: wrap;
+        }
+
+        .top-info-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid #1a4a6a;
+            border-radius: 5px;
+        }
+
+        .top-info-label {
+            font-size: 10px;
+            color: #6AB6D2;
+            text-transform: uppercase;
+        }
+
+        .top-info-value {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .top-info-value.tech {
+            color: #00bfff;
+        }
+
+        .top-info-value.comms {
+            color: #ffd700;
+        }
+
+        .top-info-value.timer {
+            color: #ff9800;
+        }
+
+        .top-info-value.catalyst {
+            color: #ff6b35;
+        }
+
+        .top-info-value.fp1 {
+            color: #9c27b0;
+        }
+
+        .currency-icon {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+        }
+
+        /* Guilds Menu in Top Bar */
+        .guilds-menu {
+            position: relative;
+        }
+
+        .manage-guilds-btn {
+            padding: 6px 12px;
+            background: rgba(0, 191, 255, 0.15);
+            border: 1px solid #00bfff;
+            border-radius: 4px;
+            color: #00bfff;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .manage-guilds-btn:hover {
+            background: rgba(0, 191, 255, 0.25);
+        }
+
+        .manage-guilds-btn #guildCountBadge {
+            background: rgba(0, 191, 255, 0.3);
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+
+        .guilds-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 8px;
+            background: linear-gradient(180deg, #0d2840 0%, #051525 100%);
+            border: 2px solid #1a4a6a;
+            border-radius: 8px;
+            min-width: 280px;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.2s;
+        }
+
+        .guilds-dropdown.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .guilds-dropdown-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            border-bottom: 1px solid #1a4a6a;
+            font-size: 13px;
+            color: #96D6F1;
+        }
+
+        .guild-add-btn-mini {
+            padding: 4px 10px;
+            background: rgba(76, 175, 80, 0.2);
+            border: 1px solid #4caf50;
+            border-radius: 4px;
+            color: #4caf50;
+            font-size: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .guild-add-btn-mini:hover {
+            background: rgba(76, 175, 80, 0.3);
+        }
+
+        .guilds-dropdown-list {
+            max-height: 200px;
+            overflow-y: auto;
+            padding: 8px;
+        }
+
+        .guilds-dropdown-empty {
+            text-align: center;
+            padding: 20px;
+            color: #4a8aa8;
+            font-size: 11px;
+        }
+
+        .guilds-dropdown-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 10px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid #1a4a6a;
+            border-radius: 4px;
+            margin-bottom: 4px;
+        }
+
+        .guilds-dropdown-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .guilds-dropdown-item:hover {
+            background: rgba(0, 191, 255, 0.1);
+        }
+
+        .guilds-dropdown-item .guild-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .guilds-dropdown-item .guild-name {
+            font-size: 12px;
+            color: #96D6F1;
+        }
+
+        .guilds-dropdown-item .guild-yield-badge {
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 9px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            height: 100vh;
+        }
+
+        .main-content-body {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        /* Dashboard View (when no character selected) */
+        .dashboard {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .dashboard-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .dashboard-header h1 {
+            color: #00bfff;
+            font-size: 24px;
+            font-weight: normal;
+        }
+
+        .dashboard-subtitle {
+            color: #6AB6D2;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(180deg, #0a1929 0%, #00050D 100%);
+            border: 2px solid #1a4a6a;
+            border-radius: 8px;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .stat-card.highlight {
+            border-color: #00bfff;
+        }
+
+        .stat-icon {
+            width: 36px;
+            height: 36px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        .stat-content {
+            flex: 1;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .stat-value.tech {
+            color: #00bfff;
+        }
+
+        .stat-value.comms {
+            color: #ffd700;
+        }
+
+        .stat-value.conquest {
+            color: #4caf50;
+        }
+
+        .stat-value.catalyst {
+            color: #ff6b35;
+        }
+
+        .stat-value.fp1 {
+            color: #9c27b0;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: #6AB6D2;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: all 0.2s;
+        }
+
+        .action-btn.add {
+            background: linear-gradient(180deg, #1a5a3a 0%, #0a2a1a 100%);
+            border: 2px solid #4caf50;
+            color: #4caf50;
+        }
+
+        .action-btn.add:hover {
+            box-shadow: 0 0 10px rgba(76, 175, 80, 0.4);
+        }
+
+        .action-btn.reset {
+            background: linear-gradient(180deg, #5a3a1a 0%, #2a1a0a 100%);
+            border: 2px solid #ff9800;
+            color: #ff9800;
+        }
+
+        .action-btn.reset:hover {
+            box-shadow: 0 0 10px rgba(255, 152, 0, 0.4);
+        }
+
+        /* Conquest Progress Grid */
+        .conquest-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 8px;
+        }
+
+        .conquest-mini-card {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid #1a4a6a;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .conquest-mini-card:hover {
+            border-color: #00bfff;
+        }
+
+        .conquest-mini-card.done {
+            background: rgba(76, 175, 80, 0.2);
+            border-color: #4caf50;
+        }
+
+        .conquest-mini-card.empire {
+            border-left: 3px solid #e74c3c;
+        }
+
+        .conquest-mini-card.republic {
+            border-left: 3px solid #3498db;
+        }
+
+        .conquest-mini-faction {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        .conquest-mini-faction img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .conquest-mini-avatar {
+            width: 24px;
+            height: 24px;
+            border-radius: 3px;
+            background: #0a1929;
+            overflow: hidden;
+        }
+
+        .conquest-mini-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .conquest-mini-name {
+            flex: 1;
+            font-size: 11px;
+            color: #fff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .conquest-mini-check {
+            width: 18px;
+            height: 18px;
+            border: 1px solid #1a4a6a;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: #4caf50;
+            cursor: pointer;
+        }
+
+        .conquest-mini-check.done {
+            background: rgba(76, 175, 80, 0.3);
+            border-color: #4caf50;
+        }
+
+        /* Character Detail View */
+        .character-detail {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .detail-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            background: linear-gradient(180deg, #0a1929 0%, #00050D 100%);
+            border: 2px solid #1a4a6a;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .detail-header.empire {
+            border-left: 4px solid #e74c3c;
+        }
+
+        .detail-header.republic {
+            border-left: 4px solid #3498db;
+        }
+
+        .detail-faction-icon {
+            width: 48px;
+            height: 48px;
+        }
+
+        .detail-faction-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .detail-avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 6px;
+            border: 2px solid #1a4a6a;
+            background: #0a1929;
+            overflow: hidden;
+        }
+
+        .detail-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .detail-info {
+            flex: 1;
+        }
+
+        .detail-name {
+            font-size: 24px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .detail-meta {
+            font-size: 13px;
+            color: #6AB6D2;
+            margin-top: 4px;
+        }
+
+        .detail-header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex: 1;
+        }
+
+        .detail-crew-skills {
+            display: flex;
+            gap: 4px;
+            margin-top: 6px;
+            flex-wrap: wrap;
+        }
+
+        .crafting-tag-mini {
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 9px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid #1a4a6a;
+            color: #6AB6D2;
+        }
+
+        .crafting-tag-mini.crafting {
+            border-color: #9b59b6;
+            color: #9b59b6;
+        }
+
+        .crafting-tag-mini.mission {
+            border-color: #3498db;
+            color: #3498db;
+        }
+
+        .crafting-tag-mini.gathering {
+            border-color: #2ecc71;
+            color: #2ecc71;
+        }
+
+        .detail-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .detail-btn {
+            padding: 8px 16px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid #1a4a6a;
+            border-radius: 4px;
+            color: #6AB6D2;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.2s;
+        }
+
+        .detail-btn:hover {
+            border-color: #00bfff;
+            color: #00bfff;
+        }
+
+        .detail-btn.delete:hover {
+            border-color: #e74c3c;
+            color: #e74c3c;
+        }
+
+        /* Detail Sections */
+        .detail-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .detail-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .flex-1 {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .detail-section {
+            background: linear-gradient(180deg, #0a1929 0%, #00050D 100%);
+            border: 2px solid #1a4a6a;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .detail-section-header {
+            padding: 12px 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid #1a4a6a;
+            font-size: 12px;
+            font-weight: bold;
+            color: #00bfff;
+            text-transform: uppercase;
+        }
+
+        /* Collapsible section styles */
+        .detail-section.collapsible .detail-section-header {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            user-select: none;
+            transition: background 0.2s ease;
+        }
+
+        .detail-section.collapsible .detail-section-header:hover {
+            background: rgba(0, 191, 255, 0.1);
+        }
+
+        .collapse-icon {
+            font-size: 10px;
+            transition: transform 0.3s ease;
+            color: #6AB6D2;
+        }
+
+        .detail-section.collapsed .collapse-icon {
+            transform: rotate(-90deg);
+        }
+
+        .detail-section.collapsed .detail-section-header {
+            border-bottom-color: transparent;
+        }
+
+        .collapsible-content {
+            max-height: 1000px;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, opacity 0.3s ease-out, padding 0.3s ease-out;
+            opacity: 1;
+        }
+
+        .detail-section.collapsed .collapsible-content {
+            max-height: 0;
+            opacity: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+
+        .detail-section-body {
+            padding: 15px;
+        }
+
+        /* Combat Styles in Detail */
+        .combat-style-detail {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid #1a4a6a;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        .combat-style-detail:last-child {
+            margin-bottom: 0;
+        }
+
+        .combat-style-detail.primary {
+            border-color: #00bfff;
+        }
+
+        .combat-style-detail-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 4px;
+            background: #0a1929;
+            overflow: hidden;
+        }
+
+        .combat-style-detail-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .combat-style-detail-info {
+            flex: 1;
+        }
+
+        .combat-style-detail-name {
+            font-size: 14px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .combat-style-detail-spec {
+            font-size: 11px;
+            color: #6AB6D2;
+        }
+
+        .combat-style-detail-badge {
+            font-size: 9px;
+            padding: 3px 8px;
+            border-radius: 3px;
+            text-transform: uppercase;
+        }
+
+        .combat-style-detail-badge.primary {
+            background: rgba(0, 191, 255, 0.2);
+            color: #00bfff;
+        }
+
+        .combat-style-detail-badge.secondary {
+            background: rgba(106, 182, 210, 0.2);
+            color: #6AB6D2;
+        }
+
+        /* Conquest Detail */
+        .conquest-detail {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid #1a4a6a;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .conquest-detail:hover {
+            border-color: #00bfff;
+        }
+
+        .conquest-detail.done {
+            background: rgba(76, 175, 80, 0.2);
+            border-color: #4caf50;
+        }
+
+        .conquest-detail-checkbox {
+            width: 24px;
+            height: 24px;
+            accent-color: #4caf50;
+            cursor: pointer;
+        }
+
+        .conquest-detail-info {
+            flex: 1;
+        }
+
+        .conquest-detail-title {
+            font-size: 14px;
+            color: #fff;
+        }
+
+        .conquest-detail-rewards {
+            font-size: 11px;
+            color: #6AB6D2;
+            margin-top: 4px;
+        }
+
+        .conquest-detail-rewards .tech {
+            color: #00bfff;
+        }
+
+        .conquest-detail-rewards .comms {
+            color: #ffd700;
+        }
+
+        .conquest-guild-info {
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .conquest-guild-info .guild-badge {
+            padding: 3px 8px;
+            background: rgba(0, 191, 255, 0.2);
+            border: 1px solid #00bfff;
+            border-radius: 4px;
+            font-size: 11px;
+            color: #00bfff;
+        }
+
+        .conquest-guild-info .guild-yield-info {
+            font-size: 10px;
+            color: #4caf50;
+        }
+
+        .conquest-guild-info .no-guild {
+            font-size: 10px;
+            color: #666;
+            font-style: italic;
+        }
+
+        .conquest-guild-selector {
+            margin-bottom: 10px;
+        }
+
+        .conquest-guild-selector label {
+            display: block;
+            font-size: 10px;
+            color: #6AB6D2;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .conquest-guild-select {
+            width: 100%;
+            padding: 8px 10px;
+            background: #0a1929;
+            border: 1px solid #1a4a6a;
+            border-radius: 4px;
+            color: #96D6F1;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .conquest-guild-select:focus {
+            outline: none;
+            border-color: #00bfff;
+        }
+
+        /* Crafting Tags */
+        .crafting-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .crafting-tag {
+            padding: 5px 12px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid #1a4a6a;
+            border-radius: 4px;
+            font-size: 11px;
+            color: #96D6F1;
+        }
+
+        .crafting-tag.crew-skill {
+            border-color: #9c27b0;
+            color: #ce93d8;
+        }
+
+        .crafting-tag.gathering {
+            border-color: #4caf50;
+            color: #81c784;
+        }
+
+        .crafting-tag.mission {
+            border-color: #2196f3;
+            color: #64b5f6;
+        }
+
+        /* Operations Grid */
+        .operations-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 6px;
+        }
+
+        .operation-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid #0a2a3a;
+            border-radius: 4px;
+        }
+
+        .operation-name {
+            flex: 1;
+            font-size: 12px;
+            color: #96D6F1;
+        }
+
+        .operation-checks {
+            display: flex;
+            gap: 4px;
+        }
+
+        .op-check {
+            min-width: 36px;
+            height: 28px;
+            padding: 0 6px;
+            border: 1px solid #1a4a6a;
+            border-radius: 4px;
+            background: rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            font-size: 10px;
+            color: #6AB6D2;
+            transition: all 0.2s;
+            user-select: none;
+        }
+
+        .op-check:hover {
+            border-color: #00bfff;
+        }
+
+        .op-check.has-count {
+            background: rgba(76, 175, 80, 0.3);
+            border-color: #4caf50;
+            color: #4caf50;
+        }
+
+        .op-check.maxed {
+            background: rgba(76, 175, 80, 0.5);
+        }
+
+        .op-check.sm { border-color: #4caf50; }
+        .op-check.hm { border-color: #ff9800; }
+        .op-check.nim { border-color: #f44336; }
+
+        .op-check.sm.has-count { background: rgba(76, 175, 80, 0.4); color: #4caf50; }
+        .op-check.hm.has-count { background: rgba(255, 152, 0, 0.4); color: #ff9800; }
+        .op-check.nim.has-count { background: rgba(244, 67, 54, 0.4); color: #f44336; }
+
+        .op-check.mission { border-color: #9c27b0; }
+        .op-check.mission.has-count { background: rgba(156, 39, 176, 0.4); color: #ce93d8; }
+
+        .op-count {
+            font-weight: bold;
+            font-size: 11px;
+        }
+
+        .op-max {
+            font-size: 9px;
+            opacity: 0.7;
+        }
+
+        .mission-reward-hint {
+            font-size: 9px;
+            color: #6AB6D2;
+            opacity: 0.7;
+            margin-left: auto;
+            margin-right: 10px;
+        }
+
+        /* Empty States */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #6AB6D2;
+        }
+
+        .empty-state-icon {
+            font-size: 48px;
+            opacity: 0.3;
+            margin-bottom: 15px;
+        }
+
+        .empty-state-text {
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .empty-state-hint {
+            font-size: 11px;
+            color: #4a8aa8;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: linear-gradient(180deg, #0a1929 0%, #00050D 100%);
+            border: 2px solid #1a4a6a;
+            border-radius: 8px;
+            width: 500px;
+            max-width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            padding: 15px;
+            border-bottom: 2px solid #1a4a6a;
+            color: #00bfff;
+            font-size: 14px;
+            font-weight: bold;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .modal-body {
+            padding: 15px;
+        }
+
+        .modal-row {
+            margin-bottom: 12px;
+        }
+
+        .modal-row label {
+            display: block;
+            font-size: 11px;
+            color: #6AB6D2;
+            margin-bottom: 4px;
+        }
+
+        .modal-input {
+            width: 100%;
+            padding: 8px 10px;
+            background: #0a1929;
+            border: 1px solid #1a4a6a;
+            color: #96D6F1;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .modal-input:focus {
+            outline: none;
+            border-color: #00bfff;
+        }
+
+        .modal-select {
+            width: 100%;
+            padding: 8px 10px;
+            background: #0a1929;
+            border: 1px solid #1a4a6a;
+            color: #96D6F1;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .modal-footer {
+            padding: 12px 15px;
+            border-top: 1px solid #1a4a6a;
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        .modal-btn {
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .modal-btn-cancel {
+            background: transparent;
+            border: 1px solid #6AB6D2;
+            color: #6AB6D2;
+        }
+
+        .modal-btn-cancel:hover {
+            background: rgba(106, 182, 210, 0.1);
+        }
+
+        .modal-btn-save {
+            background: linear-gradient(180deg, #1a5a8a 0%, #0a2a4a 100%);
+            border: 2px solid #00bfff;
+            color: #00bfff;
+        }
+
+        .modal-btn-save:hover {
+            box-shadow: 0 0 10px rgba(0, 191, 255, 0.4);
+        }
+
+        /* Combat Style Section in Modal */
+        .combat-style-section {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid #1a4a6a;
+            border-radius: 5px;
+            padding: 10px;
+            margin-bottom: 12px;
+        }
+
+        .combat-style-header {
+            font-size: 11px;
+            font-weight: bold;
+            color: #00bfff;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #1a4a6a;
+        }
+
+        .combat-style-section .modal-row {
+            margin-bottom: 8px;
+        }
+
+        .combat-style-section .modal-row:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Crafting Selection in Modal */
+        .crafting-selection {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .crafting-column {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid #1a3a4a;
+            border-radius: 4px;
+            padding: 8px;
+        }
+
+        .crafting-column-title {
+            font-size: 9px;
+            color: #00bfff;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .crafting-option {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px;
+            cursor: pointer;
+            border-radius: 3px;
+            transition: all 0.2s;
+        }
+
+        .crafting-option:hover {
+            background: rgba(0, 191, 255, 0.1);
+        }
+
+        .crafting-option input[type="checkbox"] {
+            accent-color: #00bfff;
+            width: 12px;
+            height: 12px;
+        }
+
+        .crafting-option label {
+            font-size: 10px;
+            color: #96D6F1;
+            cursor: pointer;
+        }
+
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: none;
+            position: fixed;
+            top: 8px;
+            left: 8px;
+            z-index: 1001;
+            background: linear-gradient(180deg, #0a1929 0%, #00050D 100%);
+            border: 1px solid #1a4a6a;
+            border-radius: 5px;
+            padding: 6px 10px;
+            cursor: pointer;
+            color: #6AB6D2;
+            font-size: 16px;
+            width: 36px;
+            height: 36px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Sidebar Overlay for Mobile */
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 999;
+        }
+
+        .sidebar-overlay.active {
+            display: block;
+        }
+
+        .sidebar-close-btn {
+            display: none;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            color: #e74c3c;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 900px) {
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            .sidebar-close-btn {
+                display: block;
+            }
+
+            .sidebar {
+                position: fixed;
+                left: -320px;
+                top: 0;
+                height: 100vh;
+                z-index: 1000;
+                transition: left 0.3s ease;
+            }
+
+            .sidebar.open {
+                left: 0;
+            }
+
+            body {
+                display: block;
+            }
+
+            .main-content {
+                padding: 50px 10px 10px 10px;
+                height: auto;
+            }
+
+            .detail-row {
+                flex-direction: column;
+            }
+
+            .detail-header-left {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .detail-crew-skills {
+                justify-content: center;
+            }
+
+            .crafting-selection {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .detail-actions {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile Menu Button -->
+    <button class="mobile-menu-btn" onclick="toggleMobileSidebar()">&#9776;</button>
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" onclick="closeMobileSidebar()"></div>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <button class="sidebar-close-btn" onclick="closeMobileSidebar()">&#10005;</button>
+        <div class="sidebar-header">
+            <div class="sidebar-title">Character Manager</div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-section">
+            <a href="index.html" class="nav-btn">
+                <span class="nav-icon">&#128736;</span>
+                <span>Augment Calculator</span>
+            </a>
+            <a href="characters.html" class="nav-btn active">
+                <span class="nav-icon">&#128100;</span>
+                <span>Character Manager</span>
+            </a>
+        </div>
+
+        <!-- Server Dropdown -->
+        <div class="server-dropdown-section">
+            <select id="serverDropdown" class="server-dropdown" onchange="selectServer(this.value)">
+                <!-- Populated by JS -->
+            </select>
+        </div>
+
+        <!-- Faction Filter -->
+        <div class="faction-filter-section">
+            <div class="faction-filter">
+                <button class="faction-filter-btn active" onclick="setFactionFilter('all')" id="filterAll">All</button>
+                <button class="faction-filter-btn empire" onclick="setFactionFilter('empire')" id="filterEmpire">
+                    <img src="classes/IMP.png" alt="Empire">
+                    Empire
+                </button>
+                <button class="faction-filter-btn republic" onclick="setFactionFilter('republic')" id="filterRepublic">
+                    <img src="classes/PUB.png" alt="Republic">
+                    Republic
+                </button>
+            </div>
+        </div>
+
+        <!-- Guild Management -->
+        <div class="guild-management-section">
+            <div class="guild-section-header">
+                <span class="guild-section-title">Guilds</span>
+                <button class="guild-add-btn" onclick="showGuildModal()">+ Add</button>
+            </div>
+            <div class="guild-list" id="guildList">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <!-- Character List -->
+        <div class="character-list-section">
+            <div class="character-list-header">
+                <span class="character-list-title">Characters</span>
+                <span class="character-count" id="charCount">0</span>
+                <button class="add-char-btn" onclick="showAddCharacterModal()">+ Add</button>
+            </div>
+            <div class="character-list" id="characterList">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <!-- Backup Section -->
+        <div class="backup-section">
+            <div class="backup-section-title">Backup Data</div>
+            <div class="backup-buttons">
+                <button class="backup-btn export" onclick="exportData()">
+                    <span class="backup-btn-icon">&#8681;</span>
+                    Export
+                </button>
+                <button class="backup-btn import" onclick="document.getElementById('importFileInput').click()">
+                    <span class="backup-btn-icon">&#8679;</span>
+                    Import
+                </button>
+                <input type="file" id="importFileInput" accept=".json" onchange="importData(event)">
+            </div>
+        </div>
+
+        <!-- Creator Credit -->
+        <div class="creator-credit">
+            <div class="creator-credit-label">Created by</div>
+            <img src="the_mentor_logo.png" alt="The Mentor" class="creator-logo">
+            <a href="https://discord.gg/UQ4EzPFVDa" target="_blank" class="discord-link">
+                <img src="discord.png" alt="Discord" class="discord-icon">
+                Join Discord
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Info Bar -->
+        <div class="top-info-bar">
+            <div class="top-info-item">
+                <span class="top-info-label">Weekly Reset</span>
+                <span class="top-info-value timer" id="resetTimer">--</span>
+            </div>
+            <div class="top-info-item">
+                <img src="currencies/tech_fragments.png" alt="Tech Fragments" class="currency-icon">
+                <span class="top-info-value tech" id="totalTechFragments">0</span>
+            </div>
+            <div class="top-info-item">
+                <img src="currencies/conquest_commendation.png" alt="Conquest Comms" class="currency-icon">
+                <span class="top-info-value comms" id="totalConquestComms">0</span>
+            </div>
+            <div class="top-info-item">
+                <img src="currencies/op_1_catalyst.png" alt="OP-1 Catalyst" class="currency-icon">
+                <span class="top-info-value catalyst" id="totalCatalysts">0</span>
+            </div>
+            <div class="top-info-item">
+                <img src="currencies/fp_1_stabilizer.png" alt="FP-1 Stabilizer" class="currency-icon">
+                <span class="top-info-value fp1" id="totalFP1">0</span>
+            </div>
+            <div class="top-info-item guilds-menu">
+                <span class="top-info-label">Guilds</span>
+                <button class="manage-guilds-btn" onclick="toggleGuildsDropdown()">
+                    <span id="guildCountBadge">0</span> Manage
+                </button>
+                <div class="guilds-dropdown" id="guildsDropdown">
+                    <div class="guilds-dropdown-header">
+                        <span>Your Guilds</span>
+                        <button class="guild-add-btn-mini" onclick="showGuildModal()">+ Add</button>
+                    </div>
+                    <div class="guilds-dropdown-list" id="guildsDropdownList">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Body -->
+        <div class="main-content-body">
+        <!-- Dashboard View (shown when no character selected) -->
+        <div id="dashboardView" class="dashboard">
+            <div class="dashboard-header">
+                <h1>SWTOR Character Manager</h1>
+                <div class="dashboard-subtitle" id="dashboardSubtitle">Select a character to view details</div>
+            </div>
+
+            <div class="dashboard-stats" id="dashboardStats">
+                <!-- Stats populated by JS -->
+            </div>
+
+            <div class="quick-actions">
+                <button class="action-btn add" onclick="showAddCharacterModal()">
+                    <span>+</span>
+                    <span>Add Character</span>
+                </button>
+                <button class="action-btn reset" onclick="resetWeekly()">
+                    <span>&#8635;</span>
+                    <span>Reset Weekly</span>
+                </button>
+            </div>
+
+            <div class="detail-section">
+                <div class="detail-section-header">Quick Conquest Tracker</div>
+                <div class="detail-section-body">
+                    <div class="conquest-grid" id="conquestGrid">
+                        <!-- Quick conquest cards populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Character Detail View (shown when character selected) -->
+        <div id="characterDetailView" class="character-detail" style="display: none;">
+            <!-- Populated by JS -->
+        </div>
+        </div><!-- end main-content-body -->
+    </div>
+
+    <!-- Add/Edit Character Modal -->
+    <div id="characterModal" class="modal-overlay" style="display:none;">
+        <div class="modal-content">
+            <div class="modal-header" id="modalTitle">Add Character</div>
+            <div class="modal-body">
+                <div class="modal-row">
+                    <label>Server</label>
+                    <select id="charServer" class="modal-select">
+                        <!-- Servers populated by JS -->
+                    </select>
+                </div>
+                <div class="modal-row">
+                    <label>Character Name</label>
+                    <input type="text" id="charName" class="modal-input" placeholder="Enter character name...">
+                </div>
+                <div class="modal-row">
+                    <label>Level</label>
+                    <input type="number" id="charLevel" class="modal-input" placeholder="80" min="1" max="80" value="80">
+                </div>
+                <div class="modal-row">
+                    <label>Origin (determines faction visuals)</label>
+                    <select id="charFaction" class="modal-select">
+                        <option value="empire">Empire</option>
+                        <option value="republic">Republic</option>
+                    </select>
+                </div>
+
+                <!-- Combat Style 1 -->
+                <div class="combat-style-section">
+                    <div class="combat-style-header">Combat Style 1 (Primary)</div>
+                    <div class="modal-row">
+                        <label>Class</label>
+                        <select id="charClass1" class="modal-select" onchange="updateSpecOptions(1)">
+                            <option value="">-- Select Class --</option>
+                        </select>
+                    </div>
+                    <div class="modal-row">
+                        <label>Discipline</label>
+                        <select id="charSpec1" class="modal-select">
+                            <option value="">-- Select Discipline --</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Combat Style 2 -->
+                <div class="combat-style-section">
+                    <div class="combat-style-header">Combat Style 2 (Secondary)</div>
+                    <div class="modal-row">
+                        <label>Class</label>
+                        <select id="charClass2" class="modal-select" onchange="updateSpecOptions(2)">
+                            <option value="">-- None --</option>
+                        </select>
+                    </div>
+                    <div class="modal-row">
+                        <label>Discipline</label>
+                        <select id="charSpec2" class="modal-select">
+                            <option value="">-- Select Discipline --</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="modal-row">
+                    <label>Crew Skills</label>
+                    <div class="crafting-selection">
+                        <div class="crafting-column">
+                            <div class="crafting-column-title">Crafting</div>
+                            <div class="crafting-option">
+                                <input type="checkbox" id="craft_armormech" value="Armormech">
+                                <label for="craft_armormech">Armormech</label>
+                            </div>
+                            <div class="crafting-option">
+                                <input type="checkbox" id="craft_armstech" value="Armstech">
+                                <label for="craft_armstech">Armstech</label>
+                            </div>
+                            <div class="crafting-option">
+                                <input type="checkbox" id="craft_artifice" value="Artifice">
+                                <label for="craft_artifice">Artifice</label>
+                            </div>
+                            <div class="crafting-option">
+                                <input type="checkbox" id="craft_biochem" value="Biochem">
+                                <label for="craft_biochem">Biochem</label>
+                            </div>
+                            <div class="crafting-option">
+                                <input type="checkbox" id="craft_cybertech" value="Cybertech">
+                                <label for="craft_cybertech">Cybertech</label>
+                            </div>
+                            <div class="crafting-option">
+                                <input type="checkbox" id="craft_synthweaving" value="Synthweaving">
+                                <label for="craft_synthweaving">Synthweaving</label>
+                            </div>
+                        </div>
+                        <div class="crafting-column">
+                            <div class="crafting-column-title">Gathering</div>
+                            <div class="crafting-option">
+                                <input type="checkbox" id="craft_archaeology" value="Archaeology">
+                                <label for="craft_archaeology">Archaeology</label>
+                            </div>
+                            <div class="crafting-option">
+                                <input type="checkbox" id="craft_bioanalysis" value="Bioanalysis">
+                                <label for="craft_bioanalysis">Bioanalysis</label>
+                            </div>
+                            <div class="crafting-option">
+                                <input type="checkbox" id="craft_scavenging" value="Scavenging">
+                                <label for="craft_scavenging">Scavenging</label>
+                            </div>
+                            <div class="crafting-option">
+                                <input type="checkbox" id="craft_slicing" value="Slicing">
+                                <label for="craft_slicing">Slicing</label>
+                            </div>
+                        </div>
+                        <div class="crafting-column">
+                            <div class="crafting-column-title">Mission</div>
+                            <div class="crafting-option">
+                                <input type="checkbox" id="craft_diplomacy" value="Diplomacy">
+                                <label for="craft_diplomacy">Diplomacy</label>
+                            </div>
+                            <div class="crafting-option">
+                                <input type="checkbox" id="craft_investigation" value="Investigation">
+                                <label for="craft_investigation">Investigation</label>
+                            </div>
+                            <div class="crafting-option">
+                                <input type="checkbox" id="craft_treasurehunting" value="Treasure Hunting">
+                                <label for="craft_treasurehunting">Treasure Hunting</label>
+                            </div>
+                            <div class="crafting-option">
+                                <input type="checkbox" id="craft_underworld" value="Underworld Trading">
+                                <label for="craft_underworld">Underworld Trading</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn modal-btn-cancel" onclick="hideCharacterModal()">Cancel</button>
+                <button class="modal-btn modal-btn-save" onclick="saveCharacter()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Guild Modal -->
+    <div id="guildModal" class="guild-modal-overlay">
+        <div class="guild-modal">
+            <div class="guild-modal-header" id="guildModalTitle">Add Guild</div>
+            <div class="guild-form-group">
+                <label class="guild-form-label">Guild Name</label>
+                <input type="text" id="guildNameInput" class="guild-form-input" placeholder="Enter guild name...">
+            </div>
+            <div class="guild-form-group">
+                <label class="guild-form-label">Conquest Yield</label>
+                <div class="guild-yield-options">
+                    <div class="guild-yield-option" onclick="selectGuildYield('none')" data-yield="none">
+                        <div class="guild-yield-label">None</div>
+                        <div class="guild-yield-value">0 TF</div>
+                    </div>
+                    <div class="guild-yield-option" onclick="selectGuildYield('small')" data-yield="small">
+                        <div class="guild-yield-label">Small</div>
+                        <div class="guild-yield-value">300 TF</div>
+                    </div>
+                    <div class="guild-yield-option" onclick="selectGuildYield('medium')" data-yield="medium">
+                        <div class="guild-yield-label">Medium</div>
+                        <div class="guild-yield-value">400 TF</div>
+                    </div>
+                    <div class="guild-yield-option" onclick="selectGuildYield('large')" data-yield="large">
+                        <div class="guild-yield-label">Large</div>
+                        <div class="guild-yield-value">500 TF</div>
+                    </div>
+                </div>
+            </div>
+            <div class="guild-modal-actions">
+                <button class="guild-modal-btn cancel" onclick="hideGuildModal()">Cancel</button>
+                <button class="guild-modal-btn save" onclick="saveGuild()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Server Data
+        const servers = [
+            { id: 'star-forge', name: 'Star Forge', location: 'NA' },
+            { id: 'satele-shan', name: 'Satele Shan', location: 'NA' },
+            { id: 'darth-malgus', name: 'Darth Malgus', location: 'EU' },
+            { id: 'tulak-hord', name: 'Tulak Hord', location: 'EU' },
+            { id: 'the-leviathan', name: 'The Leviathan', location: 'EU' },
+            { id: 'shae-vizla', name: 'Shae Vizla', location: 'APAC' }
+        ];
+
+        // Operations List
+        const operations = [
+            { id: 'ev', name: 'Eternity Vault', hasNim: false },
+            { id: 'kp', name: "Karagga's Palace", hasNim: false },
+            { id: 'ec', name: 'Explosive Conflict', hasNim: true },
+            { id: 'tfb', name: 'Terror from Beyond', hasNim: true },
+            { id: 'df', name: 'Dread Fortress', hasNim: true },
+            { id: 'dp', name: 'Dread Palace', hasNim: true },
+            { id: 'tos', name: 'Temple of Sacrifice', hasNim: false },
+            { id: 'snv', name: 'Scum and Villainy', hasNim: true },
+            { id: 'rav', name: 'The Ravagers', hasNim: false },
+            { id: 'dxun', name: 'Nature of Progress', hasNim: true },
+            { id: 'gftm', name: 'Gods from The Machine', hasNim: true },
+            { id: 'r4', name: 'R4 Anomaly', hasNim: true }
+        ];
+
+        // Uprisings Weekly Missions
+        const uprisings = [
+            { id: 'uprising_story', name: 'Story Uprisings', max: 3, rewards: { tech: 120, comms: 5 } },
+            { id: 'uprising_veteran', name: 'Veteran Uprisings', max: 3, rewards: { tech: 150, comms: 10 } },
+            { id: 'uprising_master', name: 'Master Uprisings', max: 3, rewards: { tech: 200, comms: 15 } }
+        ];
+
+        // Flashpoints Weekly Missions
+        const flashpoints = [
+            { id: 'fp_galactic', name: 'Galactic Conflicts', max: 4, rewards: { tech: 200, fp1: 360 } }, // 50 + 310 select
+            { id: 'fp_veteran', name: 'Veteran Flashpoints', max: 4, rewards: { tech: 100, fp1: 160 } }, // 30 + 130 select
+            { id: 'fp_allies', name: 'Searching For Allies', max: 3, rewards: { tech: 300, comms: 5 } }
+        ];
+
+        // Galactic Activity Weekly Missions
+        const galacticActivity = [
+            { id: 'ga_tides', name: 'The Shifting Tides', max: 3, rewards: { comms: 50, fp1: 25 } }
+        ];
+
+        // All classes
+        const allClasses = {
+            juggernaut: { name: 'Juggernaut', specs: ['Immortal', 'Vengeance', 'Rage'], faction: 'empire' },
+            marauder: { name: 'Marauder', specs: ['Annihilation', 'Carnage', 'Fury'], faction: 'empire' },
+            assassin: { name: 'Assassin', specs: ['Darkness', 'Deception', 'Hatred'], faction: 'empire' },
+            sorcerer: { name: 'Sorcerer', specs: ['Corruption', 'Lightning', 'Madness'], faction: 'empire' },
+            sniper: { name: 'Sniper', specs: ['Marksmanship', 'Engineering', 'Virulence'], faction: 'empire' },
+            operative: { name: 'Operative', specs: ['Medicine', 'Concealment', 'Lethality'], faction: 'empire' },
+            powertech: { name: 'Powertech', specs: ['Shield Tech', 'Advanced Prototype', 'Pyrotech'], faction: 'empire' },
+            mercenary: { name: 'Mercenary', specs: ['Bodyguard', 'Arsenal', 'Innovative Ordnance'], faction: 'empire' },
+            guardian: { name: 'Guardian', specs: ['Defense', 'Vigilance', 'Focus'], faction: 'republic' },
+            sentinel: { name: 'Sentinel', specs: ['Watchman', 'Combat', 'Concentration'], faction: 'republic' },
+            shadow: { name: 'Shadow', specs: ['Kinetic Combat', 'Infiltration', 'Serenity'], faction: 'republic' },
+            sage: { name: 'Sage', specs: ['Seer', 'Telekinetics', 'Balance'], faction: 'republic' },
+            gunslinger: { name: 'Gunslinger', specs: ['Sharpshooter', 'Saboteur', 'Dirty Fighting'], faction: 'republic' },
+            scoundrel: { name: 'Scoundrel', specs: ['Sawbones', 'Scrapper', 'Ruffian'], faction: 'republic' },
+            vanguard: { name: 'Vanguard', specs: ['Shield Specialist', 'Tactics', 'Plasmatech'], faction: 'republic' },
+            commando: { name: 'Commando', specs: ['Combat Medic', 'Gunnery', 'Assault Specialist'], faction: 'republic' }
+        };
+
+        // Crafting types
+        const craftingTypes = {
+            Armormech: 'crew-skill', Armstech: 'crew-skill', Artifice: 'crew-skill',
+            Biochem: 'crew-skill', Cybertech: 'crew-skill', Synthweaving: 'crew-skill',
+            Archaeology: 'gathering', Bioanalysis: 'gathering', Scavenging: 'gathering', Slicing: 'gathering',
+            Diplomacy: 'mission', Investigation: 'mission', 'Treasure Hunting': 'mission', 'Underworld Trading': 'mission'
+        };
+
+        // Faction Icons
+        const factionIcons = {
+            empire: 'classes/IMP.png',
+            republic: 'classes/PUB.png'
+        };
+
+        // State
+        let characters = [];
+        let guilds = [];
+        let guildYield = 'large'; // deprecated - kept for backwards compatibility
+        let selectedServer = 'star-forge';
+        let selectedFaction = 'all';
+        let selectedCharacterId = null;
+        let editingCharacterId = null;
+        let editingGuildId = null;
+        let selectedGuildYield = 'none';
+
+        // Guild yield values
+        const guildYieldValues = {
+            none: 0,
+            small: 300,
+            medium: 400,
+            large: 500
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadFromLocalStorage();
+            checkWeeklyReset();
+            populateServerDropdown();
+            populateServerSelect();
+            updateAllClassOptions();
+            renderGuildList();
+            renderCharacterList();
+            renderDashboard();
+            updateCurrencyTotals();
+            updateResetTimer();
+            setInterval(updateResetTimer, 60000);
+        });
+
+        // Populate server dropdown
+        function populateServerDropdown() {
+            const dropdown = document.getElementById('serverDropdown');
+            let html = `<option value="all">All Servers (${characters.length})</option>`;
+            servers.forEach(server => {
+                const count = characters.filter(c => c.server === server.id).length;
+                const selected = selectedServer === server.id ? 'selected' : '';
+                html += `<option value="${server.id}" ${selected}>${server.name} (${count})</option>`;
+            });
+            dropdown.innerHTML = html;
+            dropdown.value = selectedServer;
+        }
+
+        function populateServerSelect() {
+            const select = document.getElementById('charServer');
+            select.innerHTML = servers.map(s =>
+                `<option value="${s.id}">${s.name} (${s.location})</option>`
+            ).join('');
+        }
+
+        // Server selection
+        function selectServer(serverId) {
+            selectedServer = serverId;
+            selectedCharacterId = null;
+            saveToLocalStorage();
+            populateServerDropdown();
+            renderCharacterList();
+            renderDashboard();
+            updateCurrencyTotals();
+            showDashboard();
+        }
+
+        // Faction filter
+        function setFactionFilter(faction) {
+            selectedFaction = faction;
+
+            // Update button states
+            document.getElementById('filterAll').classList.toggle('active', faction === 'all');
+            document.getElementById('filterEmpire').classList.toggle('active', faction === 'empire');
+            document.getElementById('filterRepublic').classList.toggle('active', faction === 'republic');
+
+            renderCharacterList(true);
+        }
+
+        // Render character list in sidebar
+        let listAnimated = false;
+        function renderCharacterList(skipAnimation = false) {
+            const list = document.getElementById('characterList');
+            const countEl = document.getElementById('charCount');
+
+            let filteredChars = selectedServer === 'all'
+                ? characters
+                : characters.filter(c => c.server === selectedServer);
+
+            // Apply faction filter
+            if (selectedFaction !== 'all') {
+                filteredChars = filteredChars.filter(c => c.faction === selectedFaction);
+            }
+
+            countEl.textContent = filteredChars.length;
+
+            // Only animate on first render
+            const shouldAnimate = !skipAnimation && !listAnimated;
+
+            if (filteredChars.length === 0) {
+                list.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">&#128100;</div>
+                        <div class="empty-state-text">No characters</div>
+                        <div class="empty-state-hint">Click + Add to create one</div>
+                    </div>
+                `;
+                return;
+            }
+
+            list.innerHTML = filteredChars.map((char, index) => {
+                const combatStyles = char.combatStyles?.length > 0 ? char.combatStyles : (char.class ? [{ class: char.class, spec: char.spec }] : []);
+                const primaryClass = combatStyles[0]?.class || '';
+                const className = getClassName(primaryClass);
+                const staggerClass = shouldAnimate && index < 10 ? `stagger-${Math.min(index + 1, 6)}` : '';
+
+                return `
+                    <div class="char-list-item ${char.faction} ${char.conquestComplete ? 'conquest-done' : ''} ${selectedCharacterId === char.id ? 'selected' : ''} ${shouldAnimate ? 'animate-slideInLeft' : ''} ${staggerClass}"
+                         onclick="selectCharacter('${char.id}')">
+                        <div class="char-list-faction">
+                            <img src="${factionIcons[char.faction]}" alt="${char.faction}">
+                        </div>
+                        <div class="char-list-avatar">
+                            ${primaryClass ? `<img src="classes/${primaryClass}.png" alt="${className}" onerror="this.style.display='none'">` : ''}
+                        </div>
+                        <div class="char-list-info">
+                            <div class="char-list-name">${char.name}</div>
+                            <div class="char-list-class">${className}</div>
+                        </div>
+                        <div class="char-list-conquest ${char.conquestComplete ? 'done' : 'pending'}"
+                             onclick="event.stopPropagation(); toggleConquest('${char.id}')"
+                             title="Toggle Conquest">
+                            ${char.conquestComplete ? '&#10003;' : '&#9675;'}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Mark as animated
+            if (shouldAnimate) listAnimated = true;
+        }
+
+        // Select character
+        function selectCharacter(charId) {
+            const isNewChar = selectedCharacterId !== charId;
+            selectedCharacterId = charId;
+            if (isNewChar) detailAnimated = false; // Reset animation flag for new character
+            renderCharacterList();
+            renderCharacterDetail();
+            closeMobileSidebar();
+        }
+
+        // Show dashboard
+        function showDashboard() {
+            selectedCharacterId = null;
+            document.getElementById('dashboardView').style.display = 'block';
+            document.getElementById('characterDetailView').style.display = 'none';
+            renderCharacterList();
+        }
+
+        // Render dashboard
+        let dashboardAnimated = false;
+        function renderDashboard(skipAnimation = false) {
+            const filteredChars = selectedServer === 'all' ? characters : characters.filter(c => c.server === selectedServer);
+            const conquestDone = filteredChars.filter(c => c.conquestComplete).length;
+            const techReward = 500 + getGuildBonus();
+            const totalTech = conquestDone * techReward;
+            const totalComms = conquestDone * 200;
+
+            const serverName = selectedServer === 'all' ? 'All Servers' : servers.find(s => s.id === selectedServer)?.name || selectedServer;
+            document.getElementById('dashboardSubtitle').textContent = `${serverName} - ${filteredChars.length} characters`;
+
+            // Only animate on first render
+            const shouldAnimate = !skipAnimation && !dashboardAnimated;
+            const anim = (cls) => shouldAnimate ? cls : '';
+
+            // Calculate all currencies for dashboard
+            let totalCatalysts = 0, totalFP1 = 0, dashTech = totalTech, dashComms = totalComms;
+            filteredChars.forEach(char => {
+                // Operations - OP-1 Catalysts
+                if (char.operations) {
+                    operations.forEach(op => {
+                        const smCount = getOpCount(char, op.id, 'sm');
+                        const hmCount = getOpCount(char, op.id, 'hm');
+                        const nimCount = getOpCount(char, op.id, 'nim');
+
+                        if (smCount > 0) {
+                            const smReward = reducedSmOps.includes(op.id) ? 60 : 90;
+                            totalCatalysts += smReward * smCount;
+                        }
+                        if (hmCount > 0) totalCatalysts += 195 * hmCount;
+                        if (op.hasNim && nimCount > 0) totalCatalysts += 515 * nimCount;
+                    });
+                }
+                // Uprisings
+                uprisings.forEach(up => {
+                    const count = getMissionCount(char, up.id);
+                    if (count > 0) {
+                        dashTech += (up.rewards.tech || 0) * count;
+                        dashComms += (up.rewards.comms || 0) * count;
+                    }
+                });
+                // Flashpoints
+                flashpoints.forEach(fp => {
+                    const count = getMissionCount(char, fp.id);
+                    if (count > 0) {
+                        dashTech += (fp.rewards.tech || 0) * count;
+                        dashComms += (fp.rewards.comms || 0) * count;
+                        totalFP1 += (fp.rewards.fp1 || 0) * count;
+                    }
+                });
+                // Galactic Activity
+                galacticActivity.forEach(ga => {
+                    const count = getMissionCount(char, ga.id);
+                    if (count > 0) {
+                        dashComms += (ga.rewards.comms || 0) * count;
+                        totalFP1 += (ga.rewards.fp1 || 0) * count;
+                    }
+                });
+            });
+
+            document.getElementById('dashboardStats').innerHTML = `
+                <div class="stat-card ${anim('animate-scaleIn stagger-1')}">
+                    <div class="stat-content">
+                        <div class="stat-value">${filteredChars.length}</div>
+                        <div class="stat-label">Total Characters</div>
+                    </div>
+                </div>
+                <div class="stat-card ${anim('animate-scaleIn stagger-2')}">
+                    <div class="stat-content">
+                        <div class="stat-value conquest">${conquestDone}/${filteredChars.length}</div>
+                        <div class="stat-label">Conquest Complete</div>
+                    </div>
+                </div>
+                <div class="stat-card highlight ${anim('animate-scaleIn stagger-3')}">
+                    <img src="currencies/tech_fragments.png" alt="Tech Fragments" class="stat-icon">
+                    <div class="stat-content">
+                        <div class="stat-value tech">${dashTech.toLocaleString()}</div>
+                        <div class="stat-label">Tech Fragments</div>
+                    </div>
+                </div>
+                <div class="stat-card ${anim('animate-scaleIn stagger-4')}">
+                    <img src="currencies/conquest_commendation.png" alt="Conquest Comms" class="stat-icon">
+                    <div class="stat-content">
+                        <div class="stat-value comms">${dashComms.toLocaleString()}</div>
+                        <div class="stat-label">Conquest Comms</div>
+                    </div>
+                </div>
+                <div class="stat-card ${anim('animate-scaleIn stagger-5')}">
+                    <img src="currencies/op_1_catalyst.png" alt="OP-1 Catalyst" class="stat-icon">
+                    <div class="stat-content">
+                        <div class="stat-value catalyst">${totalCatalysts.toLocaleString()}</div>
+                        <div class="stat-label">OP-1 Catalysts</div>
+                    </div>
+                </div>
+                <div class="stat-card ${anim('animate-scaleIn stagger-6')}">
+                    <img src="currencies/fp_1_stabilizer.png" alt="FP-1 Stabilizer" class="stat-icon">
+                    <div class="stat-content">
+                        <div class="stat-value fp1">${totalFP1.toLocaleString()}</div>
+                        <div class="stat-label">FP-1 Stabilizers</div>
+                    </div>
+                </div>
+            `;
+
+            // Quick conquest grid
+            document.getElementById('conquestGrid').innerHTML = filteredChars.map((char, index) => {
+                const combatStyles = char.combatStyles?.length > 0 ? char.combatStyles : (char.class ? [{ class: char.class, spec: char.spec }] : []);
+                const primaryClass = combatStyles[0]?.class || '';
+                const staggerClass = shouldAnimate && index < 12 ? `stagger-${Math.min(index % 6 + 1, 6)}` : '';
+
+                return `
+                    <div class="conquest-mini-card ${char.faction} ${char.conquestComplete ? 'done' : ''} ${anim('animate-fadeIn')} ${staggerClass}" onclick="selectCharacter('${char.id}')">
+                        <div class="conquest-mini-faction">
+                            <img src="${factionIcons[char.faction]}" alt="${char.faction}">
+                        </div>
+                        <div class="conquest-mini-avatar">
+                            ${primaryClass ? `<img src="classes/${primaryClass}.png" onerror="this.style.display='none'">` : ''}
+                        </div>
+                        <span class="conquest-mini-name">${char.name}</span>
+                        <div class="conquest-mini-check ${char.conquestComplete ? 'done' : ''}"
+                             onclick="event.stopPropagation(); toggleConquest('${char.id}')">
+                            ${char.conquestComplete ? '&#10003;' : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Mark as animated
+            if (shouldAnimate) dashboardAnimated = true;
+        }
+
+        // Render character detail
+        let detailAnimated = false;
+        function renderCharacterDetail(skipAnimation = false) {
+            const char = characters.find(c => c.id === selectedCharacterId);
+            if (!char) {
+                showDashboard();
+                return;
+            }
+
+            document.getElementById('dashboardView').style.display = 'none';
+            document.getElementById('characterDetailView').style.display = 'block';
+
+            const combatStyles = char.combatStyles?.length > 0 ? char.combatStyles : (char.class ? [{ class: char.class, spec: char.spec }] : []);
+            const primaryClass = combatStyles[0]?.class || '';
+            const charGuildBonus = getCharacterGuildYield(char);
+            const charGuildName = getCharacterGuildName(char);
+            const techReward = 500 + charGuildBonus;
+
+            // Only animate on first render or when switching characters
+            const shouldAnimate = !skipAnimation && !detailAnimated;
+            const anim = (cls) => shouldAnimate ? cls : '';
+
+            document.getElementById('characterDetailView').innerHTML = `
+                <div class="detail-header ${char.faction} ${anim('animate-fadeInUp')}">
+                    <div class="detail-header-left">
+                        <div class="detail-faction-icon">
+                            <img src="${factionIcons[char.faction]}" alt="${char.faction}">
+                        </div>
+                        <div class="detail-avatar">
+                            ${primaryClass ? `<img src="classes/${primaryClass}.png" onerror="this.style.display='none'">` : ''}
+                        </div>
+                        <div class="detail-info">
+                            <div class="detail-name">${char.name}</div>
+                            <div class="detail-meta">Level ${char.level} | ${getServerName(char.server)}</div>
+                            ${char.crafting && char.crafting.length > 0 ? `
+                                <div class="detail-crew-skills">
+                                    ${char.crafting.map(skill => `
+                                        <span class="crafting-tag-mini ${craftingTypes[skill] || ''}">${skill}</span>
+                                    `).join('')}
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                    <div class="detail-actions">
+                        <button class="detail-btn" onclick="showDashboard()">&#8592; Back</button>
+                        <button class="detail-btn" onclick="showEditCharacterModal('${char.id}')">Edit</button>
+                        <button class="detail-btn delete" onclick="deleteCharacter('${char.id}')">Delete</button>
+                    </div>
+                </div>
+
+                <div class="detail-grid">
+                    <!-- Combat Styles & Conquest Row -->
+                    <div class="detail-row ${anim('animate-fadeInUp stagger-1')}">
+                        <div class="detail-section flex-1">
+                            <div class="detail-section-header">Combat Styles</div>
+                            <div class="detail-section-body">
+                                ${combatStyles.length > 0 ? combatStyles.map((style, i) => `
+                                    <div class="combat-style-detail ${i === 0 ? 'primary' : ''}">
+                                        <div class="combat-style-detail-icon">
+                                            <img src="classes/${style.class}.png" onerror="this.style.display='none'">
+                                        </div>
+                                        <div class="combat-style-detail-info">
+                                            <div class="combat-style-detail-name">${getClassName(style.class)}</div>
+                                            <div class="combat-style-detail-spec">${style.spec || 'No Discipline'}</div>
+                                        </div>
+                                        <span class="combat-style-detail-badge ${i === 0 ? 'primary' : 'secondary'}">${i === 0 ? 'Primary' : 'Secondary'}</span>
+                                    </div>
+                                `).join('') : '<div class="empty-state-hint">No combat styles set</div>'}
+                            </div>
+                        </div>
+                        <div class="detail-section flex-1">
+                            <div class="detail-section-header">Conquest</div>
+                            <div class="detail-section-body">
+                                <div class="conquest-guild-selector">
+                                    <label>Guild</label>
+                                    <select id="conquestGuildSelect" class="conquest-guild-select" onchange="updateCharacterGuild('${char.id}', this.value)">
+                                        <option value="">-- No Guild --</option>
+                                        ${guilds.map(g => `<option value="${g.id}" ${char.guildId === g.id ? 'selected' : ''}>${g.name} (${g.yield} +${guildYieldValues[g.yield]} TF)</option>`).join('')}
+                                    </select>
+                                </div>
+                                <div class="conquest-detail ${char.conquestComplete ? 'done' : ''}" onclick="toggleConquest('${char.id}')">
+                                    <input type="checkbox" class="conquest-detail-checkbox" ${char.conquestComplete ? 'checked' : ''} onclick="event.stopPropagation(); toggleConquest('${char.id}')">
+                                    <div class="conquest-detail-info">
+                                        <div class="conquest-detail-title">Weekly Conquest Complete</div>
+                                        <div class="conquest-detail-rewards">
+                                            <span class="tech">+${techReward} Tech Fragments</span> |
+                                            <span class="comms">+200 Conquest Comms</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gear Build -->
+                    <div class="detail-section ${anim('animate-fadeInUp stagger-2')}">
+                        <div class="detail-section-header">
+                            <span>Gear Build</span>
+                            <button class="open-calculator-btn" onclick="openInCalculator('${char.id}')">
+                                Open in Calculator
+                            </button>
+                        </div>
+                        <div class="detail-section-body">
+                            ${char.build ? renderGearBuildContent(char.build) : renderNoGearBuild()}
+                        </div>
+                    </div>
+
+                    <!-- Operations -->
+                    <div class="detail-section collapsible ${anim('animate-fadeInUp stagger-3')} ${getCollapsedState('operations')}" data-section="operations">
+                        <div class="detail-section-header" onclick="toggleCollapse('operations')">
+                            <span>Weekly Operations</span>
+                            <span class="collapse-icon">&#9660;</span>
+                        </div>
+                        <div class="collapsible-content">
+                            <div class="detail-section-body">
+                            <div class="operations-grid">
+                                ${operations.map(op => {
+                                    const smCount = getOpCount(char, op.id, 'sm');
+                                    const hmCount = getOpCount(char, op.id, 'hm');
+                                    const nimCount = getOpCount(char, op.id, 'nim');
+                                    return `
+                                    <div class="operation-row">
+                                        <span class="operation-name">${op.name}</span>
+                                        <div class="operation-checks">
+                                            <div class="op-check sm ${smCount > 0 ? 'has-count' : ''} ${smCount >= 4 ? 'maxed' : ''}"
+                                                 onclick="toggleOperation('${char.id}', '${op.id}', 'sm', event)"
+                                                 oncontextmenu="toggleOperation('${char.id}', '${op.id}', 'sm', event); return false;"
+                                                 title="Story Mode Weekly (4x/week)">
+                                                <span class="op-count">${smCount}</span><span class="op-max">/4</span>
+                                            </div>
+                                            <div class="op-check hm ${hmCount > 0 ? 'has-count' : ''}"
+                                                 onclick="toggleOperation('${char.id}', '${op.id}', 'hm', event)"
+                                                 oncontextmenu="toggleOperation('${char.id}', '${op.id}', 'hm', event); return false;"
+                                                 title="Hard Mode Weekly (1x/week)">
+                                                ${hmCount > 0 ? '&#10003;' : 'HM'}
+                                            </div>
+                                            ${op.hasNim ? `
+                                                <div class="op-check nim ${nimCount > 0 ? 'has-count' : ''}"
+                                                     onclick="toggleOperation('${char.id}', '${op.id}', 'nim', event)"
+                                                     oncontextmenu="toggleOperation('${char.id}', '${op.id}', 'nim', event); return false;"
+                                                     title="Nightmare Mode Weekly (1x/week)">
+                                                    ${nimCount > 0 ? '&#10003;' : 'NiM'}
+                                                </div>
+                                            ` : `
+                                                <div class="op-check" style="opacity: 0.3; cursor: not-allowed;">--</div>
+                                            `}
+                                        </div>
+                                    </div>
+                                `}).join('')}
+                            </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Uprisings & Flashpoints Row -->
+                    <div class="detail-row ${anim('animate-fadeInUp stagger-4')}">
+                        <div class="detail-section flex-1 collapsible ${getCollapsedState('uprisings')}" data-section="uprisings">
+                            <div class="detail-section-header" onclick="toggleCollapse('uprisings')">
+                                <span>Weekly Uprisings</span>
+                                <span class="collapse-icon">&#9660;</span>
+                            </div>
+                            <div class="collapsible-content">
+                                <div class="detail-section-body">
+                                <div class="operations-grid">
+                                    ${uprisings.map(up => {
+                                        const count = getMissionCount(char, up.id);
+                                        return `
+                                        <div class="operation-row">
+                                            <span class="operation-name">${up.name}</span>
+                                            <div class="mission-reward-hint">${up.rewards.tech} Tech, ${up.rewards.comms} Comms</div>
+                                            <div class="operation-checks">
+                                                <div class="op-check mission ${count > 0 ? 'has-count' : ''} ${count >= up.max ? 'maxed' : ''}"
+                                                     onclick="toggleMission('${char.id}', '${up.id}', ${up.max}, event)"
+                                                     oncontextmenu="toggleMission('${char.id}', '${up.id}', ${up.max}, event); return false;"
+                                                     title="${up.name} (${up.max}x/week)">
+                                                    <span class="op-count">${count}</span><span class="op-max">/${up.max}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    `}).join('')}
+                                </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="detail-section flex-1 collapsible ${getCollapsedState('flashpoints')}" data-section="flashpoints">
+                            <div class="detail-section-header" onclick="toggleCollapse('flashpoints')">
+                                <span>Weekly Flashpoints</span>
+                                <span class="collapse-icon">&#9660;</span>
+                            </div>
+                            <div class="collapsible-content">
+                                <div class="detail-section-body">
+                                <div class="operations-grid">
+                                    ${flashpoints.map(fp => {
+                                        const count = getMissionCount(char, fp.id);
+                                        const rewardText = fp.rewards.fp1
+                                            ? `${fp.rewards.tech} Tech, ${fp.rewards.fp1} FP-1`
+                                            : `${fp.rewards.tech} Tech, ${fp.rewards.comms} Comms`;
+                                        return `
+                                        <div class="operation-row">
+                                            <span class="operation-name">${fp.name}</span>
+                                            <div class="mission-reward-hint">${rewardText}</div>
+                                            <div class="operation-checks">
+                                                <div class="op-check mission ${count > 0 ? 'has-count' : ''} ${count >= fp.max ? 'maxed' : ''}"
+                                                     onclick="toggleMission('${char.id}', '${fp.id}', ${fp.max}, event)"
+                                                     oncontextmenu="toggleMission('${char.id}', '${fp.id}', ${fp.max}, event); return false;"
+                                                     title="${fp.name} (${fp.max}x/week)">
+                                                    <span class="op-count">${count}</span><span class="op-max">/${fp.max}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    `}).join('')}
+                                </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Galactic Activity -->
+                    <div class="detail-section collapsible ${anim('animate-fadeInUp stagger-5')} ${getCollapsedState('galactic')}" data-section="galactic">
+                        <div class="detail-section-header" onclick="toggleCollapse('galactic')">
+                            <span>Galactic Activity</span>
+                            <span class="collapse-icon">&#9660;</span>
+                        </div>
+                        <div class="collapsible-content">
+                            <div class="detail-section-body">
+                            <div class="operations-grid">
+                                ${galacticActivity.map(ga => {
+                                    const count = getMissionCount(char, ga.id);
+                                    const rewardText = `${ga.rewards.comms} Comms, ${ga.rewards.fp1} FP-1`;
+                                    return `
+                                    <div class="operation-row">
+                                        <span class="operation-name">${ga.name}</span>
+                                        <div class="mission-reward-hint">${rewardText}</div>
+                                        <div class="operation-checks">
+                                            <div class="op-check mission ${count > 0 ? 'has-count' : ''} ${count >= ga.max ? 'maxed' : ''}"
+                                                 onclick="toggleMission('${char.id}', '${ga.id}', ${ga.max}, event)"
+                                                 oncontextmenu="toggleMission('${char.id}', '${ga.id}', ${ga.max}, event); return false;"
+                                                 title="${ga.name} (${ga.max}x/week)">
+                                                <span class="op-count">${count}</span><span class="op-max">/${ga.max}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `}).join('')}
+                            </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Mark as animated so subsequent renders don't re-animate
+            if (shouldAnimate) detailAnimated = true;
+        }
+
+        // Collapsible section state management
+        let collapsedSections = JSON.parse(localStorage.getItem('swtor_collapsed_sections') || '{}');
+
+        function getCollapsedState(sectionId) {
+            return collapsedSections[sectionId] ? 'collapsed' : '';
+        }
+
+        function toggleCollapse(sectionId) {
+            collapsedSections[sectionId] = !collapsedSections[sectionId];
+            localStorage.setItem('swtor_collapsed_sections', JSON.stringify(collapsedSections));
+
+            const section = document.querySelector(`[data-section="${sectionId}"]`);
+            if (section) {
+                section.classList.toggle('collapsed');
+            }
+        }
+
+        // Toggle conquest
+        function toggleConquest(charId) {
+            const char = characters.find(c => c.id === charId);
+            if (char) {
+                char.conquestComplete = !char.conquestComplete;
+                saveToLocalStorage();
+                renderCharacterList();
+                renderDashboard(true);
+                updateCurrencyTotals();
+                if (selectedCharacterId === charId) renderCharacterDetail(true);
+            }
+        }
+
+        // Max weekly mission completions per difficulty
+        // SM: 4 (1 initial + 3 repeats), HM: 1, NiM: 1
+        const maxCompletions = { sm: 4, hm: 1, nim: 1 };
+
+        // Toggle operation - click cycles through count (0 -> 1 -> 2 -> ... -> max -> 0)
+        function toggleOperation(charId, opId, difficulty, event) {
+            const char = characters.find(c => c.id === charId);
+            if (char) {
+                if (!char.operations) char.operations = {};
+                if (!char.operations[opId]) char.operations[opId] = {};
+
+                let current = getOpCount(char, opId, difficulty);
+                const max = maxCompletions[difficulty];
+
+                // Right click = decrement, left click = increment
+                if (event && event.button === 2) {
+                    current = Math.max(0, current - 1);
+                } else {
+                    current = current >= max ? 0 : current + 1;
+                }
+
+                char.operations[opId][difficulty] = current;
+                saveToLocalStorage();
+                updateCurrencyTotals();
+                renderDashboard(true);
+                if (selectedCharacterId === charId) renderCharacterDetail(true);
+            }
+        }
+
+        // Toggle mission (uprisings, flashpoints, galactic activity)
+        function toggleMission(charId, missionId, max, event) {
+            const char = characters.find(c => c.id === charId);
+            if (char) {
+                if (!char.missions) char.missions = {};
+
+                let current = getMissionCount(char, missionId);
+
+                // Right click = decrement, left click = increment
+                if (event && event.button === 2) {
+                    current = Math.max(0, current - 1);
+                } else {
+                    current = current >= max ? 0 : current + 1;
+                }
+
+                char.missions[missionId] = current;
+                saveToLocalStorage();
+                updateCurrencyTotals();
+                renderDashboard(true);
+                if (selectedCharacterId === charId) renderCharacterDetail(true);
+            }
+        }
+
+        // Reset weekly
+        function resetWeekly() {
+            const filteredChars = selectedServer === 'all' ? characters : characters.filter(c => c.server === selectedServer);
+            const serverName = selectedServer === 'all' ? 'all servers' : getServerName(selectedServer);
+
+            if (confirm(`Reset all conquest, operations and missions for ${serverName}?`)) {
+                filteredChars.forEach(char => {
+                    char.conquestComplete = false;
+                    char.operations = {};
+                    char.missions = {};
+                });
+                saveToLocalStorage();
+                renderCharacterList();
+                renderDashboard();
+                updateCurrencyTotals();
+                if (selectedCharacterId) renderCharacterDetail();
+            }
+        }
+
+        // Guild Yield (legacy - kept for backwards compatibility)
+        function setGuildYield(value, save = true) {
+            guildYield = value;
+            if (save) saveToLocalStorage();
+        }
+
+        // Legacy function - now uses per-character guild yield
+        function getGuildBonus() {
+            return { large: 500, medium: 400, small: 300, none: 0 }[guildYield] || 0;
+        }
+
+        // Helper to get operation count (handles legacy boolean values)
+        function getOpCount(char, opId, difficulty) {
+            const val = char.operations?.[opId]?.[difficulty];
+            if (val === true) return 1;
+            if (val === false || val === undefined) return 0;
+            return val || 0;
+        }
+
+        // OP-1 Catalyst rewards per difficulty (provided + select one reward)
+        // SM: 20 + 70 = 90, HM: 65 + 130 = 195, NiM: 175 + 340 = 515
+        // Exception: DF, DP, R4 SM give 20 + 40 = 60
+        const catalystRewards = { sm: 90, hm: 195, nim: 515 };
+        const reducedSmOps = ['df', 'dp', 'r4']; // These ops give 60 instead of 90 on SM
+
+        // Helper to get mission count
+        function getMissionCount(char, missionId) {
+            const val = char.missions?.[missionId];
+            if (val === true) return 1;
+            if (val === false || val === undefined) return 0;
+            return val || 0;
+        }
+
+        // Update currency totals
+        function updateCurrencyTotals() {
+            const filteredChars = selectedServer === 'all' ? characters : characters.filter(c => c.server === selectedServer);
+            let totalTech = 0, totalComms = 0, totalCatalysts = 0, totalFP1 = 0;
+            filteredChars.forEach(char => {
+                if (char.conquestComplete) {
+                    // Use character's guild yield instead of global guild yield
+                    const charGuildBonus = getCharacterGuildYield(char);
+                    totalTech += 500 + charGuildBonus;
+                    totalComms += 200;
+                }
+                // Calculate catalysts from operations (now using counts)
+                if (char.operations) {
+                    operations.forEach(op => {
+                        const smCount = getOpCount(char, op.id, 'sm');
+                        const hmCount = getOpCount(char, op.id, 'hm');
+                        const nimCount = getOpCount(char, op.id, 'nim');
+
+                        // SM: DF, DP, R4 give 60 each, others give 90 each
+                        if (smCount > 0) {
+                            const smReward = reducedSmOps.includes(op.id) ? 60 : catalystRewards.sm;
+                            totalCatalysts += smReward * smCount;
+                        }
+                        if (hmCount > 0) totalCatalysts += catalystRewards.hm * hmCount;
+                        if (op.hasNim && nimCount > 0) totalCatalysts += catalystRewards.nim * nimCount;
+                    });
+                }
+                // Calculate from uprisings
+                uprisings.forEach(up => {
+                    const count = getMissionCount(char, up.id);
+                    if (count > 0) {
+                        totalTech += (up.rewards.tech || 0) * count;
+                        totalComms += (up.rewards.comms || 0) * count;
+                    }
+                });
+                // Calculate from flashpoints
+                flashpoints.forEach(fp => {
+                    const count = getMissionCount(char, fp.id);
+                    if (count > 0) {
+                        totalTech += (fp.rewards.tech || 0) * count;
+                        totalComms += (fp.rewards.comms || 0) * count;
+                        totalFP1 += (fp.rewards.fp1 || 0) * count;
+                    }
+                });
+                // Calculate from galactic activity
+                galacticActivity.forEach(ga => {
+                    const count = getMissionCount(char, ga.id);
+                    if (count > 0) {
+                        totalComms += (ga.rewards.comms || 0) * count;
+                        totalFP1 += (ga.rewards.fp1 || 0) * count;
+                    }
+                });
+            });
+            document.getElementById('totalTechFragments').textContent = totalTech.toLocaleString();
+            document.getElementById('totalConquestComms').textContent = totalComms.toLocaleString();
+            document.getElementById('totalCatalysts').textContent = totalCatalysts.toLocaleString();
+            document.getElementById('totalFP1').textContent = totalFP1.toLocaleString();
+        }
+
+        // Class helpers
+        function updateAllClassOptions() {
+            updateClassOptions(1);
+            updateClassOptions(2);
+        }
+
+        function updateClassOptions(slotNum) {
+            const select = document.getElementById(`charClass${slotNum}`);
+            select.innerHTML = slotNum === 2 ? '<option value="">-- None --</option>' : '<option value="">-- Select Class --</option>';
+
+            const empireGroup = document.createElement('optgroup');
+            empireGroup.label = 'Empire';
+            const republicGroup = document.createElement('optgroup');
+            republicGroup.label = 'Republic';
+
+            for (const [key, data] of Object.entries(allClasses)) {
+                const option = document.createElement('option');
+                option.value = key;
+                option.textContent = data.name;
+                (data.faction === 'empire' ? empireGroup : republicGroup).appendChild(option);
+            }
+
+            select.appendChild(empireGroup);
+            select.appendChild(republicGroup);
+            updateSpecOptions(slotNum);
+        }
+
+        function updateSpecOptions(slotNum) {
+            const classKey = document.getElementById(`charClass${slotNum}`).value;
+            const specSelect = document.getElementById(`charSpec${slotNum}`);
+            specSelect.innerHTML = '<option value="">-- Select Discipline --</option>';
+
+            if (classKey && allClasses[classKey]) {
+                allClasses[classKey].specs.forEach(spec => {
+                    const option = document.createElement('option');
+                    option.value = spec;
+                    option.textContent = spec;
+                    specSelect.appendChild(option);
+                });
+            }
+        }
+
+        // Gear Build Helper Functions
+        function renderGearBuildContent(build) {
+            const augmentTierNames = {
+                'superior_86': 'Superior 86',
+                'advanced_86': 'Advanced 86',
+                'superior_77': 'Superior 77',
+                'advanced_74': 'Advanced 74'
+            };
+            return `
+                <div class="gear-build-summary">
+                    <div class="gear-stat-card">
+                        <div class="stat-value rating">${build.itemRating || '--'}</div>
+                        <div class="stat-label">Item Rating</div>
+                    </div>
+                    <div class="gear-stat-card critical">
+                        <div class="stat-value">${build.stats?.critical || 0}</div>
+                        <div class="stat-label">Critical</div>
+                    </div>
+                    <div class="gear-stat-card accuracy">
+                        <div class="stat-value">${build.stats?.accuracy || 0}</div>
+                        <div class="stat-label">Accuracy</div>
+                    </div>
+                    <div class="gear-stat-card alacrity">
+                        <div class="stat-value">${build.stats?.alacrity || 0}</div>
+                        <div class="stat-label">Alacrity</div>
+                    </div>
+                </div>
+                <div class="augment-distribution">
+                    <span class="aug-count critical">${countAugments(build, 'critical')} Crit</span>
+                    <span class="aug-count accuracy">${countAugments(build, 'accuracy')} Acc</span>
+                    <span class="aug-count alacrity">${countAugments(build, 'alacrity')} Alac</span>
+                </div>
+                <div class="gear-tier-info">
+                    Gear: ${build.gearTier || '--'} | Augments: ${augmentTierNames[build.augmentTier] || '--'}
+                </div>
+            `;
+        }
+
+        function renderNoGearBuild() {
+            return `
+                <div class="gear-build-empty">
+                    <div class="gear-build-empty-icon">&#128736;</div>
+                    <div class="gear-build-empty-text">No gear build configured</div>
+                    <div class="gear-build-empty-hint">Use the Augment Calculator to create a build for this character</div>
+                </div>
+            `;
+        }
+
+        function countAugments(build, stat) {
+            if (!build.augments) return 0;
+            return Object.values(build.augments).filter(a => a.stat === stat).length;
+        }
+
+        function openInCalculator(charId) {
+            localStorage.setItem('swtor_load_character', charId);
+            window.location.href = 'index.html';
+        }
+
+        // Guild Management Functions
+        function renderGuildList() {
+            // Update sidebar guild list
+            const container = document.getElementById('guildList');
+            if (container) {
+                if (guilds.length === 0) {
+                    container.innerHTML = '<div class="guild-empty">No guilds configured. Add a guild to track conquest rewards.</div>';
+                } else {
+                    container.innerHTML = guilds.map(guild => `
+                        <div class="guild-item">
+                            <div class="guild-info">
+                                <span class="guild-name">${guild.name}</span>
+                                <span class="guild-yield-badge ${guild.yield}">${guild.yield} (${guildYieldValues[guild.yield]} TF)</span>
+                            </div>
+                            <div class="guild-actions">
+                                <button class="guild-action-btn" onclick="showEditGuildModal('${guild.id}')" title="Edit">&#9998;</button>
+                                <button class="guild-action-btn delete" onclick="deleteGuild('${guild.id}')" title="Delete">&#10005;</button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            // Update top bar dropdown
+            const dropdownList = document.getElementById('guildsDropdownList');
+            if (dropdownList) {
+                if (guilds.length === 0) {
+                    dropdownList.innerHTML = '<div class="guilds-dropdown-empty">No guilds configured yet.</div>';
+                } else {
+                    dropdownList.innerHTML = guilds.map(guild => `
+                        <div class="guilds-dropdown-item">
+                            <div class="guild-info">
+                                <span class="guild-name">${guild.name}</span>
+                                <span class="guild-yield-badge ${guild.yield}">${guild.yield}</span>
+                            </div>
+                            <div class="guild-actions">
+                                <button class="guild-action-btn" onclick="showEditGuildModal('${guild.id}')" title="Edit">&#9998;</button>
+                                <button class="guild-action-btn delete" onclick="deleteGuild('${guild.id}')" title="Delete">&#10005;</button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            // Update guild count badge
+            const badge = document.getElementById('guildCountBadge');
+            if (badge) {
+                badge.textContent = guilds.length;
+            }
+        }
+
+        function toggleGuildsDropdown() {
+            const dropdown = document.getElementById('guildsDropdown');
+            if (dropdown) {
+                dropdown.classList.toggle('active');
+            }
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            const dropdown = document.getElementById('guildsDropdown');
+            const btn = document.querySelector('.manage-guilds-btn');
+            if (dropdown && btn && !dropdown.contains(e.target) && !btn.contains(e.target)) {
+                dropdown.classList.remove('active');
+            }
+        });
+
+        function showGuildModal(guildId = null) {
+            editingGuildId = guildId;
+            selectedGuildYield = 'none';
+
+            if (guildId) {
+                const guild = guilds.find(g => g.id === guildId);
+                if (guild) {
+                    document.getElementById('guildModalTitle').textContent = 'Edit Guild';
+                    document.getElementById('guildNameInput').value = guild.name;
+                    selectedGuildYield = guild.yield;
+                }
+            } else {
+                document.getElementById('guildModalTitle').textContent = 'Add Guild';
+                document.getElementById('guildNameInput').value = '';
+            }
+
+            updateGuildYieldSelection();
+            document.getElementById('guildModal').classList.add('active');
+        }
+
+        function showEditGuildModal(guildId) {
+            showGuildModal(guildId);
+        }
+
+        function hideGuildModal() {
+            document.getElementById('guildModal').classList.remove('active');
+            editingGuildId = null;
+            selectedGuildYield = 'none';
+        }
+
+        function selectGuildYield(yield_) {
+            selectedGuildYield = yield_;
+            updateGuildYieldSelection();
+        }
+
+        function updateCharacterGuild(charId, guildId) {
+            const charIndex = characters.findIndex(c => c.id === charId);
+            if (charIndex === -1) return;
+
+            characters[charIndex].guildId = guildId || null;
+            saveToLocalStorage();
+            updateCurrencyTotals();
+            renderCharacterDetail(true); // Re-render to update tech fragments display
+        }
+
+        function updateGuildYieldSelection() {
+            document.querySelectorAll('.guild-yield-option').forEach(opt => {
+                const yieldVal = opt.getAttribute('data-yield');
+                opt.classList.toggle('selected', yieldVal === selectedGuildYield);
+                opt.classList.toggle(yieldVal, yieldVal === selectedGuildYield);
+            });
+        }
+
+        function saveGuild() {
+            const name = document.getElementById('guildNameInput').value.trim();
+            if (!name) {
+                alert('Please enter a guild name');
+                return;
+            }
+
+            if (editingGuildId) {
+                // Edit existing guild
+                const guildIndex = guilds.findIndex(g => g.id === editingGuildId);
+                if (guildIndex !== -1) {
+                    guilds[guildIndex].name = name;
+                    guilds[guildIndex].yield = selectedGuildYield;
+                }
+            } else {
+                // Add new guild
+                const newGuild = {
+                    id: 'guild_' + Date.now(),
+                    name: name,
+                    yield: selectedGuildYield
+                };
+                guilds.push(newGuild);
+            }
+
+            saveToLocalStorage();
+            renderGuildList();
+            updateCurrencyTotals();
+            if (selectedCharacterId) {
+                renderCharacterDetail(characters.find(c => c.id === selectedCharacterId));
+            }
+            hideGuildModal();
+        }
+
+        function deleteGuild(guildId) {
+            const guild = guilds.find(g => g.id === guildId);
+            if (!guild) return;
+
+            if (!confirm(`Delete guild "${guild.name}"?\n\nCharacters in this guild will have their guild assignment removed.`)) {
+                return;
+            }
+
+            // Remove guild from all characters
+            characters.forEach(char => {
+                if (char.guildId === guildId) {
+                    char.guildId = null;
+                }
+            });
+
+            // Remove guild
+            guilds = guilds.filter(g => g.id !== guildId);
+
+            saveToLocalStorage();
+            renderGuildList();
+            renderCharacterList();
+            updateCurrencyTotals();
+            if (selectedCharacterId) {
+                renderCharacterDetail(characters.find(c => c.id === selectedCharacterId));
+            }
+        }
+
+        function getCharacterGuildYield(char) {
+            if (!char.guildId) return 0;
+            const guild = guilds.find(g => g.id === char.guildId);
+            if (!guild) return 0;
+            return guildYieldValues[guild.yield] || 0;
+        }
+
+        function getCharacterGuildName(char) {
+            if (!char.guildId) return null;
+            const guild = guilds.find(g => g.id === char.guildId);
+            return guild ? guild.name : null;
+        }
+
+        function getClassName(classKey) {
+            return allClasses[classKey]?.name || classKey || 'Unknown';
+        }
+
+        function getServerName(serverId) {
+            return servers.find(s => s.id === serverId)?.name || serverId;
+        }
+
+        // Modal functions
+        function showAddCharacterModal() {
+            editingCharacterId = null;
+            document.getElementById('modalTitle').textContent = 'Add Character';
+            document.getElementById('charName').value = '';
+            document.getElementById('charLevel').value = '80';
+            document.getElementById('charFaction').value = 'empire';
+            document.getElementById('charServer').value = selectedServer !== 'all' ? selectedServer : servers[0].id;
+
+            updateAllClassOptions();
+            document.getElementById('charClass1').value = '';
+            document.getElementById('charSpec1').value = '';
+            document.getElementById('charClass2').value = '';
+            document.getElementById('charSpec2').value = '';
+
+            document.querySelectorAll('.crafting-option input').forEach(cb => cb.checked = false);
+            document.getElementById('characterModal').style.display = 'flex';
+        }
+
+        function showEditCharacterModal(charId) {
+            const char = characters.find(c => c.id === charId);
+            if (!char) return;
+
+            editingCharacterId = charId;
+            document.getElementById('modalTitle').textContent = 'Edit Character';
+            document.getElementById('charServer').value = char.server || servers[0].id;
+            document.getElementById('charName').value = char.name;
+            document.getElementById('charLevel').value = char.level;
+            document.getElementById('charFaction').value = char.faction;
+
+            updateAllClassOptions();
+
+            const class1 = char.combatStyles?.[0]?.class || char.class || '';
+            const spec1 = char.combatStyles?.[0]?.spec || char.spec || '';
+            document.getElementById('charClass1').value = class1;
+            updateSpecOptions(1);
+            document.getElementById('charSpec1').value = spec1;
+
+            const class2 = char.combatStyles?.[1]?.class || '';
+            const spec2 = char.combatStyles?.[1]?.spec || '';
+            document.getElementById('charClass2').value = class2;
+            updateSpecOptions(2);
+            document.getElementById('charSpec2').value = spec2;
+
+            document.querySelectorAll('.crafting-option input').forEach(cb => {
+                cb.checked = char.crafting?.includes(cb.value);
+            });
+
+            document.getElementById('characterModal').style.display = 'flex';
+        }
+
+        function hideCharacterModal() {
+            document.getElementById('characterModal').style.display = 'none';
+            editingCharacterId = null;
+        }
+
+        function saveCharacter() {
+            const server = document.getElementById('charServer').value;
+            const name = document.getElementById('charName').value.trim();
+            const level = parseInt(document.getElementById('charLevel').value) || 80;
+            const faction = document.getElementById('charFaction').value;
+            const class1 = document.getElementById('charClass1').value;
+            const spec1 = document.getElementById('charSpec1').value;
+            const class2 = document.getElementById('charClass2').value;
+            const spec2 = document.getElementById('charSpec2').value;
+
+            if (!name) {
+                alert('Please enter a character name');
+                return;
+            }
+
+            const combatStyles = [];
+            if (class1) combatStyles.push({ class: class1, spec: spec1 });
+            if (class2) combatStyles.push({ class: class2, spec: spec2 });
+
+            const crafting = [];
+            document.querySelectorAll('.crafting-option input:checked').forEach(cb => crafting.push(cb.value));
+
+            if (editingCharacterId) {
+                const idx = characters.findIndex(c => c.id === editingCharacterId);
+                if (idx !== -1) {
+                    characters[idx] = { ...characters[idx], server, name, level, faction, combatStyles, class: class1, spec: spec1, crafting };
+                }
+            } else {
+                characters.push({
+                    id: Date.now().toString(),
+                    server, name, level, faction, combatStyles,
+                    class: class1, spec: spec1, crafting,
+                    conquestComplete: false, operations: {}
+                });
+            }
+
+            saveToLocalStorage();
+            populateServerDropdown();
+            renderCharacterList();
+            renderDashboard();
+            updateCurrencyTotals();
+            hideCharacterModal();
+            if (selectedCharacterId === editingCharacterId) renderCharacterDetail();
+        }
+
+        function deleteCharacter(charId) {
+            if (confirm('Delete this character?')) {
+                characters = characters.filter(c => c.id !== charId);
+                if (selectedCharacterId === charId) selectedCharacterId = null;
+                saveToLocalStorage();
+                populateServerDropdown();
+                renderCharacterList();
+                renderDashboard();
+                updateCurrencyTotals();
+                showDashboard();
+            }
+        }
+
+        // Local Storage
+        function saveToLocalStorage() {
+            localStorage.setItem('swtor_characters', JSON.stringify(characters));
+            localStorage.setItem('swtor_guilds', JSON.stringify(guilds));
+            localStorage.setItem('swtor_guild_yield', guildYield);
+            localStorage.setItem('swtor_selected_server', selectedServer);
+        }
+
+        function loadFromLocalStorage() {
+            const saved = localStorage.getItem('swtor_characters');
+            const savedGuilds = localStorage.getItem('swtor_guilds');
+            const savedYield = localStorage.getItem('swtor_guild_yield');
+            const savedServer = localStorage.getItem('swtor_selected_server');
+
+            if (saved) characters = JSON.parse(saved);
+            if (savedGuilds) guilds = JSON.parse(savedGuilds);
+            if (savedYield) { guildYield = savedYield; setGuildYield(guildYield, false); }
+            if (savedServer) selectedServer = savedServer;
+        }
+
+        // Export/Import Data
+        function exportData() {
+            const data = {
+                version: '1.1',
+                exportDate: new Date().toISOString(),
+                characters: characters,
+                guilds: guilds,
+                settings: {
+                    guildYield: guildYield,
+                    selectedServer: selectedServer,
+                    collapsedSections: JSON.parse(localStorage.getItem('swtor_collapsed_sections') || '{}')
+                }
+            };
+
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `swtor_backup_${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function importData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+
+                    // Validate data structure
+                    if (!data.characters || !Array.isArray(data.characters)) {
+                        alert('Invalid backup file: missing characters data');
+                        return;
+                    }
+
+                    // Confirm import
+                    const charCount = data.characters.length;
+                    const guildCount = data.guilds ? data.guilds.length : 0;
+                    const exportDate = data.exportDate ? new Date(data.exportDate).toLocaleDateString() : 'Unknown';
+
+                    if (!confirm(`Import backup from ${exportDate}?\n\nThis will replace your current data with:\n- ${charCount} characters\n- ${guildCount} guilds\n\nThis action cannot be undone.`)) {
+                        event.target.value = '';
+                        return;
+                    }
+
+                    // Import characters
+                    characters = data.characters;
+
+                    // Import guilds if available
+                    if (data.guilds && Array.isArray(data.guilds)) {
+                        guilds = data.guilds;
+                    }
+
+                    // Import settings if available
+                    if (data.settings) {
+                        if (data.settings.guildYield) {
+                            guildYield = data.settings.guildYield;
+                            setGuildYield(guildYield, false);
+                        }
+                        if (data.settings.selectedServer) {
+                            selectedServer = data.settings.selectedServer;
+                        }
+                        if (data.settings.collapsedSections) {
+                            localStorage.setItem('swtor_collapsed_sections', JSON.stringify(data.settings.collapsedSections));
+                            collapsedSections = data.settings.collapsedSections;
+                        }
+                    }
+
+                    // Save and refresh
+                    saveToLocalStorage();
+                    populateServerDropdown();
+                    renderGuildList();
+                    renderCharacterList();
+                    renderDashboard();
+                    updateCurrencyTotals();
+                    showDashboard();
+
+                    alert(`Successfully imported ${charCount} characters and ${guildCount} guilds!`);
+                } catch (err) {
+                    alert('Error reading backup file: ' + err.message);
+                }
+
+                // Reset file input
+                event.target.value = '';
+            };
+            reader.readAsText(file);
+        }
+
+        // Weekly Reset
+        function updateResetTimer() {
+            try {
+                const timeUntil = getTimeUntilReset();
+                const timerEl = document.getElementById('resetTimer');
+                if (!timerEl) return;
+
+                if (timeUntil.total <= 0) {
+                    checkWeeklyReset();
+                    renderCharacterList();
+                    renderDashboard();
+                    updateCurrencyTotals();
+                }
+
+                if (timeUntil.days > 0) {
+                    timerEl.textContent = `${timeUntil.days}d ${timeUntil.hours}h ${timeUntil.minutes}m`;
+                } else if (timeUntil.hours > 0) {
+                    timerEl.textContent = `${timeUntil.hours}h ${timeUntil.minutes}m`;
+                } else {
+                    timerEl.textContent = `${timeUntil.minutes}m`;
+                }
+            } catch (e) {
+                console.error('Timer error:', e);
+            }
+        }
+
+        function checkWeeklyReset() {
+            const lastResetKey = 'swtor_last_weekly_reset';
+            const lastReset = localStorage.getItem(lastResetKey);
+            const now = new Date();
+            const lastTuesday = getLastTuesdayReset(now);
+
+            if (!lastReset || new Date(lastReset) < lastTuesday) {
+                characters.forEach(char => { char.conquestComplete = false; char.operations = {}; });
+                saveToLocalStorage();
+                localStorage.setItem(lastResetKey, now.toISOString());
+            }
+        }
+
+        function getTimeUntilReset() {
+            const now = new Date();
+            const next = getNextTuesdayReset(now);
+            const diff = next - now;
+            return {
+                days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+                hours: Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
+                minutes: Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)),
+                total: diff
+            };
+        }
+
+        function getLastTuesdayReset(from) {
+            const d = new Date(from);
+            d.setUTCHours(12, 0, 0, 0);
+            const day = d.getUTCDay();
+            let diff = day === 2 ? (from.getUTCHours() < 12 ? 7 : 0) : (day < 2 ? day + 5 : day - 2);
+            d.setUTCDate(d.getUTCDate() - diff);
+            return d;
+        }
+
+        function getNextTuesdayReset(from) {
+            const d = new Date(from);
+            d.setUTCHours(12, 0, 0, 0);
+            const day = d.getUTCDay();
+            let diff = day === 2 ? (from.getUTCHours() >= 12 ? 7 : 0) : (day < 2 ? 2 - day : 9 - day);
+            d.setUTCDate(d.getUTCDate() + diff);
+            return d;
+        }
+
+        // Mobile sidebar
+        function toggleMobileSidebar() {
+            document.querySelector('.sidebar').classList.toggle('open');
+            document.querySelector('.sidebar-overlay').classList.toggle('active');
+        }
+
+        function closeMobileSidebar() {
+            document.querySelector('.sidebar').classList.remove('open');
+            document.querySelector('.sidebar-overlay').classList.remove('active');
+        }
+    </script>
+</body>
+</html>

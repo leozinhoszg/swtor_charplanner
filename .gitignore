@@ -16,3 +16,5 @@ build/
 # Arquivos de contexto local
 contexto.md
 www.charplanner.com/
+
+.vercel

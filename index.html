@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/x-icon" href="saber.ico">
     <title>SWTOR Augment Calculator</title>
     <style>
         * {
@@ -10,6 +11,69 @@
             margin: 0;
             padding: 0;
         }
+
+        /* Animations - Framer Motion style */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .animate-fadeInUp {
+            animation: fadeInUp 0.4s ease-out forwards;
+        }
+
+        .animate-fadeIn {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+
+        .animate-scaleIn {
+            animation: scaleIn 0.3s ease-out forwards;
+        }
+
+        .animate-slideInLeft {
+            animation: slideInLeft 0.3s ease-out forwards;
+        }
+
+        /* Staggered animations */
+        .stagger-1 { animation-delay: 0.05s; opacity: 0; }
+        .stagger-2 { animation-delay: 0.1s; opacity: 0; }
+        .stagger-3 { animation-delay: 0.15s; opacity: 0; }
+        .stagger-4 { animation-delay: 0.2s; opacity: 0; }
+        .stagger-5 { animation-delay: 0.25s; opacity: 0; }
+        .stagger-6 { animation-delay: 0.3s; opacity: 0; }
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -218,6 +282,28 @@
         .spec-role.tank { background: rgba(52, 152, 219, 0.3); color: #3498db; border: 1px solid #3498db; }
         .spec-role.dps { background: rgba(231, 76, 60, 0.3); color: #e74c3c; border: 1px solid #e74c3c; }
         .spec-role.healer { background: rgba(46, 204, 113, 0.3); color: #2ecc71; border: 1px solid #2ecc71; }
+
+        .spec-icons {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .spec-icons .class-icon {
+            width: 28px;
+            height: 28px;
+            min-width: 28px;
+            border-radius: 4px;
+            object-fit: contain;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2px;
+        }
+
+        .spec-icons .role-icon {
+            width: 18px;
+            height: 18px;
+            object-fit: contain;
+        }
 
         .spec-info {
             flex: 1;
@@ -585,6 +671,39 @@
             padding: 15px;
         }
 
+        .class-selection-panel {
+            background: linear-gradient(180deg, #0a1929 0%, #00050D 100%);
+            border: 2px solid #1a4a6a;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .save-build-btn {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            background: linear-gradient(180deg, #1a5a3a 0%, #0a2a1a 100%);
+            border: 2px solid #4caf50;
+            border-radius: 5px;
+            color: #4caf50;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: all 0.2s;
+        }
+
+        .save-build-btn:hover:not(:disabled) {
+            background: linear-gradient(180deg, #2a6a4a 0%, #1a3a2a 100%);
+            box-shadow: 0 0 10px rgba(76, 175, 80, 0.4);
+        }
+
+        .save-build-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
         .config-title {
             color: #00bfff;
             font-size: 12px;
@@ -773,6 +892,7 @@
         .augment-indicator.critical { border-color: #f44336; background: rgba(244, 67, 54, 0.7); }
         .augment-indicator.accuracy { border-color: #ffd700; background: rgba(255, 215, 0, 0.7); }
         .augment-indicator.alacrity { border-color: #4caf50; background: rgba(76, 175, 80, 0.7); }
+        .augment-indicator.empty { border-color: #444; background: rgba(68, 68, 68, 0.4); }
 
         .augment-indicator {
             cursor: pointer;
@@ -781,6 +901,31 @@
         .augment-indicator:hover {
             transform: scale(1.2);
             box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Implant Info Tooltip */
+        #implantTooltip {
+            position: absolute;
+            background-color: #00050D;
+            border: 2px solid #96D6F1;
+            border-radius: 5px;
+            padding: 10px 15px;
+            z-index: 200;
+            display: none;
+            font-size: 11px;
+            min-width: 180px;
+        }
+
+        .implant-tooltip-title {
+            font-weight: bold;
+            color: #e7cb6e;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .implant-tooltip-stat {
+            color: #96D6F1;
+            font-size: 11px;
         }
 
         /* Augment Selection Tooltip */
@@ -972,7 +1117,7 @@
             background: rgba(255, 255, 255, 0.2);
         }
 
-        /* Right Panel - Gear Slots (like the game) */
+        /* Right Panel - Gear Slots */
         .right-panel {
             display: flex;
             flex-direction: column;
@@ -1005,6 +1150,16 @@
 
         .gear-grid-3 {
             grid-template-columns: repeat(3, 1fr);
+        }
+
+        /* Armor grid: Head centered on top, then 3 columns */
+        .gear-armor {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .gear-armor .head-item {
+            grid-column: 1 / -1;
+            justify-self: center;
         }
 
         /* Gear Slot */
@@ -1311,607 +1466,605 @@
             border-bottom: 1px solid #1a4a6a;
             margin-bottom: 6px;
         }
+
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: none;
+            position: fixed;
+            top: 8px;
+            left: 8px;
+            z-index: 1001;
+            background: linear-gradient(180deg, #0a1929 0%, #00050D 100%);
+            border: 1px solid #1a4a6a;
+            border-radius: 5px;
+            padding: 6px 10px;
+            cursor: pointer;
+            color: #6AB6D2;
+            font-size: 16px;
+            width: 36px;
+            height: 36px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-menu-btn:hover {
+            background: linear-gradient(180deg, #1a2939 0%, #0a1520 100%);
+            border-color: #00bfff;
+            color: #00bfff;
+        }
+
+        /* Sidebar Overlay for Mobile */
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 999;
+        }
+
+        .sidebar-overlay.active {
+            display: block;
+        }
+
+        /* Mobile Close Button */
+        .sidebar-close-btn {
+            display: none;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            color: #e74c3c;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        /* Character Selector */
+        .character-selector-section {
+            padding: 10px 15px;
+            border-bottom: 2px solid #1a4a6a;
+        }
+
+        .character-selector-label {
+            font-size: 10px;
+            color: #6AB6D2;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .character-selector {
+            width: 100%;
+            padding: 8px 10px;
+            background: #0a1929;
+            border: 1px solid #1a4a6a;
+            color: #96D6F1;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .character-selector:focus {
+            outline: none;
+            border-color: #00bfff;
+        }
+
+        .character-selector option {
+            background: #0a1929;
+            color: #96D6F1;
+        }
+
+        .character-selector optgroup {
+            color: #00bfff;
+            background: #0a1929;
+        }
+
+        .save-to-char-btn {
+            width: 100%;
+            padding: 10px;
+            background: linear-gradient(180deg, #1a5a3a 0%, #0a2a1a 100%);
+            border: 2px solid #4caf50;
+            border-radius: 5px;
+            color: #4caf50;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: all 0.2s;
+        }
+
+        .save-to-char-btn:hover:not(:disabled) {
+            background: linear-gradient(180deg, #2a6a4a 0%, #1a3a2a 100%);
+            box-shadow: 0 0 10px rgba(76, 175, 80, 0.4);
+        }
+
+        .save-to-char-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .current-char-info {
+            font-size: 10px;
+            color: #4caf50;
+            text-align: center;
+            margin-top: 6px;
+            padding: 4px;
+            background: rgba(76, 175, 80, 0.1);
+            border-radius: 3px;
+            display: none;
+        }
+
+        .current-char-info.active {
+            display: block;
+        }
+
+        /* Creator Credit */
+        .creator-credit {
+            padding: 10px;
+            border-top: 2px solid #1a4a6a;
+            text-align: center;
+            flex-shrink: 0;
+            margin-top: auto;
+        }
+
+        .creator-credit-label {
+            font-size: 10px;
+            color: #4a8aa8;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .creator-logo {
+            width: 80px;
+            height: auto;
+            opacity: 0.8;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+
+        .creator-logo:hover {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+
+        .discord-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 10px;
+            padding: 8px 12px;
+            background: rgba(88, 101, 242, 0.2);
+            border: 1px solid #5865F2;
+            border-radius: 6px;
+            text-decoration: none;
+            color: #96D6F1;
+            font-size: 12px;
+            transition: all 0.2s ease;
+        }
+
+        .discord-link:hover {
+            background: rgba(88, 101, 242, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(88, 101, 242, 0.3);
+        }
+
+        .discord-icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Mobile Responsive Styles */
+        @media (max-width: 900px) {
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            .sidebar-close-btn {
+                display: block;
+            }
+
+            .sidebar {
+                position: fixed;
+                left: -300px;
+                top: 0;
+                height: 100vh;
+                z-index: 1000;
+                transition: left 0.3s ease;
+                width: 280px;
+            }
+
+            .sidebar.open {
+                left: 0;
+            }
+
+            body {
+                padding-top: 0;
+                display: block;
+            }
+
+            .main-content {
+                padding: 50px 10px 10px 10px;
+                height: auto;
+                overflow: visible;
+            }
+
+            .header {
+                display: none;
+            }
+
+            .main-layout {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            /* ===== TOP SECTION: Class Selection + Config (horizontal) ===== */
+            .left-panel {
+                order: 1;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+                width: 100%;
+            }
+
+            .class-selection-panel {
+                order: 1;
+                margin-bottom: 0;
+                padding: 8px;
+            }
+
+            .config-panel {
+                order: 2;
+                padding: 8px;
+            }
+
+            /* Hide character info on mobile - not essential */
+            .character-info {
+                display: none !important;
+            }
+
+            /* Details panel - more compact, centered */
+            .stats-panel {
+                order: 3;
+                grid-column: 1 / -1;
+                padding: 8px;
+                text-align: center;
+            }
+
+            .stats-panel .stats-title {
+                font-size: 10px;
+                margin-bottom: 6px;
+            }
+
+            .stats-panel .stat-row {
+                display: inline-flex;
+                gap: 5px;
+                margin: 0 10px;
+                padding: 2px 0;
+                border: none;
+                font-size: 11px;
+                justify-content: center;
+            }
+
+            .stats-panel .details-content {
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            /* Config compact */
+            .config-title {
+                font-size: 10px;
+                margin-bottom: 6px;
+            }
+
+            .config-row {
+                margin-bottom: 5px;
+            }
+
+            .config-row label {
+                font-size: 8px;
+                margin-bottom: 1px;
+            }
+
+            .config-row select {
+                font-size: 9px;
+                padding: 3px 5px;
+            }
+
+            .config-row.checkbox-row {
+                font-size: 9px;
+            }
+
+            .config-row.checkbox-row .checkbox-label {
+                font-size: 8px;
+            }
+
+            .thresholds-info {
+                font-size: 8px;
+                padding: 5px;
+                margin-top: 5px;
+            }
+
+            .save-build-btn {
+                padding: 6px 10px;
+                font-size: 9px;
+                margin-top: 5px;
+            }
+
+            /* ===== MIDDLE SECTION: Gear (same as desktop - vertical stack) ===== */
+            .right-panel {
+                order: 2;
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .gear-section {
+                padding: 10px;
+            }
+
+            .gear-section-title {
+                font-size: 10px;
+                margin-bottom: 6px;
+                letter-spacing: 1px;
+            }
+
+            .gear-grid {
+                gap: 6px;
+            }
+
+            .gear-item {
+                margin-bottom: 0;
+            }
+
+            .gear-slot {
+                width: 50px;
+                height: 50px;
+            }
+
+            .gear-slot img {
+                width: 44px;
+                height: 44px;
+            }
+
+            .gear-slot-label {
+                font-size: 8px;
+            }
+
+            .augment-indicator {
+                width: 12px;
+                height: 12px;
+                top: -2px;
+                right: -2px;
+            }
+
+            /* Item rating */
+            .item-rating {
+                padding: 8px;
+            }
+
+            .item-rating-label {
+                font-size: 10px;
+            }
+
+            .item-rating-value {
+                font-size: 22px;
+            }
+
+            /* Hide suggestions panel on mobile to save space */
+            .suggestions-panel {
+                display: none !important;
+            }
+
+            /* ===== BOTTOM SECTION: Stats Breakdown ===== */
+            .center-panel {
+                order: 3;
+                width: 100%;
+                gap: 8px;
+            }
+
+            .optimize-btn {
+                padding: 8px 20px;
+                font-size: 11px;
+                width: 100%;
+            }
+
+            /* Distribution and augments panels side by side */
+            .augments-panel {
+                padding: 8px;
+            }
+
+            .augments-title {
+                font-size: 10px;
+                margin-bottom: 6px;
+            }
+
+            .augments-grid {
+                gap: 5px;
+            }
+
+            .augment-item {
+                padding: 5px;
+            }
+
+            .augment-count {
+                font-size: 18px;
+            }
+
+            .augment-type {
+                font-size: 7px;
+            }
+
+            .augments-summary {
+                font-size: 10px;
+                gap: 10px;
+            }
+
+            /* Breakdown panel */
+            .breakdown-panel {
+                padding: 8px;
+            }
+
+            .breakdown-title {
+                font-size: 11px;
+                margin-bottom: 6px;
+            }
+
+            .breakdown-table {
+                font-size: 9px;
+            }
+
+            .breakdown-table th, .breakdown-table td {
+                padding: 3px 2px;
+            }
+
+            /* Tooltips centered for mobile */
+            #tooltipEl, #augmentTooltip, #tacticalTooltip, #implantTooltip {
+                position: fixed;
+                left: 50% !important;
+                top: 50% !important;
+                transform: translate(-50%, -50%);
+                max-width: 90vw;
+                max-height: 80vh;
+                overflow-y: auto;
+            }
+        }
+
+        /* Smaller phones */
+        @media (max-width: 480px) {
+            .main-content {
+                padding: 45px 5px 5px 5px;
+            }
+
+            /* Stack class selection and config vertically on very small screens */
+            .left-panel {
+                grid-template-columns: 1fr;
+            }
+
+            /* Keep vertical stack layout - same as desktop */
+            .right-panel {
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+            }
+
+            .gear-section {
+                padding: 8px;
+            }
+
+            .gear-section-title {
+                font-size: 9px;
+            }
+
+            .gear-grid {
+                gap: 5px;
+            }
+
+            .gear-slot {
+                width: 45px;
+                height: 45px;
+            }
+
+            .gear-slot img {
+                width: 38px;
+                height: 38px;
+            }
+
+            .gear-slot-label {
+                font-size: 7px;
+            }
+
+            .augment-indicator {
+                width: 10px;
+                height: 10px;
+            }
+
+            .config-row select {
+                font-size: 8px;
+                padding: 2px 4px;
+            }
+
+            .breakdown-table {
+                font-size: 8px;
+            }
+
+            .augment-count {
+                font-size: 16px;
+            }
+
+            .item-rating-value {
+                font-size: 18px;
+            }
+        }
     </style>
 </head>
 <body>
-    <!-- Sidebar -->
+    <!-- Mobile Menu Button -->
+    <button class="mobile-menu-btn" onclick="toggleMobileSidebar()">☰</button>
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" onclick="closeMobileSidebar()"></div>
+
+    <!-- Sidebar - Dynamic Saved Builds -->
     <div class="sidebar">
+        <button class="sidebar-close-btn" onclick="closeMobileSidebar()">✕</button>
         <div class="sidebar-header">
-            <div class="sidebar-title">Character Builds</div>
+            <div class="sidebar-title">Saved Builds</div>
         </div>
 
-        <!-- Home Button -->
+        <!-- Navigation -->
         <div class="home-section">
-            <div class="home-btn active" id="homeBtn" onclick="goToHome()">
-                <span class="home-icon">&#8962;</span>
-                <span>Custom Build</span>
-            </div>
-            <div class="clear-btn" onclick="clearCalculator()">
+            <a href="characters.html" class="home-btn" style="text-decoration: none; margin-bottom: 8px;">
+                <span class="home-icon">&#128100;</span>
+                <span>Character Manager</span>
+            </a>
+            <div class="clear-btn" onclick="clearCalculator()" style="margin-top:0;">
                 <span class="clear-icon">&#8635;</span>
-                <span>Reset</span>
+                <span>Reset Calculator</span>
             </div>
         </div>
 
-        <!-- EMPIRE FACTION -->
-        <div class="faction-header empire">EMPIRE</div>
-
-        <!-- Juggernaut -->
-        <div class="class-section">
-            <div class="class-header" onclick="toggleClass(this)">
-                <div class="class-icon"><img src="classes/juggernault.png" alt="Juggernaut"></div>
-                <span class="class-name">Juggernaut</span>
-                <span class="class-arrow">▶</span>
-            </div>
-            <div class="spec-list">
-                <div class="spec-item" onclick="selectSpec('juggernaut-immortal', event)">
-                    <div class="spec-role tank"><img src="classes/tank.png" alt="Tank"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Immortal</div>
-                        <div class="spec-tactical">Grit Teeth</div>
-                        <div class="spec-implants">Force Resistance + Retaliator + Second Wind</div>
-                    </div>
-                </div>
-                <div class="spec-item" onclick="selectSpec('juggernaut-vengeance', event)">
-                    <div class="spec-role dps"><img src="classes/dps.png" alt="DPS"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Vengeance</div>
-                        <div class="spec-tactical">Hemophilic Slash (ST) / Cut to Pieces (AoE)</div>
-                        <div class="spec-implants">Fearless Victor + Champion's Precision</div>
-                    </div>
-                </div>
-                <div class="spec-item" onclick="selectSpec('juggernaut-rage', event)">
-                    <div class="spec-role dps"><img src="classes/dps.png" alt="DPS"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Rage</div>
-                        <div class="spec-tactical">Cauterized Coronary</div>
-                        <div class="spec-implants">Fearless Victor + Champion's Precision</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Marauder -->
-        <div class="class-section">
-            <div class="class-header" onclick="toggleClass(this)">
-                <div class="class-icon"><img src="classes/marauder.png" alt="Marauder"></div>
-                <span class="class-name">Marauder</span>
-                <span class="class-arrow">▶</span>
-            </div>
-            <div class="spec-list">
-                <div class="spec-item" onclick="selectSpec('marauder-annihilation', event)">
-                    <div class="spec-role dps"><img src="classes/dps.png" alt="DPS"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Annihilation</div>
-                        <div class="spec-tactical">Spiteful Saber</div>
-                        <div class="spec-implants">Dispatcher + Berserker's Call</div>
-                    </div>
-                </div>
-                <div class="spec-item" onclick="selectSpec('marauder-carnage', event)">
-                    <div class="spec-role dps"><img src="classes/dps.png" alt="DPS"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Carnage</div>
-                        <div class="spec-tactical">Shard of Mortis</div>
-                        <div class="spec-implants">Fearless Victor + Dispatcher</div>
-                    </div>
-                </div>
-                <div class="spec-item" onclick="selectSpec('marauder-fury', event)">
-                    <div class="spec-role dps"><img src="classes/dps.png" alt="DPS"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Fury</div>
-                        <div class="spec-tactical">Cauterized Coronary</div>
-                        <div class="spec-implants">Fearless Victor + Berserker's Call</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Assassin -->
-        <div class="class-section">
-            <div class="class-header" onclick="toggleClass(this)">
-                <div class="class-icon"><img src="classes/assassin.png" alt="Assassin"></div>
-                <span class="class-name">Assassin</span>
-                <span class="class-arrow">▶</span>
-            </div>
-            <div class="spec-list">
-                <div class="spec-item" onclick="selectSpec('assassin-darkness', event)">
-                    <div class="spec-role tank"><img src="classes/tank.png" alt="Tank"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Darkness</div>
-                        <div class="spec-tactical">Two Cloaks</div>
-                        <div class="spec-implants">Force Resistance + Dynamic Force + Ballast Point</div>
-                    </div>
-                </div>
-                <div class="spec-item" onclick="selectSpec('assassin-deception', event)">
-                    <div class="spec-role dps"><img src="classes/dps.png" alt="DPS"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Deception</div>
-                        <div class="spec-tactical">The Awakened Flame</div>
-                        <div class="spec-implants">Dynamic Force + Force Training</div>
-                    </div>
-                </div>
-                <div class="spec-item" onclick="selectSpec('assassin-hatred', event)">
-                    <div class="spec-role dps"><img src="classes/dps.png" alt="DPS"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Hatred</div>
-                        <div class="spec-tactical">Two Time Trouble</div>
-                        <div class="spec-implants">Dynamic Force + Force Training</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Sorcerer -->
-        <div class="class-section">
-            <div class="class-header" onclick="toggleClass(this)">
-                <div class="class-icon"><img src="classes/sorcerer.png" alt="Sorcerer"></div>
-                <span class="class-name">Sorcerer</span>
-                <span class="class-arrow">▶</span>
-            </div>
-            <div class="spec-list">
-                <div class="spec-item" onclick="selectSpec('sorcerer-corruption', event)">
-                    <div class="spec-role healer"><img src="classes/heal.png" alt="Healer"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Corruption</div>
-                        <div class="spec-tactical">One for All</div>
-                        <div class="spec-implants">Unmatched Haste + Revitalize + Dynamic Force</div>
-                    </div>
-                </div>
-                <div class="spec-item" onclick="selectSpec('sorcerer-lightning', event)">
-                    <div class="spec-role dps"><img src="classes/dps.png" alt="DPS"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Lightning</div>
-                        <div class="spec-tactical">Stormwatch</div>
-                        <div class="spec-implants">Unmatched Haste + Gathering Storm</div>
-                    </div>
-                </div>
-                <div class="spec-item" onclick="selectSpec('sorcerer-madness', event)">
-                    <div class="spec-role dps"><img src="classes/dps.png" alt="DPS"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Madness</div>
-                        <div class="spec-tactical">Tempest of Rho</div>
-                        <div class="spec-implants">Unmatched Haste + Gathering Storm</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Sniper -->
-        <div class="class-section">
-            <div class="class-header" onclick="toggleClass(this)">
-                <div class="class-icon"><img src="classes/sniper.png" alt="Sniper"></div>
-                <span class="class-name">Sniper</span>
-                <span class="class-arrow">▶</span>
-            </div>
-            <div class="spec-list">
-                <div class="spec-item" onclick="selectSpec('sniper-marksmanship', event)">
-                    <div class="spec-role dps"><img src="classes/dps.png" alt="DPS"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Marksmanship</div>
-                        <div class="spec-tactical">Agitating Energies</div>
-                        <div class="spec-implants">Locked and Loaded + Energy Regulators + Improved Targeting</div>
-                    </div>
-                </div>
-                <div class="spec-item" onclick="selectSpec('sniper-engineering', event)">
-                    <div class="spec-role dps"><img src="classes/dps.png" alt="DPS"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Engineering</div>
-                        <div class="spec-tactical">Ruthless Interrogation</div>
-                        <div class="spec-implants">Locked and Loaded + Energy Regulators</div>
-                    </div>
-                </div>
-                <div class="spec-item" onclick="selectSpec('sniper-virulence', event)">
-                    <div class="spec-role dps"><img src="classes/dps.png" alt="DPS"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Virulence</div>
-                        <div class="spec-tactical">Exploited Weakness (ST) / Airborne Agents (AoE)</div>
-                        <div class="spec-implants">Locked and Loaded + Improved Targeting + Energy Regulators</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Operative -->
-        <div class="class-section">
-            <div class="class-header" onclick="toggleClass(this)">
-                <div class="class-icon"><img src="classes/operative.png" alt="Operative"></div>
-                <span class="class-name">Operative</span>
-                <span class="class-arrow">▶</span>
-            </div>
-            <div class="spec-list">
-                <div class="spec-item" onclick="selectSpec('operative-medicine', event)">
-                    <div class="spec-role healer"><img src="classes/heal.png" alt="Healer"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Medicine</div>
-                        <div class="spec-tactical">Critical Surgery</div>
-                        <div class="spec-implants">Tactician + Aggressive Treatment</div>
-                    </div>
-                </div>
-                <div class="spec-item" onclick="selectSpec('operative-concealment', event)">
-                    <div class="spec-role dps"><img src="classes/dps.png" alt="DPS"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Concealment</div>
-                        <div class="spec-tactical">Acid Lash (ST) / Explosive Cells (AoE)</div>
-                        <div class="spec-implants">Locked and Loaded + Tactician</div>
-                    </div>
-                </div>
-                <div class="spec-item" onclick="selectSpec('operative-lethality', event)">
-                    <div class="spec-role dps"><img src="classes/dps.png" alt="DPS"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Lethality</div>
-                        <div class="spec-tactical">Synox Shots (ST) / Viral Elements (AoE)</div>
-                        <div class="spec-implants">Locked and Loaded + Tactician</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Powertech -->
-        <div class="class-section">
-            <div class="class-header" onclick="toggleClass(this)">
-                <div class="class-icon"><img src="classes/powertech.png" alt="Powertech"></div>
-                <span class="class-name">Powertech</span>
-                <span class="class-arrow">▶</span>
-            </div>
-            <div class="spec-list">
-                <div class="spec-item" onclick="selectSpec('powertech-shieldtech', event)">
-                    <div class="spec-role tank"><img src="classes/tank.png" alt="Tank"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Shield Tech</div>
-                        <div class="spec-tactical">Thermal Screen</div>
-                        <div class="spec-implants">Supercommando + Squad Leader + Shock Trooper</div>
-                    </div>
-                </div>
-                <div class="spec-item" onclick="selectSpec('powertech-ap', event)">
-                    <div class="spec-role dps"><img src="classes/dps.png" alt="DPS"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Advanced Prototype</div>
-                        <div class="spec-tactical">Energized Vambrace</div>
-                        <div class="spec-implants">Shock Trooper + Mandalorian Armaments</div>
-                    </div>
-                </div>
-                <div class="spec-item" onclick="selectSpec('powertech-pyrotech', event)">
-                    <div class="spec-role dps"><img src="classes/dps.png" alt="DPS"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Pyrotech</div>
-                        <div class="spec-tactical">Flame Dissipation</div>
-                        <div class="spec-implants">Shock Trooper + Mandalorian Armaments</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Mercenary -->
-        <div class="class-section">
-            <div class="class-header" onclick="toggleClass(this)">
-                <div class="class-icon"><img src="classes/mercenary.png" alt="Mercenary"></div>
-                <span class="class-name">Mercenary</span>
-                <span class="class-arrow">▶</span>
-            </div>
-            <div class="spec-list">
-                <div class="spec-item" onclick="selectSpec('mercenary-bodyguard', event)">
-                    <div class="spec-role healer"><img src="classes/heal.png" alt="Healer"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Bodyguard</div>
-                        <div class="spec-tactical">SC-4 Treatment Scanner</div>
-                        <div class="spec-implants">Concentrated Fire + Overcharged Cell</div>
-                    </div>
-                </div>
-                <div class="spec-item" onclick="selectSpec('mercenary-arsenal', event)">
-                    <div class="spec-role dps"><img src="classes/dps.png" alt="DPS"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Arsenal</div>
-                        <div class="spec-tactical">Primed Ignition</div>
-                        <div class="spec-implants">Concentrated Fire + Overcharged Cell</div>
-                    </div>
-                </div>
-                <div class="spec-item" onclick="selectSpec('mercenary-io', event)">
-                    <div class="spec-role dps"><img src="classes/dps.png" alt="DPS"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Innovative Ordnance</div>
-                        <div class="spec-tactical">Energized Charges</div>
-                        <div class="spec-implants">Concentrated Fire + Overcharged Cell</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- REPUBLIC FACTION -->
-        <div class="faction-header republic">REPUBLIC</div>
-
-        <!-- Guardian -->
-        <div class="class-section">
-            <div class="class-header" onclick="toggleClass(this)">
-                <div class="class-icon"><img src="classes/guardian.png" alt="Guardian"></div>
-                <span class="class-name">Guardian</span>
-                <span class="class-arrow">▶</span>
-            </div>
-            <div class="spec-list">
-                <div class="spec-item" onclick="selectSpec('guardian-defense', event)">
-                    <div class="spec-role tank"><img src="classes/tank.png" alt="Tank"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Defense</div>
-                        <div class="spec-tactical">Grit Teeth</div>
-                        <div class="spec-implants">Force Resistance + Retaliator + Second Wind</div>
-                    </div>
-                </div>
-                <div class="spec-item" onclick="selectSpec('guardian-vigilance', event)">
-                    <div class="spec-role dps"><img src="classes/dps.png" alt="DPS"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Vigilance</div>
-                        <div class="spec-tactical">Hemophilic Slash (ST) / Cut to Pieces (AoE)</div>
-                        <div class="spec-implants">Fearless Victor + Champion's Precision</div>
-                    </div>
-                </div>
-                <div class="spec-item" onclick="selectSpec('guardian-focus', event)">
-                    <div class="spec-role dps"><img src="classes/dps.png" alt="DPS"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Focus</div>
-                        <div class="spec-tactical">Cauterized Coronary</div>
-                        <div class="spec-implants">Fearless Victor + Champion's Precision</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Sentinel -->
-        <div class="class-section">
-            <div class="class-header" onclick="toggleClass(this)">
-                <div class="class-icon"><img src="classes/sentinel.png" alt="Sentinel"></div>
-                <span class="class-name">Sentinel</span>
-                <span class="class-arrow">▶</span>
-            </div>
-            <div class="spec-list">
-                <div class="spec-item" onclick="selectSpec('sentinel-watchman', event)">
-                    <div class="spec-role dps"><img src="classes/dps.png" alt="DPS"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Watchman</div>
-                        <div class="spec-tactical">Spiteful Saber</div>
-                        <div class="spec-implants">Dispatcher + Berserker's Call</div>
-                    </div>
-                </div>
-                <div class="spec-item" onclick="selectSpec('sentinel-combat', event)">
-                    <div class="spec-role dps"><img src="classes/dps.png" alt="DPS"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Combat</div>
-                        <div class="spec-tactical">Shard of Mortis</div>
-                        <div class="spec-implants">Fearless Victor + Dispatcher</div>
-                    </div>
-                </div>
-                <div class="spec-item" onclick="selectSpec('sentinel-concentration', event)">
-                    <div class="spec-role dps"><img src="classes/dps.png" alt="DPS"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Concentration</div>
-                        <div class="spec-tactical">Cauterized Coronary</div>
-                        <div class="spec-implants">Fearless Victor + Berserker's Call</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Shadow -->
-        <div class="class-section">
-            <div class="class-header" onclick="toggleClass(this)">
-                <div class="class-icon"><img src="classes/shadow.png" alt="Shadow"></div>
-                <span class="class-name">Shadow</span>
-                <span class="class-arrow">▶</span>
-            </div>
-            <div class="spec-list">
-                <div class="spec-item" onclick="selectSpec('shadow-kinetic', event)">
-                    <div class="spec-role tank"><img src="classes/tank.png" alt="Tank"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Kinetic Combat</div>
-                        <div class="spec-tactical">Two Cloaks</div>
-                        <div class="spec-implants">Force Resistance + Dynamic Force + Ballast Point</div>
-                    </div>
-                </div>
-                <div class="spec-item" onclick="selectSpec('shadow-infiltration', event)">
-                    <div class="spec-role dps"><img src="classes/dps.png" alt="DPS"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Infiltration</div>
-                        <div class="spec-tactical">The Awakened Flame</div>
-                        <div class="spec-implants">Dynamic Force + Force Training</div>
-                    </div>
-                </div>
-                <div class="spec-item" onclick="selectSpec('shadow-serenity', event)">
-                    <div class="spec-role dps"><img src="classes/dps.png" alt="DPS"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Serenity</div>
-                        <div class="spec-tactical">Two Time Trouble</div>
-                        <div class="spec-implants">Dynamic Force + Force Training</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Sage -->
-        <div class="class-section">
-            <div class="class-header" onclick="toggleClass(this)">
-                <div class="class-icon"><img src="classes/sage.png" alt="Sage"></div>
-                <span class="class-name">Sage</span>
-                <span class="class-arrow">▶</span>
-            </div>
-            <div class="spec-list">
-                <div class="spec-item" onclick="selectSpec('sage-seer', event)">
-                    <div class="spec-role healer"><img src="classes/heal.png" alt="Healer"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Seer</div>
-                        <div class="spec-tactical">One for All</div>
-                        <div class="spec-implants">Unmatched Haste + Revitalize + Dynamic Force</div>
-                    </div>
-                </div>
-                <div class="spec-item" onclick="selectSpec('sage-telekinetics', event)">
-                    <div class="spec-role dps"><img src="classes/dps.png" alt="DPS"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Telekinetics</div>
-                        <div class="spec-tactical">Stormwatch</div>
-                        <div class="spec-implants">Unmatched Haste + Gathering Storm</div>
-                    </div>
-                </div>
-                <div class="spec-item" onclick="selectSpec('sage-balance', event)">
-                    <div class="spec-role dps"><img src="classes/dps.png" alt="DPS"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Balance</div>
-                        <div class="spec-tactical">Tempest of Rho</div>
-                        <div class="spec-implants">Unmatched Haste + Gathering Storm</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Gunslinger -->
-        <div class="class-section">
-            <div class="class-header" onclick="toggleClass(this)">
-                <div class="class-icon"><img src="classes/gunslinger.png" alt="Gunslinger"></div>
-                <span class="class-name">Gunslinger</span>
-                <span class="class-arrow">▶</span>
-            </div>
-            <div class="spec-list">
-                <div class="spec-item" onclick="selectSpec('gunslinger-sharpshooter', event)">
-                    <div class="spec-role dps"><img src="classes/dps.png" alt="DPS"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Sharpshooter</div>
-                        <div class="spec-tactical">Agitating Energies</div>
-                        <div class="spec-implants">Locked and Loaded + Energy Regulators + Improved Targeting</div>
-                    </div>
-                </div>
-                <div class="spec-item" onclick="selectSpec('gunslinger-saboteur', event)">
-                    <div class="spec-role dps"><img src="classes/dps.png" alt="DPS"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Saboteur</div>
-                        <div class="spec-tactical">Ruthless Interrogation</div>
-                        <div class="spec-implants">Locked and Loaded + Energy Regulators</div>
-                    </div>
-                </div>
-                <div class="spec-item" onclick="selectSpec('gunslinger-dirtyfighting', event)">
-                    <div class="spec-role dps"><img src="classes/dps.png" alt="DPS"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Dirty Fighting</div>
-                        <div class="spec-tactical">Exploited Weakness (ST) / Airborne Agents (AoE)</div>
-                        <div class="spec-implants">Locked and Loaded + Improved Targeting + Energy Regulators</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Scoundrel -->
-        <div class="class-section">
-            <div class="class-header" onclick="toggleClass(this)">
-                <div class="class-icon"><img src="classes/scoundrel.png" alt="Scoundrel"></div>
-                <span class="class-name">Scoundrel</span>
-                <span class="class-arrow">▶</span>
-            </div>
-            <div class="spec-list">
-                <div class="spec-item" onclick="selectSpec('scoundrel-sawbones', event)">
-                    <div class="spec-role healer"><img src="classes/heal.png" alt="Healer"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Sawbones</div>
-                        <div class="spec-tactical">Critical Surgery</div>
-                        <div class="spec-implants">Tactician + Aggressive Treatment</div>
-                    </div>
-                </div>
-                <div class="spec-item" onclick="selectSpec('scoundrel-scrapper', event)">
-                    <div class="spec-role dps"><img src="classes/dps.png" alt="DPS"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Scrapper</div>
-                        <div class="spec-tactical">Acid Lash (ST) / Explosive Cells (AoE)</div>
-                        <div class="spec-implants">Locked and Loaded + Tactician</div>
-                    </div>
-                </div>
-                <div class="spec-item" onclick="selectSpec('scoundrel-ruffian', event)">
-                    <div class="spec-role dps"><img src="classes/dps.png" alt="DPS"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Ruffian</div>
-                        <div class="spec-tactical">Synox Shots (ST) / Viral Elements (AoE)</div>
-                        <div class="spec-implants">Locked and Loaded + Tactician</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Vanguard -->
-        <div class="class-section">
-            <div class="class-header" onclick="toggleClass(this)">
-                <div class="class-icon"><img src="classes/vanguard.png" alt="Vanguard"></div>
-                <span class="class-name">Vanguard</span>
-                <span class="class-arrow">▶</span>
-            </div>
-            <div class="spec-list">
-                <div class="spec-item" onclick="selectSpec('vanguard-shieldspecialist', event)">
-                    <div class="spec-role tank"><img src="classes/tank.png" alt="Tank"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Shield Specialist</div>
-                        <div class="spec-tactical">Thermal Screen</div>
-                        <div class="spec-implants">Supercommando + Squad Leader + Shock Trooper</div>
-                    </div>
-                </div>
-                <div class="spec-item" onclick="selectSpec('vanguard-tactics', event)">
-                    <div class="spec-role dps"><img src="classes/dps.png" alt="DPS"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Tactics</div>
-                        <div class="spec-tactical">Energized Vambrace</div>
-                        <div class="spec-implants">Shock Trooper + Mandalorian Armaments</div>
-                    </div>
-                </div>
-                <div class="spec-item" onclick="selectSpec('vanguard-plasmatech', event)">
-                    <div class="spec-role dps"><img src="classes/dps.png" alt="DPS"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Plasmatech</div>
-                        <div class="spec-tactical">Flame Dissipation</div>
-                        <div class="spec-implants">Shock Trooper + Mandalorian Armaments</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Commando -->
-        <div class="class-section">
-            <div class="class-header" onclick="toggleClass(this)">
-                <div class="class-icon"><img src="classes/commando.png" alt="Commando"></div>
-                <span class="class-name">Commando</span>
-                <span class="class-arrow">▶</span>
-            </div>
-            <div class="spec-list">
-                <div class="spec-item" onclick="selectSpec('commando-combatmedic', event)">
-                    <div class="spec-role healer"><img src="classes/heal.png" alt="Healer"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Combat Medic</div>
-                        <div class="spec-tactical">SC-4 Treatment Scanner</div>
-                        <div class="spec-implants">Concentrated Fire + Overcharged Cell</div>
-                    </div>
-                </div>
-                <div class="spec-item" onclick="selectSpec('commando-gunnery', event)">
-                    <div class="spec-role dps"><img src="classes/dps.png" alt="DPS"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Gunnery</div>
-                        <div class="spec-tactical">Primed Ignition</div>
-                        <div class="spec-implants">Concentrated Fire + Overcharged Cell</div>
-                    </div>
-                </div>
-                <div class="spec-item" onclick="selectSpec('commando-assaultspecialist', event)">
-                    <div class="spec-role dps"><img src="classes/dps.png" alt="DPS"></div>
-                    <div class="spec-info">
-                        <div class="spec-name">Assault Specialist</div>
-                        <div class="spec-tactical">Energized Charges</div>
-                        <div class="spec-implants">Concentrated Fire + Overcharged Cell</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Save Current Spec Button -->
-        <div class="spec-save-container">
-            <button id="specSaveBtn" class="spec-save-btn" onclick="saveCurrentSpecBuild()" style="display:none;">
-                Save to Current Spec
+        <!-- Character Selector -->
+        <div class="character-selector-section">
+            <label class="character-selector-label">Link to Character</label>
+            <select id="characterSelector" class="character-selector" onchange="onCharacterSelect(this.value)">
+                <option value="">-- Select Character --</option>
+                <!-- Populated by JS -->
+            </select>
+            <button class="save-to-char-btn" onclick="saveToCharacter()" id="saveToCharBtn" disabled>
+                Save Build to Character
             </button>
+            <div class="current-char-info" id="currentCharInfo"></div>
         </div>
 
-        <!-- Saved Builds -->
-        <div class="saved-builds">
-            <div class="saved-builds-title">Saved Builds</div>
+        <!-- Saved Builds List - Dynamically populated -->
+        <div class="saved-builds" style="border-top: none; padding-top: 0;">
             <div id="savedBuildsList">
-                <!-- Saved builds will be added here dynamically -->
+                <div class="empty-builds-message" style="text-align:center; color:#6AB6D2; padding: 30px 15px; font-size: 12px;">
+                    <div style="font-size: 32px; margin-bottom: 10px; opacity: 0.5;">📁</div>
+                    <div>No saved builds yet.</div>
+                    <div style="margin-top: 5px; color: #4a8aa8;">Select a class/spec and save your build to see it here.</div>
+                </div>
             </div>
-            <button class="add-build-btn" onclick="saveCurrentBuild()">+ Save Custom Build</button>
+        </div>
+
+        <!-- Creator Credit -->
+        <div class="creator-credit">
+            <div class="creator-credit-label">Created by</div>
+            <img src="the_mentor_logo.png" alt="The Mentor" class="creator-logo">
+            <a href="https://discord.gg/UQ4EzPFVDa" target="_blank" class="discord-link">
+                <img src="discord.png" alt="Discord" class="discord-icon">
+                Join Discord
+            </a>
         </div>
     </div>
 
@@ -1925,10 +2078,51 @@
             <div class="main-layout">
             <!-- Left Panel - Config & Stats -->
             <div class="left-panel">
-                <div class="character-info">
-                    <div class="character-name">DPS BUILD</div>
+                <!-- Class/Spec Selection -->
+                <div class="class-selection-panel animate-fadeInUp stagger-1">
+                    <div class="config-title">Select Class & Spec</div>
+                    <div class="config-row">
+                        <label>Class</label>
+                        <select id="classSelect" onchange="onClassChange()">
+                            <option value="">-- Select Class --</option>
+                            <optgroup label="Empire">
+                                <option value="juggernaut">Juggernaut</option>
+                                <option value="marauder">Marauder</option>
+                                <option value="assassin">Assassin</option>
+                                <option value="sorcerer">Sorcerer</option>
+                                <option value="sniper">Sniper</option>
+                                <option value="operative">Operative</option>
+                                <option value="powertech">Powertech</option>
+                                <option value="mercenary">Mercenary</option>
+                            </optgroup>
+                            <optgroup label="Republic">
+                                <option value="guardian">Guardian</option>
+                                <option value="sentinel">Sentinel</option>
+                                <option value="shadow">Shadow</option>
+                                <option value="sage">Sage</option>
+                                <option value="gunslinger">Gunslinger</option>
+                                <option value="scoundrel">Scoundrel</option>
+                                <option value="vanguard">Vanguard</option>
+                                <option value="commando">Commando</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                    <div class="config-row">
+                        <label>Specialization</label>
+                        <select id="specSelect" onchange="onSpecChange()" disabled>
+                            <option value="">-- Select Spec --</option>
+                        </select>
+                    </div>
+                    <button id="saveBuildBtn" class="save-build-btn" onclick="saveBuildToSidebar()" disabled>
+                        Save Build
+                    </button>
+                </div>
+
+                <!-- Character Info Display -->
+                <div class="character-info animate-fadeInUp stagger-2" id="characterInfoPanel" style="display:none;">
+                    <div class="character-name" id="characterClassName">--</div>
                     <div class="character-class-row">
-                        <span class="character-class">Augment Optimizer</span>
+                        <span class="character-class" id="characterSpecName">--</span>
                         <img src="classes/dps.png" alt="Role" class="character-role-icon" id="character-role-icon">
                     </div>
                 </div>
@@ -1949,7 +2143,7 @@
                     </div>
                 </div>
 
-                <div class="config-panel">
+                <div class="config-panel animate-fadeInUp stagger-3">
                     <div class="config-title">Configuration</div>
                     <div class="config-row">
                         <label>Gear Rating</label>
@@ -2075,7 +2269,7 @@
                 </div>
 
                 <!-- Breakdown -->
-                <div class="breakdown-panel" style="width:100%">
+                <div class="breakdown-panel animate-fadeInUp stagger-4" style="width:100%">
                     <div class="breakdown-title">Stats Breakdown</div>
                     <table class="breakdown-table">
                         <thead>
@@ -2092,22 +2286,22 @@
                 </div>
             </div>
 
-            <!-- Right Panel - Gear (like the game UI) -->
+            <!-- Right Panel - Gear -->
             <div class="right-panel">
                 <!-- WEAPONS -->
-                <div class="gear-section">
+                <div class="gear-section animate-fadeInUp stagger-1">
                     <div class="gear-section-title">Weapons</div>
                     <div class="gear-grid">
                         <div class="gear-item">
-                            <div class="gear-slot slot-red" id="mainhand-slot" onclick="showGearTooltip(event, 'mainhand')">
-                                <img src="items/virulent_lightsaber.png" alt="Main Hand" id="mainhand-img">
+                            <div class="gear-slot slot-empty" id="mainhand-slot" onclick="showGearTooltip(event, 'mainhand')">
+                                <img src="items/empty_mainhand_saber.png" alt="Main Hand" id="mainhand-img">
                                 <div class="augment-indicator" id="aug-mainhand" onclick="showAugmentTooltip(event, 'mainhand')"></div>
                             </div>
                             <div class="gear-slot-label">Main Hand</div>
                         </div>
                         <div class="gear-item">
-                            <div class="gear-slot slot-green" id="offhand-slot" onclick="showGearTooltip(event, 'offhand')">
-                                <img src="items/virulent_focus.png" alt="Off Hand" id="offhand-img">
+                            <div class="gear-slot slot-empty" id="offhand-slot" onclick="showGearTooltip(event, 'offhand')">
+                                <img src="items/empty_offhand_shield.png" alt="Off Hand" id="offhand-img">
                                 <div class="augment-indicator" id="aug-offhand" onclick="showAugmentTooltip(event, 'offhand')"></div>
                             </div>
                             <div class="gear-slot-label">Off Hand</div>
@@ -2116,102 +2310,107 @@
                 </div>
 
                 <!-- ARMOR -->
-                <div class="gear-section">
+                <div class="gear-section animate-fadeInUp stagger-2">
                     <div class="gear-section-title">Armor</div>
-                    <div class="gear-grid">
-                        <div class="gear-item">
-                            <div class="gear-slot" id="head-slot" onclick="showGearTooltip(event, 'head')">
-                                <img src="items/virulent_head.png" alt="Head" id="head-img">
+                    <div class="gear-grid gear-armor">
+                        <!-- Row 1: Head (centered) -->
+                        <div class="gear-item head-item">
+                            <div class="gear-slot slot-empty" id="head-slot" onclick="showGearTooltip(event, 'head')">
+                                <img src="items/empty_head.png" alt="Head" id="head-img">
                                 <div class="augment-indicator" id="aug-head" onclick="showAugmentTooltip(event, 'head')"></div>
                             </div>
                             <div class="gear-slot-label">Head</div>
                         </div>
+                        <!-- Row 2: Wrists, Chest, Gloves -->
                         <div class="gear-item">
-                            <div class="gear-slot slot-purple fixed">
-                                <img src="items/virulent_bracer.png" alt="Wrists">
+                            <div class="gear-slot slot-empty fixed" id="wrists-slot">
+                                <img src="items/empty_wrists.png" alt="Wrists" id="wrists-img">
                                 <div class="augment-indicator" id="aug-wrists" onclick="showAugmentTooltip(event, 'wrists')"></div>
                             </div>
                             <div class="gear-slot-label">Wrists</div>
                         </div>
                         <div class="gear-item">
-                            <div class="gear-slot" id="chest-slot" onclick="showGearTooltip(event, 'chest')">
-                                <img src="items/virulent_chest.png" alt="Chest" id="chest-img">
+                            <div class="gear-slot slot-empty" id="chest-slot" onclick="showGearTooltip(event, 'chest')">
+                                <img src="items/empty_chest.png" alt="Chest" id="chest-img">
                                 <div class="augment-indicator" id="aug-chest" onclick="showAugmentTooltip(event, 'chest')"></div>
                             </div>
                             <div class="gear-slot-label">Chest</div>
                         </div>
                         <div class="gear-item">
-                            <div class="gear-slot" id="gloves-slot" onclick="showGearTooltip(event, 'gloves')">
-                                <img src="items/virulent_hands.png" alt="Hands" id="gloves-img">
+                            <div class="gear-slot slot-empty" id="gloves-slot" onclick="showGearTooltip(event, 'gloves')">
+                                <img src="items/empty_hands.png" alt="Hands" id="gloves-img">
                                 <div class="augment-indicator" id="aug-gloves" onclick="showAugmentTooltip(event, 'gloves')"></div>
                             </div>
                             <div class="gear-slot-label">Hands</div>
                         </div>
+                        <!-- Row 3: Boots, Waist, Legs -->
                         <div class="gear-item">
-                            <div class="gear-slot" id="legs-slot" onclick="showGearTooltip(event, 'legs')">
-                                <img src="items/virulent_legs.png" alt="Legs" id="legs-img">
-                                <div class="augment-indicator" id="aug-legs" onclick="showAugmentTooltip(event, 'legs')"></div>
+                            <div class="gear-slot slot-empty" id="boots-slot" onclick="showGearTooltip(event, 'boots')">
+                                <img src="items/empty_feet.png" alt="Feet" id="boots-img">
+                                <div class="augment-indicator" id="aug-boots" onclick="showAugmentTooltip(event, 'boots')"></div>
                             </div>
-                            <div class="gear-slot-label">Legs</div>
+                            <div class="gear-slot-label">Feet</div>
                         </div>
                         <div class="gear-item">
-                            <div class="gear-slot slot-purple fixed">
-                                <img src="items/virulent_belt.png" alt="Waist">
+                            <div class="gear-slot slot-empty fixed" id="waist-slot">
+                                <img src="items/empty_waist.png" alt="Waist" id="waist-img">
                                 <div class="augment-indicator" id="aug-waist" onclick="showAugmentTooltip(event, 'waist')"></div>
                             </div>
                             <div class="gear-slot-label">Waist</div>
                         </div>
                         <div class="gear-item">
-                            <div class="gear-slot" id="boots-slot" onclick="showGearTooltip(event, 'boots')">
-                                <img src="items/virulent_boots.png" alt="Feet" id="boots-img">
-                                <div class="augment-indicator" id="aug-boots" onclick="showAugmentTooltip(event, 'boots')"></div>
+                            <div class="gear-slot slot-empty" id="legs-slot" onclick="showGearTooltip(event, 'legs')">
+                                <img src="items/empty_legs.png" alt="Legs" id="legs-img">
+                                <div class="augment-indicator" id="aug-legs" onclick="showAugmentTooltip(event, 'legs')"></div>
                             </div>
-                            <div class="gear-slot-label">Feet</div>
+                            <div class="gear-slot-label">Legs</div>
                         </div>
                     </div>
                 </div>
 
                 <!-- ACCESSORIES -->
-                <div class="gear-section">
+                <div class="gear-section animate-fadeInUp stagger-3">
                     <div class="gear-section-title">Accessories</div>
                     <div class="gear-grid gear-grid-3">
+                        <!-- Row 1: Earpiece, Implant, Implant -->
                         <div class="gear-item">
-                            <div class="gear-slot" id="earpiece-slot" onclick="showGearTooltip(event, 'earpiece')">
-                                <img src="items/ear_adept.png" alt="Earpiece" id="earpiece-img">
+                            <div class="gear-slot slot-empty" id="earpiece-slot" onclick="showGearTooltip(event, 'earpiece')">
+                                <img src="items/empty_ear.png" alt="Earpiece" id="earpiece-img">
                                 <div class="augment-indicator" id="aug-earpiece" onclick="showAugmentTooltip(event, 'earpiece')"></div>
                             </div>
-                            <div class="gear-slot-label">Earpiece</div>
+                            <div class="gear-slot-label">Ear</div>
                         </div>
                         <div class="gear-item">
-                            <div class="gear-slot" id="implant1-slot">
-                                <img src="items/implant_critical.png" alt="Implant" id="implant1-img">
+                            <div class="gear-slot slot-empty" id="implant1-slot" onclick="showImplantTooltip(event, 'implant1')">
+                                <img src="items/empty_implant.png" alt="Implant" id="implant1-img">
                                 <div class="augment-indicator" id="aug-implant1" onclick="showAugmentTooltip(event, 'implant1')"></div>
                             </div>
                             <div class="gear-slot-label">Implant</div>
                         </div>
                         <div class="gear-item">
-                            <div class="gear-slot" id="implant2-slot">
-                                <img src="items/implant_critical.png" alt="Implant" id="implant2-img">
+                            <div class="gear-slot slot-empty" id="implant2-slot" onclick="showImplantTooltip(event, 'implant2')">
+                                <img src="items/empty_implant.png" alt="Implant" id="implant2-img">
                                 <div class="augment-indicator" id="aug-implant2" onclick="showAugmentTooltip(event, 'implant2')"></div>
                             </div>
                             <div class="gear-slot-label">Implant</div>
                         </div>
+                        <!-- Row 2: Tactical, Relic, Relic -->
                         <div class="gear-item">
-                            <div class="gear-slot tactical-slot" id="tactical-slot" onclick="showTacticalTooltip(event)">
-                                <img src="taticals/Grit-Teeth.webp" alt="Tactical" id="tactical-img">
+                            <div class="gear-slot tactical-slot slot-empty" id="tactical-slot" onclick="showTacticalTooltip(event)">
+                                <img src="items/empty_tatical.png" alt="Tactical" id="tactical-img">
                             </div>
                             <div class="gear-slot-label">Tactical</div>
                         </div>
                         <div class="gear-item">
-                            <div class="gear-slot slot-purple fixed">
-                                <img src="items/relic_red.png" alt="Relic">
+                            <div class="gear-slot slot-empty fixed" id="relic1-slot">
+                                <img src="items/empty_relic.png" alt="Relic" id="relic1-img">
                                 <div class="augment-indicator" id="aug-relic1" onclick="showAugmentTooltip(event, 'relic1')"></div>
                             </div>
                             <div class="gear-slot-label">Relic</div>
                         </div>
                         <div class="gear-item">
-                            <div class="gear-slot slot-purple fixed">
-                                <img src="items/relic_red.png" alt="Relic">
+                            <div class="gear-slot slot-empty fixed" id="relic2-slot">
+                                <img src="items/empty_relic.png" alt="Relic" id="relic2-img">
                                 <div class="augment-indicator" id="aug-relic2" onclick="showAugmentTooltip(event, 'relic2')"></div>
                             </div>
                             <div class="gear-slot-label">Relic</div>
@@ -2222,7 +2421,7 @@
                 <!-- Item Rating -->
                 <div class="item-rating">
                     <div class="item-rating-label">Item Rating</div>
-                    <div class="item-rating-value">344</div>
+                    <div class="item-rating-value">--</div>
                 </div>
 
                 <!-- Build Suggestions Panel -->
@@ -2247,32 +2446,38 @@
         </select>
     </div>
 
+    <!-- Implant Info Tooltip -->
+    <div id="implantTooltip">
+        <div class="implant-tooltip-title" id="implantTooltipTitle">Implant Name</div>
+        <div class="implant-tooltip-stat" id="implantTooltipStat">Tertiary: Critical</div>
+    </div>
+
     <!-- Augment Selection Tooltip -->
     <div id="augmentTooltip">
         <div class="augment-tooltip-title">Select Augment</div>
         <div class="augment-option" data-tier="superior_86" onclick="selectAugmentTier('superior_86')">
-            <img src="items/augment_86_red.png" alt="Superior 86">
+            <img src="items/superior_86.png" alt="Superior 86">
             <div class="augment-option-info">
                 <div class="augment-option-name">Superior 86</div>
                 <div class="augment-option-stats">+162 Stats</div>
             </div>
         </div>
         <div class="augment-option" data-tier="advanced_86" onclick="selectAugmentTier('advanced_86')">
-            <img src="items/augment_86_red.png" alt="Advanced 86">
+            <img src="items/advanced_86.png" alt="Advanced 86">
             <div class="augment-option-info">
                 <div class="augment-option-name">Advanced 86</div>
                 <div class="augment-option-stats">+147 Stats</div>
             </div>
         </div>
         <div class="augment-option" data-tier="superior_77" onclick="selectAugmentTier('superior_77')">
-            <img src="items/augment_74_red.png" alt="Superior 77">
+            <img src="items/superior_77.png" alt="Superior 77">
             <div class="augment-option-info">
                 <div class="augment-option-name">Superior 77</div>
                 <div class="augment-option-stats">+130 Stats</div>
             </div>
         </div>
         <div class="augment-option" data-tier="advanced_74" onclick="selectAugmentTier('advanced_74')">
-            <img src="items/augment_74_red.png" alt="Advanced 74">
+            <img src="items/advanced_74.png" alt="Advanced 74">
             <div class="augment-option-info">
                 <div class="augment-option-name">Advanced 74</div>
                 <div class="augment-option-stats">+108 Stats</div>

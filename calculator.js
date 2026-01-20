@@ -7,6 +7,205 @@ const GEAR_PIECES = [
     { id: 'boots', name: 'Boots' }
 ];
 
+// Implant tertiary stats mapping
+const IMPLANT_TERTIARY = {
+    'Force Resistance': 'shield',
+    'Fearless Victor': 'critical',
+    'Dispatcher': 'alacrity',
+    'Dynamic Force': 'critical',
+    'Unmatched Haste': 'critical',
+    'Locked and Loaded': 'alacrity',
+    'Tactician': 'alacrity',
+    'Concentrated Fire': 'critical',
+    'Supercommando': 'shield',
+    'Shock Trooper': 'alacrity',
+    'Retaliator': 'shield',
+    "Champion's Precision": 'critical',
+    "Berserker's Call": 'critical',
+    'Force Training': 'alacrity',
+    'Revitalize': 'critical',
+    'Gathering Storm': 'alacrity',
+    'Energy Regulators': 'alacrity',
+    'Improved Targeting': 'critical',
+    'Aggressive Treatment': 'alacrity',
+    'Overcharged Cell': 'alacrity',
+    'Squad Leader': 'absorption',
+    'Mandalorian Armaments': 'critical',
+    'Second Wind': 'alacrity',
+    'Ballast Point': 'absorption'
+};
+
+// All classes and specs data
+const CLASSES_DATA = {
+    empire: [
+        {
+            id: 'juggernaut',
+            name: 'Juggernaut',
+            icon: 'classes/juggernaut.png',
+            specs: [
+                { id: 'juggernaut-immortal', name: 'Immortal', role: 'tank' },
+                { id: 'juggernaut-vengeance', name: 'Vengeance', role: 'dps' },
+                { id: 'juggernaut-rage', name: 'Rage', role: 'dps' }
+            ]
+        },
+        {
+            id: 'marauder',
+            name: 'Marauder',
+            icon: 'classes/marauder.png',
+            specs: [
+                { id: 'marauder-annihilation', name: 'Annihilation', role: 'dps' },
+                { id: 'marauder-carnage', name: 'Carnage', role: 'dps' },
+                { id: 'marauder-fury', name: 'Fury', role: 'dps' }
+            ]
+        },
+        {
+            id: 'assassin',
+            name: 'Assassin',
+            icon: 'classes/assassin.png',
+            specs: [
+                { id: 'assassin-darkness', name: 'Darkness', role: 'tank' },
+                { id: 'assassin-deception', name: 'Deception', role: 'dps' },
+                { id: 'assassin-hatred', name: 'Hatred', role: 'dps' }
+            ]
+        },
+        {
+            id: 'sorcerer',
+            name: 'Sorcerer',
+            icon: 'classes/sorcerer.png',
+            specs: [
+                { id: 'sorcerer-corruption', name: 'Corruption', role: 'healer' },
+                { id: 'sorcerer-lightning', name: 'Lightning', role: 'dps' },
+                { id: 'sorcerer-madness', name: 'Madness', role: 'dps' }
+            ]
+        },
+        {
+            id: 'sniper',
+            name: 'Sniper',
+            icon: 'classes/sniper.png',
+            specs: [
+                { id: 'sniper-marksmanship', name: 'Marksmanship', role: 'dps' },
+                { id: 'sniper-engineering', name: 'Engineering', role: 'dps' },
+                { id: 'sniper-virulence', name: 'Virulence', role: 'dps' }
+            ]
+        },
+        {
+            id: 'operative',
+            name: 'Operative',
+            icon: 'classes/operative.png',
+            specs: [
+                { id: 'operative-medicine', name: 'Medicine', role: 'healer' },
+                { id: 'operative-concealment', name: 'Concealment', role: 'dps' },
+                { id: 'operative-lethality', name: 'Lethality', role: 'dps' }
+            ]
+        },
+        {
+            id: 'powertech',
+            name: 'Powertech',
+            icon: 'classes/powertech.png',
+            specs: [
+                { id: 'powertech-shieldtech', name: 'Shield Tech', role: 'tank' },
+                { id: 'powertech-pyrotech', name: 'Pyrotech', role: 'dps' },
+                { id: 'powertech-ap', name: 'Advanced Prototype', role: 'dps' }
+            ]
+        },
+        {
+            id: 'mercenary',
+            name: 'Mercenary',
+            icon: 'classes/mercenary.png',
+            specs: [
+                { id: 'mercenary-bodyguard', name: 'Bodyguard', role: 'healer' },
+                { id: 'mercenary-arsenal', name: 'Arsenal', role: 'dps' },
+                { id: 'mercenary-io', name: 'Innovative Ordnance', role: 'dps' }
+            ]
+        }
+    ],
+    republic: [
+        {
+            id: 'guardian',
+            name: 'Guardian',
+            icon: 'classes/guardian.png',
+            specs: [
+                { id: 'guardian-defense', name: 'Defense', role: 'tank' },
+                { id: 'guardian-vigilance', name: 'Vigilance', role: 'dps' },
+                { id: 'guardian-focus', name: 'Focus', role: 'dps' }
+            ]
+        },
+        {
+            id: 'sentinel',
+            name: 'Sentinel',
+            icon: 'classes/sentinel.png',
+            specs: [
+                { id: 'sentinel-watchman', name: 'Watchman', role: 'dps' },
+                { id: 'sentinel-combat', name: 'Combat', role: 'dps' },
+                { id: 'sentinel-concentration', name: 'Concentration', role: 'dps' }
+            ]
+        },
+        {
+            id: 'shadow',
+            name: 'Shadow',
+            icon: 'classes/shadow.png',
+            specs: [
+                { id: 'shadow-kinetic', name: 'Kinetic Combat', role: 'tank' },
+                { id: 'shadow-infiltration', name: 'Infiltration', role: 'dps' },
+                { id: 'shadow-serenity', name: 'Serenity', role: 'dps' }
+            ]
+        },
+        {
+            id: 'sage',
+            name: 'Sage',
+            icon: 'classes/sage.png',
+            specs: [
+                { id: 'sage-seer', name: 'Seer', role: 'healer' },
+                { id: 'sage-telekinetics', name: 'Telekinetics', role: 'dps' },
+                { id: 'sage-balance', name: 'Balance', role: 'dps' }
+            ]
+        },
+        {
+            id: 'gunslinger',
+            name: 'Gunslinger',
+            icon: 'classes/gunslinger.png',
+            specs: [
+                { id: 'gunslinger-sharpshooter', name: 'Sharpshooter', role: 'dps' },
+                { id: 'gunslinger-saboteur', name: 'Saboteur', role: 'dps' },
+                { id: 'gunslinger-dirtyfighting', name: 'Dirty Fighting', role: 'dps' }
+            ]
+        },
+        {
+            id: 'scoundrel',
+            name: 'Scoundrel',
+            icon: 'classes/scoundrel.png',
+            specs: [
+                { id: 'scoundrel-sawbones', name: 'Sawbones', role: 'healer' },
+                { id: 'scoundrel-scrapper', name: 'Scrapper', role: 'dps' },
+                { id: 'scoundrel-ruffian', name: 'Ruffian', role: 'dps' }
+            ]
+        },
+        {
+            id: 'vanguard',
+            name: 'Vanguard',
+            icon: 'classes/vanguard.png',
+            specs: [
+                { id: 'vanguard-shieldspecialist', name: 'Shield Specialist', role: 'tank' },
+                { id: 'vanguard-tactics', name: 'Tactics', role: 'dps' },
+                { id: 'vanguard-plasmatech', name: 'Plasmatech', role: 'dps' }
+            ]
+        },
+        {
+            id: 'commando',
+            name: 'Commando',
+            icon: 'classes/commando.png',
+            specs: [
+                { id: 'commando-combatmedic', name: 'Combat Medic', role: 'healer' },
+                { id: 'commando-gunnery', name: 'Gunnery', role: 'dps' },
+                { id: 'commando-assaultspecialist', name: 'Assault Specialist', role: 'dps' }
+            ]
+        }
+    ]
+};
+
+// Saved builds storage
+let savedBuilds = [];
+
 // Weapons are now customizable (default: mainhand=critical, offhand=alacrity)
 const WEAPON_PIECES = [
     { id: 'mainhand', name: 'Main Hand', defaultStat: 'critical' },
@@ -41,10 +240,10 @@ let WEAPON_STATS = 640;
 
 // Augment tiers
 const AUGMENT_TIERS = {
-    'superior_86': { name: 'Superior 86 (7.7)', stats: 162, rating: 318 },
-    'advanced_86': { name: 'Advanced 86 (7.7)', stats: 147, rating: 310 },
-    'superior_77': { name: 'Superior 77 (7.4)', stats: 130, rating: 300 },
-    'advanced_74': { name: 'Advanced 74 (7.4)', stats: 108, rating: 286 }
+    'superior_86': { name: 'Superior 86 (7.7)', stats: 162, rating: 318, image: 'items/superior_86.png' },
+    'advanced_86': { name: 'Advanced 86 (7.7)', stats: 147, rating: 310, image: 'items/advanced_86.png' },
+    'superior_77': { name: 'Superior 77 (7.4)', stats: 130, rating: 300, image: 'items/superior_77.png' },
+    'advanced_74': { name: 'Advanced 74 (7.4)', stats: 108, rating: 286, image: 'items/advanced_74.png' }
 };
 
 // Default augment stats (will be updated based on selection)
@@ -234,7 +433,13 @@ const GEAR_IMAGES = {
     chest: 'items/virulent_chest.png',
     gloves: 'items/virulent_hands.png',
     legs: 'items/virulent_legs.png',
-    boots: 'items/virulent_boots.png'
+    boots: 'items/virulent_boots.png',
+    mainhand: 'items/virulent_lightsaber.png',
+    offhand: 'items/virulent_focus.png',
+    wrists: 'items/virulent_bracer.png',
+    waist: 'items/virulent_belt.png',
+    relic1: 'items/relic_red.png',
+    relic2: 'items/relic_red.png'
 };
 
 const IMPLANT_IMAGES = {
@@ -443,11 +648,17 @@ function updateGearIcon(pieceId, stat) {
 
 function updateWeaponIcon(pieceId, stat) {
     const slot = document.getElementById(pieceId + '-slot');
+    const img = document.getElementById(pieceId + '-img');
 
     if (!slot) return;
 
     // Update border color on slot based on stat
     slot.className = 'gear-slot ' + getSlotColor(stat);
+
+    // Update image
+    if (img && GEAR_IMAGES[pieceId]) {
+        img.src = GEAR_IMAGES[pieceId];
+    }
 }
 
 function updateGearDistribution() {
@@ -572,7 +783,7 @@ function selectAugmentStat(stat) {
     // Update indicator color
     const indicator = document.getElementById('aug-' + currentAugmentSlot);
     if (indicator) {
-        indicator.classList.remove('critical', 'accuracy', 'alacrity');
+        indicator.classList.remove('critical', 'accuracy', 'alacrity', 'empty');
         indicator.classList.add(stat);
     }
 
@@ -803,8 +1014,8 @@ function updateAugmentIndicators(critAugments, accAugments, alaAugments) {
     AUGMENT_SLOTS.forEach((slotId, index) => {
         const indicator = document.getElementById('aug-' + slotId);
         if (indicator) {
-            // Remove all stat classes
-            indicator.classList.remove('critical', 'accuracy', 'alacrity');
+            // Remove all stat classes including empty
+            indicator.classList.remove('critical', 'accuracy', 'alacrity', 'empty');
 
             // Add the appropriate class based on augment assignment
             if (index < augments.length) {
@@ -833,6 +1044,54 @@ function updateImplantIcons() {
         img2.src = IMPLANT_IMAGES[implant2];
         slot2.className = 'gear-slot ' + getSlotColor(implant2);
     }
+}
+
+function updateWeaponIcons() {
+    WEAPON_PIECES.forEach(weapon => {
+        const stat = document.getElementById(weapon.id)?.value;
+        if (stat) {
+            updateWeaponIcon(weapon.id, stat);
+        }
+    });
+}
+
+// Show implant tooltip with name from spec config
+function showImplantTooltip(event, implantId) {
+    event.stopPropagation();
+
+    const tooltip = document.getElementById('implantTooltip');
+    const titleEl = document.getElementById('implantTooltipTitle');
+    const statEl = document.getElementById('implantTooltipStat');
+
+    // Get current spec's implant names
+    if (currentSpec && SPEC_CONFIGS[currentSpec]) {
+        const specConfig = SPEC_CONFIGS[currentSpec];
+        const implantNames = specConfig.implantNames ? specConfig.implantNames.split(' + ') : [];
+        const implantIndex = implantId === 'implant1' ? 0 : 1;
+        const implantStat = specConfig.implants ? specConfig.implants[implantIndex] : '';
+
+        // Get the implant name
+        let implantName = implantNames[implantIndex] || 'Unknown Implant';
+
+        // Capitalize stat name
+        const statName = implantStat ? implantStat.charAt(0).toUpperCase() + implantStat.slice(1) : 'Unknown';
+
+        titleEl.textContent = implantName;
+        statEl.textContent = `Tertiary: ${statName}`;
+    } else {
+        titleEl.textContent = 'No spec selected';
+        statEl.textContent = 'Select a specialization first';
+    }
+
+    // Position tooltip
+    const rect = event.currentTarget.getBoundingClientRect();
+    tooltip.style.left = (rect.left - 50) + 'px';
+    tooltip.style.top = (rect.bottom + 5) + 'px';
+    tooltip.style.display = 'block';
+}
+
+function hideImplantTooltip() {
+    document.getElementById('implantTooltip').style.display = 'none';
 }
 
 function calculateOptimalBuild() {
@@ -1001,6 +1260,7 @@ function showBuildSuggestions() {
     // Update thresholds
     updateThresholdDisplay();
     updateImplantIcons();
+    updateWeaponIcons();
 
     const allBuilds = calculateOptimalBuild();
     const topBuilds = getTopBuilds(allBuilds, 3);
@@ -1078,6 +1338,16 @@ function applyBuildSuggestion(index) {
 }
 
 function applyOptimalBuild() {
+    const gearTier = document.getElementById('gearTier').value;
+
+    // If gear rating is selected, render gear images
+    if (gearTier) {
+        // Update weapon, implant, and gear images
+        updateWeaponIcons();
+        updateImplantIcons();
+        restoreFixedSlotImages();
+    }
+
     // For healers, automatically switch to mastery/power stim (no accuracy needed)
     if (isHealerSpec()) {
         const stimEl = document.getElementById('stim');
@@ -1089,8 +1359,14 @@ function applyOptimalBuild() {
     // Update thresholds based on current spec and settings
     updateThresholdDisplay();
 
-    // Update implant icons
-    updateImplantIcons();
+    // Check if we have a spec selected to optimize
+    if (!currentSpec) {
+        // No spec selected, just update display with current gear
+        if (gearTier) {
+            calculate();
+        }
+        return;
+    }
 
     const allBuilds = calculateOptimalBuild();
     const topBuilds = getTopBuilds(allBuilds, 1);
@@ -1115,7 +1391,27 @@ function applyOptimalBuild() {
     calculate();
 }
 
+// Restore fixed slot images (wrists, waist, relics) to their normal state
+function restoreFixedSlotImages() {
+    ['wrists', 'waist', 'relic1', 'relic2'].forEach(id => {
+        const slot = document.getElementById(id + '-slot');
+        if (slot) {
+            slot.className = 'gear-slot slot-purple fixed';
+        }
+        const img = document.getElementById(id + '-img');
+        if (img && GEAR_IMAGES[id]) {
+            img.src = GEAR_IMAGES[id];
+        }
+    });
+}
+
 function calculate() {
+    // Restore fixed slot images when calculating a build
+    restoreFixedSlotImages();
+
+    // Update weapon icons
+    updateWeaponIcons();
+
     // Get current gear tier stats
     const gearStats = getGearStats();
     const implantStats = getImplantStats();
@@ -1313,6 +1609,7 @@ document.addEventListener('click', function(event) {
     const tooltip = document.getElementById('tooltipEl');
     const augmentTooltip = document.getElementById('augmentTooltip');
     const tacticalTooltip = document.getElementById('tacticalTooltip');
+    const implantTooltip = document.getElementById('implantTooltip');
 
     // Close gear tooltip
     if (!tooltip.contains(event.target) && !event.target.classList.contains('character-slot-img')) {
@@ -1328,6 +1625,11 @@ document.addEventListener('click', function(event) {
     if (tacticalTooltip && !tacticalTooltip.contains(event.target) && !event.target.closest('.tactical-slot')) {
         hideTacticalTooltip();
     }
+
+    // Close implant tooltip
+    if (implantTooltip && !implantTooltip.contains(event.target) && !event.target.closest('#implant1-slot') && !event.target.closest('#implant2-slot')) {
+        hideImplantTooltip();
+    }
 });
 
 // =====================================================
@@ -1335,10 +1637,11 @@ document.addEventListener('click', function(event) {
 // =====================================================
 
 let currentSpec = null;
-let savedBuilds = [];
+let currentClass = null;
 let specBuilds = {}; // Auto-saved builds per spec
 
 // Spec configurations with recommendations
+// Implants are based on tertiary stats from IMPLANT_TERTIARY mapping
 const SPEC_CONFIGS = {
     // ========== EMPIRE ==========
     // Juggernaut
@@ -1347,7 +1650,7 @@ const SPEC_CONFIGS = {
         role: 'tank',
         tactical: 'Grit Teeth',
         tacticalImage: 'taticals/Grit-Teeth.webp',
-        implants: ['critical', 'critical'],
+        implants: ['shield', 'shield'], // Force Resistance (shield) + Retaliator (shield) + Second Wind (alacrity)
         implantNames: 'Force Resistance + Retaliator + Second Wind'
     },
     'juggernaut-vengeance': {
@@ -1356,7 +1659,7 @@ const SPEC_CONFIGS = {
         tactical: 'Hemophilic Slash (ST) / Cut to Pieces (AoE)',
         tacticalImage: 'taticals/Hemophilic-Slash.webp',
         tacticalAlt: 'taticals/Cut-To-Pieces.webp',
-        implants: ['critical', 'critical'],
+        implants: ['critical', 'critical'], // Fearless Victor (crit) + Champion's Precision (crit)
         implantNames: 'Fearless Victor + Champion\'s Precision'
     },
     'juggernaut-rage': {
@@ -1364,7 +1667,7 @@ const SPEC_CONFIGS = {
         role: 'dps',
         tactical: 'Cauterized Coronary',
         tacticalImage: 'taticals/Cauterized-Coronary.webp',
-        implants: ['critical', 'critical'],
+        implants: ['critical', 'critical'], // Fearless Victor (crit) + Champion's Precision (crit)
         implantNames: 'Fearless Victor + Champion\'s Precision'
     },
     // Marauder
@@ -1373,7 +1676,7 @@ const SPEC_CONFIGS = {
         role: 'dps',
         tactical: 'Spiteful Saber',
         tacticalImage: 'taticals/Spiteful-Saber.webp',
-        implants: ['critical', 'alacrity'],
+        implants: ['alacrity', 'critical'], // Dispatcher (alacrity) + Berserker's Call (crit)
         implantNames: 'Dispatcher + Berserker\'s Call'
     },
     'marauder-carnage': {
@@ -1381,7 +1684,7 @@ const SPEC_CONFIGS = {
         role: 'dps',
         tactical: 'Shard of Mortis',
         tacticalImage: 'taticals/Shard-of-Mortis.webp',
-        implants: ['critical', 'critical'],
+        implants: ['critical', 'alacrity'], // Fearless Victor (crit) + Dispatcher (alacrity)
         implantNames: 'Fearless Victor + Dispatcher',
         alacrityBuff: 3 // Ataru Form passive
     },
@@ -1390,7 +1693,7 @@ const SPEC_CONFIGS = {
         role: 'dps',
         tactical: 'Cauterized Coronary',
         tacticalImage: 'taticals/Cauterized-Coronary.webp',
-        implants: ['critical', 'alacrity'],
+        implants: ['critical', 'critical'], // Fearless Victor (crit) + Berserker's Call (crit)
         implantNames: 'Fearless Victor + Berserker\'s Call'
     },
     // Assassin
@@ -1399,7 +1702,7 @@ const SPEC_CONFIGS = {
         role: 'tank',
         tactical: 'Two Cloaks',
         tacticalImage: 'taticals/Two-Cloaks.webp',
-        implants: ['critical', 'critical'],
+        implants: ['shield', 'critical'], // Force Resistance (shield) + Dynamic Force (crit) + Ballast Point (absorption)
         implantNames: 'Force Resistance + Dynamic Force + Ballast Point'
     },
     'assassin-deception': {
@@ -1407,7 +1710,7 @@ const SPEC_CONFIGS = {
         role: 'dps',
         tactical: 'The Awakened Flame',
         tacticalImage: 'taticals/The-Awakened-Flame.webp',
-        implants: ['critical', 'critical'],
+        implants: ['critical', 'alacrity'], // Dynamic Force (crit) + Force Training (alacrity)
         implantNames: 'Dynamic Force + Force Training'
     },
     'assassin-hatred': {
@@ -1415,7 +1718,7 @@ const SPEC_CONFIGS = {
         role: 'dps',
         tactical: 'Two Time Trouble',
         tacticalImage: 'taticals/Two-Time-Trouble.webp',
-        implants: ['critical', 'critical'],
+        implants: ['critical', 'alacrity'], // Dynamic Force (crit) + Force Training (alacrity)
         implantNames: 'Dynamic Force + Force Training'
     },
     // Sorcerer
@@ -1424,7 +1727,7 @@ const SPEC_CONFIGS = {
         role: 'healer',
         tactical: 'One for All',
         tacticalImage: 'taticals/One-for-All.webp',
-        implants: ['critical', 'alacrity'],
+        implants: ['critical', 'critical'], // Unmatched Haste (crit) + Revitalize (crit) + Dynamic Force (crit)
         implantNames: 'Unmatched Haste + Revitalize + Dynamic Force'
     },
     'sorcerer-lightning': {
@@ -1432,7 +1735,7 @@ const SPEC_CONFIGS = {
         role: 'dps',
         tactical: 'Stormwatch',
         tacticalImage: 'taticals/Stormwatch.png',
-        implants: ['critical', 'alacrity'],
+        implants: ['critical', 'alacrity'], // Unmatched Haste (crit) + Gathering Storm (alacrity)
         implantNames: 'Unmatched Haste + Gathering Storm',
         alacrityBuff: 5 // Focal Lightning passive
     },
@@ -1441,7 +1744,7 @@ const SPEC_CONFIGS = {
         role: 'dps',
         tactical: 'Tempest of Rho',
         tacticalImage: 'taticals/Tempest-of-Rho.png',
-        implants: ['critical', 'alacrity'],
+        implants: ['critical', 'alacrity'], // Unmatched Haste (crit) + Gathering Storm (alacrity)
         implantNames: 'Unmatched Haste + Gathering Storm'
     },
     // Sniper
@@ -1450,7 +1753,7 @@ const SPEC_CONFIGS = {
         role: 'dps',
         tactical: 'Agitating Energies',
         tacticalImage: 'taticals/Volatile-Strike.webp',
-        implants: ['critical', 'critical'],
+        implants: ['alacrity', 'alacrity'], // Locked and Loaded (alacrity) + Energy Regulators (alacrity) + Improved Targeting (crit)
         implantNames: 'Locked and Loaded + Energy Regulators + Improved Targeting'
     },
     'sniper-engineering': {
@@ -1458,7 +1761,7 @@ const SPEC_CONFIGS = {
         role: 'dps',
         tactical: 'Ruthless Interrogation',
         tacticalImage: 'taticals/Volatile-Strike.webp',
-        implants: ['critical', 'critical'],
+        implants: ['alacrity', 'alacrity'], // Locked and Loaded (alacrity) + Energy Regulators (alacrity)
         implantNames: 'Locked and Loaded + Energy Regulators'
     },
     'sniper-virulence': {
@@ -1467,7 +1770,7 @@ const SPEC_CONFIGS = {
         tactical: 'Exploited Weakness (ST) / Airborne Agents (AoE)',
         tacticalImage: 'taticals/Exploited-Weakness-.webp',
         tacticalAlt: 'taticals/Airborne-Agents.webp',
-        implants: ['critical', 'critical'],
+        implants: ['alacrity', 'critical'], // Locked and Loaded (alacrity) + Improved Targeting (crit) + Energy Regulators (alacrity)
         implantNames: 'Locked and Loaded + Improved Targeting + Energy Regulators'
     },
     // Operative
@@ -1476,7 +1779,7 @@ const SPEC_CONFIGS = {
         role: 'healer',
         tactical: 'Critical Surgery',
         tacticalImage: 'taticals/Critical-Surgery.webp',
-        implants: ['critical', 'alacrity'],
+        implants: ['alacrity', 'alacrity'], // Tactician (alacrity) + Aggressive Treatment (alacrity)
         implantNames: 'Tactician + Aggressive Treatment'
     },
     'operative-concealment': {
@@ -1485,7 +1788,7 @@ const SPEC_CONFIGS = {
         tactical: 'Acid Lash (ST) / Explosive Cells (AoE)',
         tacticalImage: 'taticals/Acid-Lash.webp',
         tacticalAlt: 'taticals/Explosive-Cells.webp',
-        implants: ['critical', 'critical'],
+        implants: ['alacrity', 'alacrity'], // Locked and Loaded (alacrity) + Tactician (alacrity)
         implantNames: 'Locked and Loaded + Tactician'
     },
     'operative-lethality': {
@@ -1494,7 +1797,7 @@ const SPEC_CONFIGS = {
         tactical: 'Synox Shots (ST) / Viral Elements (AoE)',
         tacticalImage: 'taticals/Catalyzed-Toxins.webp',
         tacticalAlt: 'taticals/Viral-Elements.webp',
-        implants: ['critical', 'critical'],
+        implants: ['alacrity', 'alacrity'], // Locked and Loaded (alacrity) + Tactician (alacrity)
         implantNames: 'Locked and Loaded + Tactician'
     },
     // Powertech
@@ -1503,7 +1806,7 @@ const SPEC_CONFIGS = {
         role: 'tank',
         tactical: 'Thermal Screen',
         tacticalImage: 'taticals/Thermal-Screen-Tactical.webp',
-        implants: ['critical', 'critical'],
+        implants: ['shield', 'absorption'], // Supercommando (shield) + Squad Leader (absorption) + Shock Trooper (alacrity)
         implantNames: 'Supercommando + Squad Leader + Shock Trooper'
     },
     'powertech-ap': {
@@ -1511,7 +1814,7 @@ const SPEC_CONFIGS = {
         role: 'dps',
         tactical: 'Energized Vambrace',
         tacticalImage: 'taticals/Energized-Vambrace.webp',
-        implants: ['critical', 'critical'],
+        implants: ['alacrity', 'critical'], // Shock Trooper (alacrity) + Mandalorian Armaments (crit)
         implantNames: 'Shock Trooper + Mandalorian Armaments'
     },
     'powertech-pyrotech': {
@@ -1519,7 +1822,7 @@ const SPEC_CONFIGS = {
         role: 'dps',
         tactical: 'Flame Dissipation',
         tacticalImage: 'taticals/Flame-Dissipation-Tactical-Icon.webp',
-        implants: ['critical', 'critical'],
+        implants: ['alacrity', 'critical'], // Shock Trooper (alacrity) + Mandalorian Armaments (crit)
         implantNames: 'Shock Trooper + Mandalorian Armaments'
     },
     // Mercenary
@@ -1528,7 +1831,7 @@ const SPEC_CONFIGS = {
         role: 'healer',
         tactical: 'SC-4 Treatment Scanner',
         tacticalImage: 'taticals/Running-Restoration-Tactical-Icon.webp',
-        implants: ['critical', 'alacrity'],
+        implants: ['critical', 'alacrity'], // Concentrated Fire (crit) + Overcharged Cell (alacrity)
         implantNames: 'Concentrated Fire + Overcharged Cell'
     },
     'mercenary-arsenal': {
@@ -1536,7 +1839,7 @@ const SPEC_CONFIGS = {
         role: 'dps',
         tactical: 'Primed Ignition',
         tacticalImage: 'taticals/Burning-Bright.webp',
-        implants: ['critical', 'critical'],
+        implants: ['critical', 'alacrity'], // Concentrated Fire (crit) + Overcharged Cell (alacrity)
         implantNames: 'Concentrated Fire + Overcharged Cell',
         alacrityBuff: 3 // High Velocity Gas Cylinder passive
     },
@@ -1545,7 +1848,7 @@ const SPEC_CONFIGS = {
         role: 'dps',
         tactical: 'Energized Charges',
         tacticalImage: 'taticals/Energized-Charges.webp',
-        implants: ['critical', 'critical'],
+        implants: ['critical', 'alacrity'], // Concentrated Fire (crit) + Overcharged Cell (alacrity)
         implantNames: 'Concentrated Fire + Overcharged Cell'
     },
 
@@ -1556,7 +1859,7 @@ const SPEC_CONFIGS = {
         role: 'tank',
         tactical: 'Grit Teeth',
         tacticalImage: 'taticals/Grit-Teeth.webp',
-        implants: ['critical', 'critical'],
+        implants: ['shield', 'shield'], // Force Resistance (shield) + Retaliator (shield) + Second Wind (alacrity)
         implantNames: 'Force Resistance + Retaliator + Second Wind'
     },
     'guardian-vigilance': {
@@ -1565,7 +1868,7 @@ const SPEC_CONFIGS = {
         tactical: 'Hemophilic Slash (ST) / Cut to Pieces (AoE)',
         tacticalImage: 'taticals/Hemophilic-Slash.webp',
         tacticalAlt: 'taticals/Cut-To-Pieces.webp',
-        implants: ['critical', 'critical'],
+        implants: ['critical', 'critical'], // Fearless Victor (crit) + Champion's Precision (crit)
         implantNames: 'Fearless Victor + Champion\'s Precision'
     },
     'guardian-focus': {
@@ -1573,7 +1876,7 @@ const SPEC_CONFIGS = {
         role: 'dps',
         tactical: 'Cauterized Coronary',
         tacticalImage: 'taticals/Cauterized-Coronary.webp',
-        implants: ['critical', 'critical'],
+        implants: ['critical', 'critical'], // Fearless Victor (crit) + Champion's Precision (crit)
         implantNames: 'Fearless Victor + Champion\'s Precision'
     },
     // Sentinel (mirror of Marauder)
@@ -1582,7 +1885,7 @@ const SPEC_CONFIGS = {
         role: 'dps',
         tactical: 'Spiteful Saber',
         tacticalImage: 'taticals/Spiteful-Saber.webp',
-        implants: ['critical', 'alacrity'],
+        implants: ['alacrity', 'critical'], // Dispatcher (alacrity) + Berserker's Call (crit)
         implantNames: 'Dispatcher + Berserker\'s Call'
     },
     'sentinel-combat': {
@@ -1590,7 +1893,7 @@ const SPEC_CONFIGS = {
         role: 'dps',
         tactical: 'Shard of Mortis',
         tacticalImage: 'taticals/Shard-of-Mortis.webp',
-        implants: ['critical', 'critical'],
+        implants: ['critical', 'alacrity'], // Fearless Victor (crit) + Dispatcher (alacrity)
         implantNames: 'Fearless Victor + Dispatcher',
         alacrityBuff: 3 // Ataru Form passive
     },
@@ -1599,7 +1902,7 @@ const SPEC_CONFIGS = {
         role: 'dps',
         tactical: 'Cauterized Coronary',
         tacticalImage: 'taticals/Cauterized-Coronary.webp',
-        implants: ['critical', 'alacrity'],
+        implants: ['critical', 'critical'], // Fearless Victor (crit) + Berserker's Call (crit)
         implantNames: 'Fearless Victor + Berserker\'s Call'
     },
     // Shadow (mirror of Assassin)
@@ -1608,7 +1911,7 @@ const SPEC_CONFIGS = {
         role: 'tank',
         tactical: 'Two Cloaks',
         tacticalImage: 'taticals/Two-Cloaks.webp',
-        implants: ['critical', 'critical'],
+        implants: ['shield', 'critical'], // Force Resistance (shield) + Dynamic Force (crit) + Ballast Point (absorb)
         implantNames: 'Force Resistance + Dynamic Force + Ballast Point'
     },
     'shadow-infiltration': {
@@ -1616,7 +1919,7 @@ const SPEC_CONFIGS = {
         role: 'dps',
         tactical: 'The Awakened Flame',
         tacticalImage: 'taticals/The-Awakened-Flame.webp',
-        implants: ['critical', 'critical'],
+        implants: ['critical', 'alacrity'], // Dynamic Force (crit) + Force Training (alacrity)
         implantNames: 'Dynamic Force + Force Training'
     },
     'shadow-serenity': {
@@ -1624,7 +1927,7 @@ const SPEC_CONFIGS = {
         role: 'dps',
         tactical: 'Two Time Trouble',
         tacticalImage: 'taticals/Two-Time-Trouble.webp',
-        implants: ['critical', 'critical'],
+        implants: ['critical', 'alacrity'], // Dynamic Force (crit) + Force Training (alacrity)
         implantNames: 'Dynamic Force + Force Training'
     },
     // Sage (mirror of Sorcerer)
@@ -1633,7 +1936,7 @@ const SPEC_CONFIGS = {
         role: 'healer',
         tactical: 'One for All',
         tacticalImage: 'taticals/One-for-All.webp',
-        implants: ['critical', 'alacrity'],
+        implants: ['critical', 'critical'], // Unmatched Haste (crit) + Revitalize (crit) + Dynamic Force (crit)
         implantNames: 'Unmatched Haste + Revitalize + Dynamic Force'
     },
     'sage-telekinetics': {
@@ -1659,7 +1962,7 @@ const SPEC_CONFIGS = {
         role: 'dps',
         tactical: 'Agitating Energies',
         tacticalImage: 'taticals/Volatile-Strike.webp',
-        implants: ['critical', 'critical'],
+        implants: ['alacrity', 'alacrity'], // Locked and Loaded (alacrity) + Energy Regulators (alacrity) + Improved Targeting (crit)
         implantNames: 'Locked and Loaded + Energy Regulators + Improved Targeting'
     },
     'gunslinger-saboteur': {
@@ -1667,7 +1970,7 @@ const SPEC_CONFIGS = {
         role: 'dps',
         tactical: 'Ruthless Interrogation',
         tacticalImage: 'taticals/Volatile-Strike.webp',
-        implants: ['critical', 'critical'],
+        implants: ['alacrity', 'alacrity'], // Locked and Loaded (alacrity) + Energy Regulators (alacrity)
         implantNames: 'Locked and Loaded + Energy Regulators'
     },
     'gunslinger-dirtyfighting': {
@@ -1676,7 +1979,7 @@ const SPEC_CONFIGS = {
         tactical: 'Exploited Weakness (ST) / Airborne Agents (AoE)',
         tacticalImage: 'taticals/Exploited-Weakness-.webp',
         tacticalAlt: 'taticals/Airborne-Agents.webp',
-        implants: ['critical', 'critical'],
+        implants: ['alacrity', 'critical'], // Locked and Loaded (alacrity) + Improved Targeting (crit) + Energy Regulators (alacrity)
         implantNames: 'Locked and Loaded + Improved Targeting + Energy Regulators'
     },
     // Scoundrel (mirror of Operative)
@@ -1685,7 +1988,7 @@ const SPEC_CONFIGS = {
         role: 'healer',
         tactical: 'Critical Surgery',
         tacticalImage: 'taticals/Critical-Surgery.webp',
-        implants: ['critical', 'alacrity'],
+        implants: ['alacrity', 'alacrity'], // Tactician (alacrity) + Aggressive Treatment (alacrity)
         implantNames: 'Tactician + Aggressive Treatment'
     },
     'scoundrel-scrapper': {
@@ -1694,7 +1997,7 @@ const SPEC_CONFIGS = {
         tactical: 'Acid Lash (ST) / Explosive Cells (AoE)',
         tacticalImage: 'taticals/Acid-Lash.webp',
         tacticalAlt: 'taticals/Explosive-Cells.webp',
-        implants: ['critical', 'critical'],
+        implants: ['alacrity', 'alacrity'], // Locked and Loaded (alacrity) + Tactician (alacrity)
         implantNames: 'Locked and Loaded + Tactician'
     },
     'scoundrel-ruffian': {
@@ -1703,7 +2006,7 @@ const SPEC_CONFIGS = {
         tactical: 'Synox Shots (ST) / Viral Elements (AoE)',
         tacticalImage: 'taticals/Catalyzed-Toxins.webp',
         tacticalAlt: 'taticals/Viral-Elements.webp',
-        implants: ['critical', 'critical'],
+        implants: ['alacrity', 'alacrity'], // Locked and Loaded (alacrity) + Tactician (alacrity)
         implantNames: 'Locked and Loaded + Tactician'
     },
     // Vanguard (mirror of Powertech)
@@ -1712,7 +2015,7 @@ const SPEC_CONFIGS = {
         role: 'tank',
         tactical: 'Thermal Screen',
         tacticalImage: 'taticals/Thermal-Screen-Tactical.webp',
-        implants: ['critical', 'critical'],
+        implants: ['shield', 'absorption'], // Supercommando (shield) + Squad Leader (absorb) + Shock Trooper (alacrity)
         implantNames: 'Supercommando + Squad Leader + Shock Trooper'
     },
     'vanguard-tactics': {
@@ -1720,7 +2023,7 @@ const SPEC_CONFIGS = {
         role: 'dps',
         tactical: 'Energized Vambrace',
         tacticalImage: 'taticals/Energized-Vambrace.webp',
-        implants: ['critical', 'critical'],
+        implants: ['alacrity', 'critical'], // Shock Trooper (alacrity) + Mandalorian Armaments (crit)
         implantNames: 'Shock Trooper + Mandalorian Armaments'
     },
     'vanguard-plasmatech': {
@@ -1728,7 +2031,7 @@ const SPEC_CONFIGS = {
         role: 'dps',
         tactical: 'Flame Dissipation',
         tacticalImage: 'taticals/Flame-Dissipation-Tactical-Icon.webp',
-        implants: ['critical', 'critical'],
+        implants: ['alacrity', 'critical'], // Shock Trooper (alacrity) + Mandalorian Armaments (crit)
         implantNames: 'Shock Trooper + Mandalorian Armaments'
     },
     // Commando (mirror of Mercenary)
@@ -1737,7 +2040,7 @@ const SPEC_CONFIGS = {
         role: 'healer',
         tactical: 'SC-4 Treatment Scanner',
         tacticalImage: 'taticals/Running-Restoration-Tactical-Icon.webp',
-        implants: ['critical', 'alacrity'],
+        implants: ['critical', 'alacrity'], // Concentrated Fire (crit) + Overcharged Cell (alacrity)
         implantNames: 'Concentrated Fire + Overcharged Cell'
     },
     'commando-gunnery': {
@@ -1745,7 +2048,7 @@ const SPEC_CONFIGS = {
         role: 'dps',
         tactical: 'Primed Ignition',
         tacticalImage: 'taticals/Burning-Bright.webp',
-        implants: ['critical', 'critical'],
+        implants: ['critical', 'alacrity'], // Concentrated Fire (crit) + Overcharged Cell (alacrity)
         implantNames: 'Concentrated Fire + Overcharged Cell',
         alacrityBuff: 3 // Armor Piercing Cell passive
     },
@@ -1754,7 +2057,7 @@ const SPEC_CONFIGS = {
         role: 'dps',
         tactical: 'Energized Charges',
         tacticalImage: 'taticals/Energized-Charges.webp',
-        implants: ['critical', 'critical'],
+        implants: ['critical', 'alacrity'], // Concentrated Fire (crit) + Overcharged Cell (alacrity)
         implantNames: 'Concentrated Fire + Overcharged Cell'
     }
 };
@@ -1908,7 +2211,11 @@ function selectTactical(name, image) {
     currentTactical = name;
     currentTacticalImage = image;
 
-    // Update the tactical slot image
+    // Update the tactical slot image and remove empty state
+    const tacticalSlot = document.getElementById('tactical-slot');
+    if (tacticalSlot) {
+        tacticalSlot.classList.remove('slot-empty');
+    }
     document.getElementById('tactical-img').src = image;
 
     // Update tooltip display
@@ -1932,7 +2239,11 @@ function updateTacticalFromSpec(specId) {
         currentTactical = specConfig.tactical.split(' (')[0].split(' / ')[0];
         currentTacticalImage = specConfig.tacticalImage;
 
-        // Update the tactical slot image
+        // Update the tactical slot image and remove empty state
+        const tacticalSlot = document.getElementById('tactical-slot');
+        if (tacticalSlot) {
+            tacticalSlot.classList.remove('slot-empty');
+        }
         const tacticalImg = document.getElementById('tactical-img');
         if (tacticalImg) {
             tacticalImg.src = specConfig.tacticalImage;
@@ -2082,6 +2393,10 @@ function loadSpecBuild(specId) {
     if (build.tactical && build.tacticalImage) {
         currentTactical = build.tactical;
         currentTacticalImage = build.tacticalImage;
+        const tacticalSlot = document.getElementById('tactical-slot');
+        if (tacticalSlot) {
+            tacticalSlot.classList.remove('slot-empty');
+        }
         const tacticalImg = document.getElementById('tactical-img');
         if (tacticalImg) {
             tacticalImg.src = build.tacticalImage;
@@ -2114,7 +2429,7 @@ function loadSpecBuild(specId) {
         AUGMENT_SLOTS.forEach(slotId => {
             const indicator = document.getElementById('aug-' + slotId);
             if (indicator && augmentConfig[slotId]) {
-                indicator.classList.remove('critical', 'accuracy', 'alacrity');
+                indicator.classList.remove('critical', 'accuracy', 'alacrity', 'empty');
                 indicator.classList.add(augmentConfig[slotId].stat);
             }
         });
@@ -2122,6 +2437,7 @@ function loadSpecBuild(specId) {
 
     // Update display
     updateImplantIcons();
+    updateWeaponIcons();
     updateThresholdDisplay();
     calculateWithCustomAugments();
 }
@@ -2262,6 +2578,10 @@ function loadBuild(buildId, evt) {
     if (build.tactical && build.tacticalImage) {
         currentTactical = build.tactical;
         currentTacticalImage = build.tacticalImage;
+        const tacticalSlot = document.getElementById('tactical-slot');
+        if (tacticalSlot) {
+            tacticalSlot.classList.remove('slot-empty');
+        }
         const tacticalImg = document.getElementById('tactical-img');
         if (tacticalImg) {
             tacticalImg.src = build.tacticalImage;
@@ -2292,7 +2612,7 @@ function loadBuild(buildId, evt) {
         AUGMENT_SLOTS.forEach(slotId => {
             const indicator = document.getElementById('aug-' + slotId);
             if (indicator && augmentConfig[slotId]) {
-                indicator.classList.remove('critical', 'accuracy', 'alacrity');
+                indicator.classList.remove('critical', 'accuracy', 'alacrity', 'empty');
                 indicator.classList.add(augmentConfig[slotId].stat);
             }
         });
@@ -2313,6 +2633,7 @@ function loadBuild(buildId, evt) {
 
     // Update display
     updateImplantIcons();
+    updateWeaponIcons();
     updateThresholdDisplay();
     calculateWithCustomAugments();
     updateSpecSaveButton();
@@ -2404,67 +2725,37 @@ function renderSavedBuilds() {
     container.innerHTML = html;
 }
 
-// Go to Home (Custom Build mode)
+// Go to Home (Custom Build mode) - now just calls clearCalculator
 function goToHome() {
-    // Save current spec build before switching (if we have a current spec)
-    if (currentSpec) {
-        saveSpecBuild(currentSpec);
-    }
-
-    // Clear current spec
-    currentSpec = null;
-
-    // Remove active state from all specs
-    document.querySelectorAll('.spec-item.active').forEach(item => {
-        item.classList.remove('active');
-    });
-
-    // Set Home button as active
-    const homeBtn = document.getElementById('homeBtn');
-    if (homeBtn) {
-        homeBtn.classList.add('active');
-    }
-
-    // Update header to show Custom Build
-    document.querySelector('.character-name').textContent = 'CUSTOM BUILD';
-    document.querySelector('.character-class').textContent = 'Augment Optimizer';
-
-    // Hide role icon
-    const roleIcon = document.getElementById('character-role-icon');
-    if (roleIcon) {
-        roleIcon.style.display = 'none';
-    }
-
-    // Reset tactical to default
-    currentTactical = null;
-    currentTacticalImage = 'taticals/Grit-Teeth.webp';
-    const tacticalImg = document.getElementById('tactical-img');
-    if (tacticalImg) {
-        tacticalImg.src = 'taticals/Grit-Teeth.webp';
-    }
-
-    // Hide Lightning-specific GCD options
-    updateGCDOptions();
-
-    // Initialize with empty state
-    initializeEmptyState();
-    updateSpecSaveButton();
-}
-
-// Update Home button active state
-function updateHomeButtonState(isHome) {
-    const homeBtn = document.getElementById('homeBtn');
-    if (homeBtn) {
-        if (isHome) {
-            homeBtn.classList.add('active');
-        } else {
-            homeBtn.classList.remove('active');
-        }
-    }
+    clearCalculator();
 }
 
 // Clear/Reset the calculator to initial state
 function clearCalculator() {
+    // Reset class/spec dropdowns
+    const classSelect = document.getElementById('classSelect');
+    const specSelect = document.getElementById('specSelect');
+    if (classSelect) classSelect.value = '';
+    if (specSelect) {
+        specSelect.innerHTML = '<option value="">-- Select Spec --</option>';
+        specSelect.disabled = true;
+    }
+
+    // Reset current selections
+    currentClass = null;
+    currentSpec = null;
+
+    // Hide character info panel
+    const characterInfoPanel = document.getElementById('characterInfoPanel');
+    if (characterInfoPanel) characterInfoPanel.style.display = 'none';
+
+    // Disable save button
+    const saveBuildBtn = document.getElementById('saveBuildBtn');
+    if (saveBuildBtn) saveBuildBtn.disabled = true;
+
+    // Reset gear tier dropdown
+    document.getElementById('gearTier').value = '';
+
     // Reset dropdowns to empty/default
     document.getElementById('stim').value = '';
     document.getElementById('crystals').value = '';
@@ -2491,37 +2782,452 @@ function clearCalculator() {
     initializeEmptyState();
 }
 
+// =====================================================
+// CLASS/SPEC SELECTION FUNCTIONS
+// =====================================================
+
+// Handle class dropdown change
+function onClassChange() {
+    const classSelect = document.getElementById('classSelect');
+    const specSelect = document.getElementById('specSelect');
+    const selectedClass = classSelect.value;
+
+    currentClass = selectedClass;
+    currentSpec = null;
+
+    // Reset and populate spec dropdown
+    specSelect.innerHTML = '<option value="">-- Select Spec --</option>';
+
+    if (!selectedClass) {
+        specSelect.disabled = true;
+        document.getElementById('saveBuildBtn').disabled = true;
+        document.getElementById('characterInfoPanel').style.display = 'none';
+        return;
+    }
+
+    // Find the class data
+    let classData = null;
+    for (const faction of ['empire', 'republic']) {
+        const found = CLASSES_DATA[faction].find(c => c.id === selectedClass);
+        if (found) {
+            classData = found;
+            break;
+        }
+    }
+
+    if (classData) {
+        // Populate specs
+        classData.specs.forEach(spec => {
+            const option = document.createElement('option');
+            option.value = spec.id;
+            option.textContent = `${spec.name} (${spec.role.toUpperCase()})`;
+            specSelect.appendChild(option);
+        });
+        specSelect.disabled = false;
+    }
+}
+
+// Handle spec dropdown change
+function onSpecChange() {
+    const specSelect = document.getElementById('specSelect');
+    const selectedSpec = specSelect.value;
+
+    if (!selectedSpec) {
+        currentSpec = null;
+        document.getElementById('saveBuildBtn').disabled = true;
+        document.getElementById('characterInfoPanel').style.display = 'none';
+        return;
+    }
+
+    currentSpec = selectedSpec;
+
+    // Get spec config
+    const specConfig = SPEC_CONFIGS[selectedSpec];
+    if (!specConfig) return;
+
+    // Update character info display
+    const characterInfoPanel = document.getElementById('characterInfoPanel');
+    const characterClassName = document.getElementById('characterClassName');
+    const characterSpecName = document.getElementById('characterSpecName');
+    const roleIcon = document.getElementById('character-role-icon');
+
+    // Get class name
+    const classSelect = document.getElementById('classSelect');
+    const classOption = classSelect.options[classSelect.selectedIndex];
+
+    characterClassName.textContent = classOption.textContent.toUpperCase();
+    characterSpecName.textContent = specConfig.name.split(' - ')[1] || specConfig.name;
+
+    // Set role icon
+    const roleIconMap = {
+        'dps': 'classes/dps.png',
+        'tank': 'classes/tank.png',
+        'healer': 'classes/heal.png'
+    };
+    roleIcon.src = roleIconMap[specConfig.role] || 'classes/dps.png';
+    roleIcon.style.display = 'inline';
+
+    characterInfoPanel.style.display = 'block';
+
+    // Enable save button
+    document.getElementById('saveBuildBtn').disabled = false;
+
+    // Auto-set implants based on spec
+    setImplantsForSpec(selectedSpec);
+
+    // Update GCD options for Lightning/Telekinetics
+    updateGCDOptions();
+
+    // Update tactical for the spec
+    updateTacticalFromSpec(selectedSpec);
+}
+
+// Set implants based on spec's recommended configuration
+function setImplantsForSpec(specId) {
+    const specConfig = SPEC_CONFIGS[specId];
+    if (!specConfig || !specConfig.implants) return;
+
+    const implant1Select = document.getElementById('implant1');
+    const implant2Select = document.getElementById('implant2');
+
+    if (implant1Select && specConfig.implants[0]) {
+        implant1Select.value = specConfig.implants[0];
+    }
+    if (implant2Select && specConfig.implants[1]) {
+        implant2Select.value = specConfig.implants[1];
+    }
+
+    // Update implant icons immediately (they are defined by spec)
+    updateImplantIcons();
+}
+
+// =====================================================
+// SAVED BUILDS FUNCTIONS
+// =====================================================
+
+// Save build to sidebar
+function saveBuildToSidebar() {
+    if (!currentSpec || !currentClass) {
+        alert('Please select a class and spec first.');
+        return;
+    }
+
+    const specConfig = SPEC_CONFIGS[currentSpec];
+    if (!specConfig) return;
+
+    // Create build object
+    const build = {
+        id: Date.now(),
+        classId: currentClass,
+        specId: currentSpec,
+        name: specConfig.name,
+        role: specConfig.role,
+        gearTier: document.getElementById('gearTier').value,
+        augmentTier: document.getElementById('augmentTier').value,
+        stim: document.getElementById('stim').value,
+        crystals: document.getElementById('crystals').value,
+        implant1: document.getElementById('implant1').value,
+        implant2: document.getElementById('implant2').value,
+        targetGCD: document.getElementById('targetGCD')?.value || '1.4',
+        guildPerk: document.getElementById('guildPerk')?.checked || false,
+        tactical: currentTactical,
+        tacticalImage: currentTacticalImage,
+        gear: {},
+        weapons: {},
+        augments: { ...augmentConfig }
+    };
+
+    // Save gear selections
+    GEAR_PIECES.forEach(piece => {
+        build.gear[piece.id] = document.getElementById(piece.id).value;
+    });
+
+    // Save weapon selections
+    WEAPON_PIECES.forEach(weapon => {
+        build.weapons[weapon.id] = document.getElementById(weapon.id).value;
+    });
+
+    // Check if build already exists for this spec
+    const existingIndex = savedBuilds.findIndex(b => b.specId === currentSpec);
+    if (existingIndex >= 0) {
+        savedBuilds[existingIndex] = build;
+    } else {
+        savedBuilds.push(build);
+    }
+
+    // Save to localStorage
+    saveSavedBuildsToLocalStorage();
+
+    // Update sidebar
+    renderSavedBuilds();
+}
+
+// Render saved builds in sidebar
+function renderSavedBuilds() {
+    const container = document.getElementById('savedBuildsList');
+    if (!container) return;
+
+    if (savedBuilds.length === 0) {
+        container.innerHTML = `
+            <div class="empty-builds-message" style="text-align:center; color:#6AB6D2; padding: 30px 15px; font-size: 12px;">
+                <div style="font-size: 32px; margin-bottom: 10px; opacity: 0.5;">📁</div>
+                <div>No saved builds yet.</div>
+                <div style="margin-top: 5px; color: #4a8aa8;">Select a class/spec and save your build to see it here.</div>
+            </div>
+        `;
+        return;
+    }
+
+    // Group builds by class
+    const buildsByClass = {};
+    savedBuilds.forEach(build => {
+        if (!buildsByClass[build.classId]) {
+            buildsByClass[build.classId] = [];
+        }
+        buildsByClass[build.classId].push(build);
+    });
+
+    let html = '';
+
+    for (const classId in buildsByClass) {
+        // Find class data
+        let classData = null;
+        for (const faction of ['empire', 'republic']) {
+            const found = CLASSES_DATA[faction].find(c => c.id === classId);
+            if (found) {
+                classData = found;
+                break;
+            }
+        }
+
+        if (!classData) continue;
+
+        html += `<div class="build-group">`;
+        html += `<div class="build-group-header">${classData.name}</div>`;
+
+        buildsByClass[classId].forEach(build => {
+            const classIcon = `classes/${classId}.png`;
+            const roleIcon = build.role === 'tank' ? 'classes/tank.png' :
+                            build.role === 'healer' ? 'classes/heal.png' : 'classes/dps.png';
+            const specName = build.name.split(' - ')[1] || build.name;
+            const isActive = currentSpec === build.specId;
+
+            html += `
+                <div class="build-item ${isActive ? 'active' : ''}" onclick="loadSavedBuild(${build.id})">
+                    <div class="spec-icons">
+                        <img src="${classIcon}" alt="${classData.name}" class="class-icon">
+                        <img src="${roleIcon}" alt="${build.role}" class="role-icon">
+                    </div>
+                    <div class="spec-info">
+                        <div class="spec-name">${specName}</div>
+                    </div>
+                    <button class="delete-build-btn" onclick="deleteSavedBuild(${build.id}, event)" title="Delete build" style="background:none; border:none; color:#e74c3c; cursor:pointer; padding:5px;">✕</button>
+                </div>
+            `;
+        });
+
+        html += `</div>`;
+    }
+
+    container.innerHTML = html;
+}
+
+// Load a saved build
+function loadSavedBuild(buildId) {
+    const build = savedBuilds.find(b => b.id === buildId);
+    if (!build) return;
+
+    // Set class dropdown
+    const classSelect = document.getElementById('classSelect');
+    classSelect.value = build.classId;
+    onClassChange();
+
+    // Set spec dropdown
+    const specSelect = document.getElementById('specSelect');
+    specSelect.value = build.specId;
+    onSpecChange();
+
+    // Apply all settings
+    document.getElementById('gearTier').value = build.gearTier || '';
+    document.getElementById('augmentTier').value = build.augmentTier || 'superior_86';
+    document.getElementById('stim').value = build.stim || '';
+    document.getElementById('crystals').value = build.crystals || '';
+    document.getElementById('implant1').value = build.implant1 || 'critical';
+    document.getElementById('implant2').value = build.implant2 || 'critical';
+
+    const targetGCDEl = document.getElementById('targetGCD');
+    const guildPerkEl = document.getElementById('guildPerk');
+    if (targetGCDEl) targetGCDEl.value = build.targetGCD || '1.4';
+    if (guildPerkEl) guildPerkEl.checked = build.guildPerk || false;
+
+    // Apply tactical
+    if (build.tactical && build.tacticalImage) {
+        currentTactical = build.tactical;
+        currentTacticalImage = build.tacticalImage;
+        const tacticalSlot = document.getElementById('tactical-slot');
+        if (tacticalSlot) tacticalSlot.classList.remove('slot-empty');
+        const tacticalImg = document.getElementById('tactical-img');
+        if (tacticalImg) tacticalImg.src = build.tacticalImage;
+    }
+
+    // Apply gear selections
+    if (build.gear) {
+        GEAR_PIECES.forEach(piece => {
+            const stat = build.gear[piece.id];
+            if (stat) {
+                document.getElementById(piece.id).value = stat;
+                updateGearIcon(piece.id, stat);
+            }
+        });
+    }
+
+    // Apply weapon selections
+    if (build.weapons) {
+        WEAPON_PIECES.forEach(weapon => {
+            const stat = build.weapons[weapon.id];
+            if (stat) {
+                document.getElementById(weapon.id).value = stat;
+                updateWeaponIcon(weapon.id, stat);
+            }
+        });
+    }
+
+    // Apply augments
+    if (build.augments) {
+        augmentConfig = { ...build.augments };
+        AUGMENT_SLOTS.forEach(slotId => {
+            const indicator = document.getElementById('aug-' + slotId);
+            if (indicator && augmentConfig[slotId]) {
+                indicator.classList.remove('critical', 'accuracy', 'alacrity', 'empty');
+                indicator.classList.add(augmentConfig[slotId].stat);
+            }
+        });
+    }
+
+    // Update all displays - ensure icons are restored if gearTier exists
+    if (build.gearTier) {
+        updateImplantIcons();
+        updateWeaponIcons();
+        restoreFixedSlotImages();
+    }
+    updateThresholdDisplay();
+    calculateWithCustomAugments();
+    renderSavedBuilds();
+
+    // Close mobile sidebar after loading build
+    closeMobileSidebar();
+}
+
+// Delete a saved build
+function deleteSavedBuild(buildId, event) {
+    event.stopPropagation();
+
+    if (!confirm('Delete this build?')) return;
+
+    savedBuilds = savedBuilds.filter(b => b.id !== buildId);
+    saveSavedBuildsToLocalStorage();
+    renderSavedBuilds();
+}
+
+// Save builds to localStorage
+function saveSavedBuildsToLocalStorage() {
+    localStorage.setItem('swtor_saved_builds', JSON.stringify(savedBuilds));
+}
+
+// Load builds from localStorage
+function loadSavedBuildsFromLocalStorage() {
+    const saved = localStorage.getItem('swtor_saved_builds');
+    if (saved) {
+        savedBuilds = JSON.parse(saved);
+    }
+}
+
+// Empty gear image paths mapping
+const EMPTY_GEAR_IMAGES = {
+    'earpiece': 'items/empty_ear.png',
+    'head': 'items/empty_head.png',
+    'chest': 'items/empty_chest.png',
+    'gloves': 'items/empty_hands.png',
+    'legs': 'items/empty_legs.png',
+    'boots': 'items/empty_feet.png',
+    'wrists': 'items/empty_wrists.png',
+    'waist': 'items/empty_waist.png',
+    'mainhand': 'items/empty_mainhand_saber.png',
+    'offhand': 'items/empty_offhand_shield.png',
+    'implant1': 'items/empty_implant.png',
+    'implant2': 'items/empty_implant.png',
+    'relic1': 'items/empty_relic.png',
+    'relic2': 'items/empty_relic.png',
+    'tactical': 'items/empty_tatical.png',
+    'augment': 'items/empty_augment.png'
+};
+
 // Initialize page with empty/default state
 function initializeEmptyState() {
-    // Reset all gear to empty state (no colored borders)
+    // Reset all gear to empty state (no colored borders) and set empty images
     GEAR_PIECES.forEach(piece => {
         const slot = document.getElementById(piece.id + '-slot');
         if (slot) {
             slot.className = 'gear-slot slot-empty';
         }
+        const img = document.getElementById(piece.id + '-img');
+        if (img && EMPTY_GEAR_IMAGES[piece.id]) {
+            img.src = EMPTY_GEAR_IMAGES[piece.id];
+        }
     });
 
-    // Reset weapons to empty state
+    // Reset weapons to empty state and set empty images
     WEAPON_PIECES.forEach(weapon => {
         const slot = document.getElementById(weapon.id + '-slot');
         if (slot) {
             slot.className = 'gear-slot slot-empty';
         }
+        const img = document.getElementById(weapon.id + '-img');
+        if (img && EMPTY_GEAR_IMAGES[weapon.id]) {
+            img.src = EMPTY_GEAR_IMAGES[weapon.id];
+        }
     });
 
-    // Reset implants to empty state
+    // Reset implants to empty state and set empty images
     ['implant1', 'implant2'].forEach(id => {
         const slot = document.getElementById(id + '-slot');
         if (slot) {
             slot.className = 'gear-slot slot-empty';
         }
+        const img = document.getElementById(id + '-img');
+        if (img && EMPTY_GEAR_IMAGES[id]) {
+            img.src = EMPTY_GEAR_IMAGES[id];
+        }
     });
 
-    // Reset augment indicators to neutral
+    // Reset fixed slots (wrists, waist, relics) to empty images
+    ['wrists', 'waist', 'relic1', 'relic2'].forEach(id => {
+        const slot = document.getElementById(id + '-slot');
+        if (slot) {
+            slot.className = 'gear-slot slot-empty fixed';
+        }
+        const img = document.getElementById(id + '-img');
+        if (img && EMPTY_GEAR_IMAGES[id]) {
+            img.src = EMPTY_GEAR_IMAGES[id];
+        }
+    });
+
+    // Reset tactical slot to empty
+    const tacticalSlot = document.getElementById('tactical-slot');
+    if (tacticalSlot) {
+        tacticalSlot.className = 'gear-slot tactical-slot slot-empty';
+    }
+    const tacticalImg = document.getElementById('tactical-img');
+    if (tacticalImg) {
+        tacticalImg.src = EMPTY_GEAR_IMAGES['tactical'];
+    }
+
+    // Reset augment indicators to neutral (no color, empty background)
     AUGMENT_SLOTS.forEach(slotId => {
         const indicator = document.getElementById('aug-' + slotId);
         if (indicator) {
             indicator.classList.remove('critical', 'accuracy', 'alacrity');
+            indicator.classList.add('empty');
         }
     });
 
@@ -2543,25 +3249,340 @@ function initializeEmptyState() {
     if (accGear) accGear.textContent = '0';
     if (alaGear) alaGear.textContent = '0';
 
+    // Clear Item Rating display
+    const ratingEl = document.querySelector('.item-rating-value');
+    if (ratingEl) {
+        ratingEl.textContent = '--';
+    }
+
     // Clear breakdown table
     const tbody = document.getElementById('breakdownTable');
     if (tbody) {
         tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#666;">Select a spec or click Optimize Build</td></tr>';
     }
 
+    // Hide suggestions panel
+    const suggestionsPanel = document.getElementById('suggestionsPanel');
+    if (suggestionsPanel) {
+        suggestionsPanel.style.display = 'none';
+    }
+
     // Update threshold display
     updateThresholdDisplay();
+}
+
+// =====================================================
+// MOBILE SIDEBAR FUNCTIONS
+// =====================================================
+
+function toggleMobileSidebar() {
+    const sidebar = document.querySelector('.sidebar');
+    const overlay = document.querySelector('.sidebar-overlay');
+
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('active');
+}
+
+function closeMobileSidebar() {
+    const sidebar = document.querySelector('.sidebar');
+    const overlay = document.querySelector('.sidebar-overlay');
+
+    sidebar.classList.remove('open');
+    overlay.classList.remove('active');
+}
+
+function openMobileSidebar() {
+    const sidebar = document.querySelector('.sidebar');
+    const overlay = document.querySelector('.sidebar-overlay');
+
+    sidebar.classList.add('open');
+    overlay.classList.add('active');
+}
+
+// ===== CHARACTER SYNC FUNCTIONS =====
+let currentCharacterId = null;
+
+function renderCharacterSelector() {
+    const selector = document.getElementById('characterSelector');
+    if (!selector) return;
+
+    const chars = JSON.parse(localStorage.getItem('swtor_characters') || '[]');
+
+    // Group by server
+    const byServer = {};
+    chars.forEach(char => {
+        if (!byServer[char.server]) byServer[char.server] = [];
+        byServer[char.server].push(char);
+    });
+
+    let html = '<option value="">-- Select Character --</option>';
+
+    Object.entries(byServer).forEach(([serverId, serverChars]) => {
+        const serverName = serverId.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+        html += `<optgroup label="${serverName}">`;
+        serverChars.forEach(char => {
+            const selected = char.id === currentCharacterId ? 'selected' : '';
+            html += `<option value="${char.id}" ${selected}>${char.name}</option>`;
+        });
+        html += '</optgroup>';
+    });
+
+    selector.innerHTML = html;
+    updateSaveButton();
+}
+
+function onCharacterSelect(charId) {
+    if (!charId) {
+        currentCharacterId = null;
+        updateSaveButton();
+        updateCurrentCharInfo();
+        return;
+    }
+
+    currentCharacterId = charId;
+    const chars = JSON.parse(localStorage.getItem('swtor_characters') || '[]');
+    const char = chars.find(c => c.id === charId);
+
+    if (char) {
+        // If character has a build, load it
+        if (char.build) {
+            applyBuildToCalculator(char.build);
+        }
+
+        // If character has combat style, select the class/spec
+        if (char.combatStyles?.[0]) {
+            const style = char.combatStyles[0];
+            const classSelect = document.getElementById('classSelect');
+            if (classSelect && style.class) {
+                classSelect.value = style.class;
+                onClassChange();
+
+                // Wait for spec options to populate
+                setTimeout(() => {
+                    const specSelect = document.getElementById('specSelect');
+                    if (specSelect && style.spec) {
+                        // Try to find matching spec
+                        const specId = `${style.class}-${style.spec.toLowerCase().replace(/\s+/g, '')}`;
+                        const options = Array.from(specSelect.options);
+                        const match = options.find(o => o.value.toLowerCase().includes(style.spec.toLowerCase().replace(/\s+/g, '')));
+                        if (match) {
+                            specSelect.value = match.value;
+                            onSpecChange();
+                        }
+                    }
+                }, 100);
+            }
+        }
+    }
+
+    updateSaveButton();
+    updateCurrentCharInfo();
+}
+
+function applyBuildToCalculator(build) {
+    // Apply configuration values
+    const setValue = (id, value) => {
+        const el = document.getElementById(id);
+        if (el && value) el.value = value;
+    };
+
+    setValue('gearTier', build.gearTier);
+    setValue('augmentTier', build.augmentTier);
+    setValue('stim', build.stim);
+    setValue('crystals', build.crystals);
+    setValue('implantTier', build.implantTier);
+    setValue('implant1', build.implant1);
+    setValue('implant2', build.implant2);
+    setValue('targetGCD', build.targetGCD);
+
+    const guildPerk = document.getElementById('guildPerk');
+    if (guildPerk && build.guildPerk !== undefined) {
+        guildPerk.checked = build.guildPerk;
+    }
+
+    // Apply gear slot values
+    if (build.gear) {
+        Object.entries(build.gear).forEach(([slot, stat]) => {
+            setValue(slot, stat);
+        });
+    }
+
+    // Apply weapon values
+    if (build.weapons) {
+        Object.entries(build.weapons).forEach(([slot, stat]) => {
+            setValue(slot, stat);
+        });
+    }
+
+    // Apply augments
+    if (build.augments && typeof augmentConfig !== 'undefined') {
+        Object.assign(augmentConfig, build.augments);
+        updateAllAugmentIndicators();
+    }
+
+    // Recalculate
+    if (typeof applyOptimalBuild === 'function') {
+        setTimeout(() => applyOptimalBuild(), 150);
+    }
+}
+
+function updateAllAugmentIndicators() {
+    if (typeof augmentConfig === 'undefined') return;
+
+    Object.entries(augmentConfig).forEach(([slot, config]) => {
+        const indicator = document.getElementById(`aug-${slot}`);
+        if (indicator) {
+            indicator.className = `augment-indicator ${config.stat || 'empty'}`;
+        }
+    });
+}
+
+function saveToCharacter() {
+    if (!currentCharacterId) {
+        alert('Please select a character first.');
+        return;
+    }
+
+    const chars = JSON.parse(localStorage.getItem('swtor_characters') || '[]');
+    const charIndex = chars.findIndex(c => c.id === currentCharacterId);
+
+    if (charIndex === -1) {
+        alert('Character not found.');
+        return;
+    }
+
+    // Collect current build state
+    const getValue = (id) => {
+        const el = document.getElementById(id);
+        return el ? el.value : '';
+    };
+
+    const build = {
+        gearTier: getValue('gearTier'),
+        augmentTier: getValue('augmentTier'),
+        stim: getValue('stim'),
+        crystals: getValue('crystals'),
+        implantTier: getValue('implantTier'),
+        implant1: getValue('implant1'),
+        implant2: getValue('implant2'),
+        targetGCD: getValue('targetGCD'),
+        guildPerk: document.getElementById('guildPerk')?.checked || false,
+        tactical: typeof currentTactical !== 'undefined' ? currentTactical : '',
+        tacticalImage: typeof currentTacticalImage !== 'undefined' ? currentTacticalImage : '',
+        gear: {},
+        weapons: {},
+        augments: typeof augmentConfig !== 'undefined' ? { ...augmentConfig } : {},
+        itemRating: parseInt(document.querySelector('.item-rating-value')?.textContent) || 0,
+        stats: {
+            critical: parseInt(document.getElementById('criticalValue')?.textContent) || 0,
+            accuracy: parseInt(document.getElementById('accuracyValue')?.textContent) || 0,
+            alacrity: parseInt(document.getElementById('alacrityValue')?.textContent) || 0
+        }
+    };
+
+    // Collect gear slots
+    ['earpiece', 'head', 'chest', 'gloves', 'legs', 'boots'].forEach(slot => {
+        build.gear[slot] = getValue(slot);
+    });
+
+    // Collect weapon slots
+    ['mainhand', 'offhand'].forEach(slot => {
+        build.weapons[slot] = getValue(slot);
+    });
+
+    // Save to character
+    chars[charIndex].build = build;
+    localStorage.setItem('swtor_characters', JSON.stringify(chars));
+
+    // Show success feedback
+    const charName = chars[charIndex].name;
+    alert(`Build saved to ${charName}!`);
+
+    updateCurrentCharInfo();
+}
+
+function updateSaveButton() {
+    const btn = document.getElementById('saveToCharBtn');
+    if (btn) {
+        btn.disabled = !currentCharacterId;
+    }
+}
+
+function updateCurrentCharInfo() {
+    const info = document.getElementById('currentCharInfo');
+    if (!info) return;
+
+    if (currentCharacterId) {
+        const chars = JSON.parse(localStorage.getItem('swtor_characters') || '[]');
+        const char = chars.find(c => c.id === currentCharacterId);
+        if (char) {
+            info.textContent = `Linked: ${char.name}`;
+            info.classList.add('active');
+            return;
+        }
+    }
+
+    info.classList.remove('active');
+    info.textContent = '';
+}
+
+function loadCharacterFromStorage() {
+    const charId = localStorage.getItem('swtor_load_character');
+    if (charId) {
+        localStorage.removeItem('swtor_load_character');
+
+        // Set the character and load their build
+        currentCharacterId = charId;
+
+        const chars = JSON.parse(localStorage.getItem('swtor_characters') || '[]');
+        const char = chars.find(c => c.id === charId);
+
+        if (char) {
+            // Update selector
+            renderCharacterSelector();
+
+            // Load build if exists
+            if (char.build) {
+                setTimeout(() => applyBuildToCalculator(char.build), 200);
+            }
+
+            // Select class/spec if available
+            if (char.combatStyles?.[0]) {
+                const style = char.combatStyles[0];
+                setTimeout(() => {
+                    const classSelect = document.getElementById('classSelect');
+                    if (classSelect && style.class) {
+                        classSelect.value = style.class;
+                        onClassChange();
+
+                        setTimeout(() => {
+                            const specSelect = document.getElementById('specSelect');
+                            if (specSelect && style.spec) {
+                                const options = Array.from(specSelect.options);
+                                const match = options.find(o =>
+                                    o.value.toLowerCase().includes(style.spec.toLowerCase().replace(/\s+/g, ''))
+                                );
+                                if (match) {
+                                    specSelect.value = match.value;
+                                    onSpecChange();
+                                }
+                            }
+                        }, 150);
+                    }
+                }, 100);
+            }
+
+            updateSaveButton();
+            updateCurrentCharInfo();
+        }
+    }
 }
 
 // Initialize on DOM ready
 document.addEventListener('DOMContentLoaded', function() {
     initAugmentConfig();
-    loadBuildsFromLocalStorage();
+    loadSavedBuildsFromLocalStorage();
     loadSpecBuildsFromLocalStorage();
-
-    // Set initial header for Custom Build mode
-    document.querySelector('.character-name').textContent = 'CUSTOM BUILD';
-    document.querySelector('.character-class').textContent = 'Augment Optimizer';
 
     // Hide role icon initially
     const roleIcon = document.getElementById('character-role-icon');
@@ -2569,10 +3590,13 @@ document.addEventListener('DOMContentLoaded', function() {
         roleIcon.style.display = 'none';
     }
 
-    // Set Home button as active
-    updateHomeButtonState(true);
-
     // Initialize with empty state - no build calculated
     initializeEmptyState();
-    updateSpecSaveButton();
+
+    // Render saved builds in sidebar
+    renderSavedBuilds();
+
+    // Character sync: populate selector and check for incoming character
+    renderCharacterSelector();
+    loadCharacterFromStorage();
 });
