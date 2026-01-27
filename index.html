@@ -662,6 +662,8 @@
         .stat-row.critical .stat-name { color: #f44336; }
         .stat-row.alacrity .stat-name { color: #4caf50; }
         .stat-row.accuracy .stat-name { color: #ffd700; }
+        .stat-row.shield .stat-name { color: #5dade2; }
+        .stat-row.absorb .stat-name { color: #2874a6; }
 
         /* Config Panel */
         .config-panel {
@@ -776,9 +778,17 @@
             text-transform: uppercase;
         }
 
-        .optimize-btn:hover {
+        .optimize-btn:hover:not(:disabled) {
             background: linear-gradient(180deg, #2a6a9a 0%, #1a3a5a 100%);
             box-shadow: 0 0 15px rgba(0, 191, 255, 0.4);
+        }
+
+        .optimize-btn:disabled {
+            background: linear-gradient(180deg, #1a2a3a 0%, #0a1520 100%);
+            border-color: #3a5a7a;
+            color: #3a5a7a;
+            cursor: not-allowed;
+            opacity: 0.6;
         }
 
         /* Augments Panel */
@@ -828,6 +838,8 @@
         .augment-item.critical .augment-count { color: #f44336; }
         .augment-item.accuracy .augment-count { color: #ffd700; }
         .augment-item.alacrity .augment-count { color: #4caf50; }
+        .augment-item.shield .augment-count { color: #5dade2; }
+        .augment-item.absorb .augment-count { color: #2874a6; }
 
         .total-augments {
             text-align: center;
@@ -853,6 +865,8 @@
         .aug-sum.critical { color: #f44336; }
         .aug-sum.accuracy { color: #ffd700; }
         .aug-sum.alacrity { color: #4caf50; }
+        .aug-sum.shield { color: #5dade2; }
+        .aug-sum.absorb { color: #2874a6; }
 
         .augment-slots {
             display: grid;
@@ -876,6 +890,8 @@
         .aug-slot.critical { border-color: #f44336; background: rgba(244, 67, 54, 0.2); }
         .aug-slot.accuracy { border-color: #ffd700; background: rgba(255, 215, 0, 0.2); }
         .aug-slot.alacrity { border-color: #4caf50; background: rgba(76, 175, 80, 0.2); }
+        .aug-slot.shield { border-color: #5dade2; background: rgba(93, 173, 226, 0.2); }
+        .aug-slot.absorb { border-color: #2874a6; background: rgba(40, 116, 166, 0.2); }
 
         /* Augment indicator on gear slots */
         .augment-indicator {
@@ -892,6 +908,8 @@
         .augment-indicator.critical { border-color: #f44336; background: rgba(244, 67, 54, 0.7); }
         .augment-indicator.accuracy { border-color: #ffd700; background: rgba(255, 215, 0, 0.7); }
         .augment-indicator.alacrity { border-color: #4caf50; background: rgba(76, 175, 80, 0.7); }
+        .augment-indicator.shield { border-color: #5dade2; background: rgba(93, 173, 226, 0.7); }
+        .augment-indicator.absorb { border-color: #2874a6; background: rgba(40, 116, 166, 0.7); }
         .augment-indicator.empty { border-color: #444; background: rgba(68, 68, 68, 0.4); }
 
         .augment-indicator {
@@ -1112,6 +1130,8 @@
         .augment-stat-btn.critical { border-color: #f44336; color: #f44336; }
         .augment-stat-btn.accuracy { border-color: #ffd700; color: #ffd700; }
         .augment-stat-btn.alacrity { border-color: #4caf50; color: #4caf50; }
+        .augment-stat-btn.shield { border-color: #5dade2; color: #5dade2; }
+        .augment-stat-btn.absorb { border-color: #2874a6; color: #2874a6; }
 
         .augment-stat-btn.selected {
             background: rgba(255, 255, 255, 0.2);
@@ -1193,6 +1213,8 @@
         .gear-slot.slot-green { border-color: #4caf50; }
         .gear-slot.slot-purple { border-color: #9918c7; }
         .gear-slot.slot-blue { border-color: #1875d5; }
+        .gear-slot.slot-lightblue { border-color: #5dade2; }
+        .gear-slot.slot-darkblue { border-color: #2874a6; }
         .gear-slot.slot-empty { border-color: #1a4a6a; }
 
         .tactical-slot {
@@ -2129,17 +2151,31 @@
 
                 <div class="stats-panel">
                     <div class="stats-title">Details</div>
-                    <div class="stat-row critical">
-                        <span class="stat-name">Critical</span>
-                        <span class="stat-value" id="criticalValue">0</span>
+                    <!-- DPS/Healer Stats -->
+                    <div id="dps-details">
+                        <div class="stat-row critical">
+                            <span class="stat-name">Critical</span>
+                            <span class="stat-value" id="criticalValue">0</span>
+                        </div>
+                        <div class="stat-row alacrity">
+                            <span class="stat-name">Alacrity</span>
+                            <span class="stat-value" id="alacrityValue">0</span>
+                        </div>
+                        <div class="stat-row accuracy">
+                            <span class="stat-name">Accuracy</span>
+                            <span class="stat-value" id="accuracyValue">0</span>
+                        </div>
                     </div>
-                    <div class="stat-row alacrity">
-                        <span class="stat-name">Alacrity</span>
-                        <span class="stat-value" id="alacrityValue">0</span>
-                    </div>
-                    <div class="stat-row accuracy">
-                        <span class="stat-name">Accuracy</span>
-                        <span class="stat-value" id="accuracyValue">0</span>
+                    <!-- Tank Stats -->
+                    <div id="tank-details" style="display:none;">
+                        <div class="stat-row shield">
+                            <span class="stat-name">Shield</span>
+                            <span class="stat-value" id="shieldValue">0</span>
+                        </div>
+                        <div class="stat-row absorb">
+                            <span class="stat-name">Absorb</span>
+                            <span class="stat-value" id="absorbValue">0</span>
+                        </div>
                     </div>
                 </div>
 
@@ -2147,7 +2183,7 @@
                     <div class="config-title">Configuration</div>
                     <div class="config-row">
                         <label>Gear Rating</label>
-                        <select id="gearTier" onchange="applyOptimalBuild()">
+                        <select id="gearTier">
                             <option value="" selected>-- Select --</option>
                             <option value="344">Rating 344</option>
                             <option value="342">Rating 342</option>
@@ -2158,7 +2194,7 @@
                     </div>
                     <div class="config-row">
                         <label>Augment Tier</label>
-                        <select id="augmentTier" onchange="applyOptimalBuild()">
+                        <select id="augmentTier">
                             <option value="superior_86">Superior 86 (+162)</option>
                             <option value="advanced_86">Advanced 86 (+147)</option>
                             <option value="superior_77">Superior 77 (+130)</option>
@@ -2167,7 +2203,7 @@
                     </div>
                     <div class="config-row">
                         <label>Stim</label>
-                        <select id="stim" onchange="applyOptimalBuild()">
+                        <select id="stim">
                             <option value="" selected>-- Select --</option>
                             <option value="accuracy_critical">Acc/Crit (+264/+109)</option>
                             <option value="mastery_power">Mast/Pow (No tert.)</option>
@@ -2175,7 +2211,7 @@
                     </div>
                     <div class="config-row">
                         <label>Crystals (2x)</label>
-                        <select id="crystals" onchange="calculate()">
+                        <select id="crystals">
                             <option value="" selected>-- Select --</option>
                             <option value="critical">Critical (+82)</option>
                             <option value="mastery">Mastery (0)</option>
@@ -2183,7 +2219,7 @@
                     </div>
                     <div class="config-row">
                         <label>Implant Rating</label>
-                        <select id="implantTier" onchange="applyOptimalBuild()">
+                        <select id="implantTier">
                             <option value="340">Rating 340</option>
                             <option value="338">Rating 338</option>
                             <option value="336">Rating 336</option>
@@ -2194,23 +2230,27 @@
                     </div>
                     <div class="config-row">
                         <label>Implant 1</label>
-                        <select id="implant1" onchange="applyOptimalBuild()">
+                        <select id="implant1">
                             <option value="" selected>-- Select --</option>
                             <option value="critical">Critical</option>
                             <option value="alacrity">Alacrity</option>
+                            <option value="shield" class="tank-only-option">Shield</option>
+                            <option value="absorb" class="tank-only-option">Absorb</option>
                         </select>
                     </div>
                     <div class="config-row">
                         <label>Implant 2</label>
-                        <select id="implant2" onchange="applyOptimalBuild()">
+                        <select id="implant2">
                             <option value="" selected>-- Select --</option>
                             <option value="critical">Critical</option>
                             <option value="alacrity">Alacrity</option>
+                            <option value="shield" class="tank-only-option">Shield</option>
+                            <option value="absorb" class="tank-only-option">Absorb</option>
                         </select>
                     </div>
                     <div class="config-row">
                         <label>Target GCD</label>
-                        <select id="targetGCD" onchange="applyOptimalBuild()">
+                        <select id="targetGCD">
                             <option value="1.4">1.4s GCD (Standard)</option>
                             <option value="1.3">1.3s GCD (High Alac)</option>
                             <option value="1.1" class="gcd-lightning-only" style="display:none;">1.1s GCD (Polarity Shift)</option>
@@ -2218,25 +2258,40 @@
                     </div>
                     <div class="config-row checkbox-row">
                         <label>Guild Perk (Zeal)</label>
-                        <input type="checkbox" id="guildPerk" onchange="applyOptimalBuild()">
+                        <input type="checkbox" id="guildPerk">
                         <span class="checkbox-label">+5% Alacrity</span>
                     </div>
+                    <div class="config-row checkbox-row">
+                        <label>Lag Compensation</label>
+                        <input type="checkbox" id="lagCompensation">
+                        <span class="checkbox-label" style="color:#ff9800">+150 Alacrity</span>
+                    </div>
+                    <div style="margin: 12px 0; text-align: center;">
+                        <button class="optimize-btn" id="optimizeBtn" onclick="showBuildSuggestions()" disabled>Optimize Build</button>
+                    </div>
                     <div class="thresholds-info" id="thresholds-info">
-                        <div><strong style="color:#4caf50">Alacrity:</strong> <span id="alacrityThreshold">2054</span></div>
-                        <div><strong style="color:#ffd700">Accuracy:</strong> <span id="accuracyThreshold">2694</span></div>
-                        <div><strong style="color:#f44336">Critical:</strong> Maximize</div>
+                        <!-- DPS/Healer thresholds -->
+                        <div id="dps-thresholds">
+                            <div><strong style="color:#4caf50">Alacrity:</strong> <span id="alacrityThreshold">2054</span></div>
+                            <div><strong style="color:#ffd700">Accuracy:</strong> <span id="accuracyThreshold">2694</span></div>
+                            <div><strong style="color:#f44336">Critical:</strong> Maximize</div>
+                        </div>
+                        <!-- Tank thresholds -->
+                        <div id="tank-thresholds" style="display:none;">
+                            <div><strong style="color:#5dade2">Shield:</strong> <span id="shieldThreshold">5000-5500</span></div>
+                            <div><strong style="color:#2874a6">Absorb:</strong> Maximize</div>
+                        </div>
                     </div>
                 </div>
             </div>
 
             <!-- Center Panel -->
             <div class="center-panel">
-                <button class="optimize-btn" onclick="showBuildSuggestions()">Optimize Build</button>
-
                 <!-- Gear Distribution Panel -->
                 <div class="augments-panel">
                     <div class="augments-title">Gear Distribution</div>
-                    <div class="augments-grid">
+                    <!-- DPS/Healer Gear Distribution -->
+                    <div class="augments-grid" id="dps-gear-distribution">
                         <div class="augment-item critical">
                             <div class="augment-count" id="critGearCount">0</div>
                             <div class="augment-type">Critical</div>
@@ -2250,6 +2305,17 @@
                             <div class="augment-type">Alacrity</div>
                         </div>
                     </div>
+                    <!-- Tank Gear Distribution -->
+                    <div class="augments-grid" id="tank-gear-distribution" style="display:none;">
+                        <div class="augment-item shield">
+                            <div class="augment-count" id="shieldGearCount">0</div>
+                            <div class="augment-type">Shield</div>
+                        </div>
+                        <div class="augment-item absorb">
+                            <div class="augment-count" id="absorbGearCount">0</div>
+                            <div class="augment-type">Absorb</div>
+                        </div>
+                    </div>
                     <div class="total-augments" style="font-size:10px; color:#6AB6D2; margin-top:5px;">
                         Click gear pieces on the right to customize
                     </div>
@@ -2258,10 +2324,16 @@
                 <!-- Augments Panel -->
                 <div class="augments-panel">
                     <div class="augments-title">Augments (14 slots)</div>
-                    <div class="augments-summary">
+                    <!-- DPS/Healer Augments Summary -->
+                    <div class="augments-summary" id="dps-augments-summary">
                         <span class="aug-sum critical"><span id="critAugments">0</span> Crit</span>
                         <span class="aug-sum accuracy"><span id="accAugments">0</span> Acc</span>
                         <span class="aug-sum alacrity"><span id="alaAugments">0</span> Alac</span>
+                    </div>
+                    <!-- Tank Augments Summary -->
+                    <div class="augments-summary" id="tank-augments-summary" style="display:none;">
+                        <span class="aug-sum shield"><span id="shieldAugments">0</span> Shield</span>
+                        <span class="aug-sum absorb"><span id="absorbAugments">0</span> Absorb</span>
                     </div>
                     <div class="total-augments" style="font-size:10px; margin-top:5px;">
                         Check gear slots for augment placement
@@ -2271,13 +2343,20 @@
                 <!-- Breakdown -->
                 <div class="breakdown-panel animate-fadeInUp stagger-4" style="width:100%">
                     <div class="breakdown-title">Stats Breakdown</div>
-                    <table class="breakdown-table">
-                        <thead>
-                            <tr>
+                    <table class="breakdown-table" id="statsBreakdownTable">
+                        <thead id="breakdownTableHead">
+                            <!-- DPS/Healer Header -->
+                            <tr id="dps-breakdown-header">
                                 <th>Source</th>
                                 <th style="color:#f44336">Crit</th>
                                 <th style="color:#ffd700">Acc</th>
                                 <th style="color:#4caf50">Alac</th>
+                            </tr>
+                            <!-- Tank Header -->
+                            <tr id="tank-breakdown-header" style="display:none;">
+                                <th>Source</th>
+                                <th style="color:#5dade2">Shield</th>
+                                <th style="color:#2874a6">Absorb</th>
                             </tr>
                         </thead>
                         <tbody id="breakdownTable">
@@ -2443,6 +2522,8 @@
             <option value="critical">Critical</option>
             <option value="accuracy">Accuracy</option>
             <option value="alacrity">Alacrity</option>
+            <option value="shield">Shield</option>
+            <option value="absorb">Absorb</option>
         </select>
     </div>
 
@@ -2484,10 +2565,14 @@
             </div>
         </div>
         <div class="augment-stat-select">
-            <div class="augment-stat-buttons">
+            <div class="augment-stat-buttons" id="dps-augment-buttons">
                 <button class="augment-stat-btn critical" onclick="selectAugmentStat('critical')">Crit</button>
                 <button class="augment-stat-btn accuracy" onclick="selectAugmentStat('accuracy')">Acc</button>
                 <button class="augment-stat-btn alacrity" onclick="selectAugmentStat('alacrity')">Alac</button>
+            </div>
+            <div class="augment-stat-buttons" id="tank-augment-buttons" style="display:none;">
+                <button class="augment-stat-btn shield" onclick="selectAugmentStat('shield')">Shield</button>
+                <button class="augment-stat-btn absorb" onclick="selectAugmentStat('absorb')">Absorb</button>
             </div>
         </div>
     </div>
@@ -2584,14 +2669,14 @@
     </div>
 
     <!-- Hidden selects for gear tracking -->
-    <select id="mainhand" style="display:none"><option value="critical" selected>Critical</option><option value="accuracy">Accuracy</option><option value="alacrity">Alacrity</option></select>
-    <select id="offhand" style="display:none"><option value="critical">Critical</option><option value="accuracy">Accuracy</option><option value="alacrity" selected>Alacrity</option></select>
-    <select id="earpiece" style="display:none"><option value="critical">Critical</option><option value="accuracy">Accuracy</option><option value="alacrity">Alacrity</option></select>
-    <select id="head" style="display:none"><option value="critical">Critical</option><option value="accuracy">Accuracy</option><option value="alacrity">Alacrity</option></select>
-    <select id="chest" style="display:none"><option value="critical">Critical</option><option value="accuracy">Accuracy</option><option value="alacrity">Alacrity</option></select>
-    <select id="gloves" style="display:none"><option value="critical">Critical</option><option value="accuracy">Accuracy</option><option value="alacrity">Alacrity</option></select>
-    <select id="legs" style="display:none"><option value="critical">Critical</option><option value="accuracy">Accuracy</option><option value="alacrity">Alacrity</option></select>
-    <select id="boots" style="display:none"><option value="critical">Critical</option><option value="accuracy">Accuracy</option><option value="alacrity">Alacrity</option></select>
+    <select id="mainhand" style="display:none"><option value="critical" selected>Critical</option><option value="accuracy">Accuracy</option><option value="alacrity">Alacrity</option><option value="shield">Shield</option><option value="absorb">Absorb</option></select>
+    <select id="offhand" style="display:none"><option value="critical">Critical</option><option value="accuracy">Accuracy</option><option value="alacrity" selected>Alacrity</option><option value="shield">Shield</option><option value="absorb">Absorb</option></select>
+    <select id="earpiece" style="display:none"><option value="critical">Critical</option><option value="accuracy">Accuracy</option><option value="alacrity">Alacrity</option><option value="shield">Shield</option><option value="absorb">Absorb</option></select>
+    <select id="head" style="display:none"><option value="critical">Critical</option><option value="accuracy">Accuracy</option><option value="alacrity">Alacrity</option><option value="shield">Shield</option><option value="absorb">Absorb</option></select>
+    <select id="chest" style="display:none"><option value="critical">Critical</option><option value="accuracy">Accuracy</option><option value="alacrity">Alacrity</option><option value="shield">Shield</option><option value="absorb">Absorb</option></select>
+    <select id="gloves" style="display:none"><option value="critical">Critical</option><option value="accuracy">Accuracy</option><option value="alacrity">Alacrity</option><option value="shield">Shield</option><option value="absorb">Absorb</option></select>
+    <select id="legs" style="display:none"><option value="critical">Critical</option><option value="accuracy">Accuracy</option><option value="alacrity">Alacrity</option><option value="shield">Shield</option><option value="absorb">Absorb</option></select>
+    <select id="boots" style="display:none"><option value="critical">Critical</option><option value="accuracy">Accuracy</option><option value="alacrity">Alacrity</option><option value="shield">Shield</option><option value="absorb">Absorb</option></select>
 
     <script src="calculator.js"></script>
 </body>

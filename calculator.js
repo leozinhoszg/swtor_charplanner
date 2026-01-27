@@ -223,6 +223,25 @@ const GEAR_TIERS = {
     '336': { name: 'Rating 336', gearStats: 589, weaponStats: 589, itemRating: 336 }
 };
 
+// Tank gear stats (Shield/Absorb) - same value for all pieces per IR
+// Tank tertiary is lower than DPS/Healer
+const TANK_GEAR_STATS = {
+    '344': { head: 609, chest: 609, gloves: 609, legs: 609, boots: 609 },
+    '342': { head: 597, chest: 597, gloves: 597, legs: 597, boots: 597 },
+    '340': { head: 585, chest: 585, gloves: 585, legs: 585, boots: 585 },
+    '338': { head: 573, chest: 573, gloves: 573, legs: 573, boots: 573 },
+    '336': { head: 561, chest: 561, gloves: 561, legs: 561, boots: 561 }
+};
+
+// Tank tertiary stats per IR (for weapons and earpiece)
+const TANK_TERTIARY_STATS = {
+    '344': 609,
+    '342': 597,
+    '340': 585,
+    '338': 573,
+    '336': 561
+};
+
 // Implant tiers (separate from gear, max at 340)
 const IMPLANT_TIERS = {
     '340': { name: 'Rating 340', stats: 614 },
@@ -238,12 +257,31 @@ let GEAR_STATS = 640;
 let IMPLANT_STATS = 614;
 let WEAPON_STATS = 640;
 
-// Augment tiers
+// Augment tiers (DPS/Healer)
 const AUGMENT_TIERS = {
     'superior_86': { name: 'Superior 86 (7.7)', stats: 162, rating: 318, image: 'items/superior_86.png' },
     'advanced_86': { name: 'Advanced 86 (7.7)', stats: 147, rating: 310, image: 'items/advanced_86.png' },
     'superior_77': { name: 'Superior 77 (7.4)', stats: 130, rating: 300, image: 'items/superior_77.png' },
     'advanced_74': { name: 'Advanced 74 (7.4)', stats: 108, rating: 286, image: 'items/advanced_74.png' }
+};
+
+// Augment tiers for tanks (Shield/Absorb)
+const TANK_AUGMENT_TIERS = {
+    'superior_86': { name: 'Superior 86 (7.7)', stats: 162, rating: 318, image: 'items/superior_86_tank.png' },
+    'advanced_86': { name: 'Advanced 86 (7.7)', stats: 147, rating: 310, image: 'items/advanced_86_tank.png' },
+    'superior_77': { name: 'Superior 77 (7.4)', stats: 130, rating: 300, image: 'items/superior_77_tank.png' },
+    'advanced_74': { name: 'Advanced 74 (7.4)', stats: 108, rating: 286, image: 'items/advanced_74_tank.png' }
+};
+
+// Tank relic stats by item rating
+// Rakata Relic of Avoidance = Absorption Rating
+// Rakata Relic of the Shield Matrix = Shield Rating
+const TANK_RELIC_STATS = {
+    '344': 1055,
+    '342': 1035,
+    '340': 1015,
+    '338': 995,
+    '336': 976
 };
 
 // Default augment stats (will be updated based on selection)
@@ -276,10 +314,14 @@ const ALACRITY_THRESHOLDS = {
     }
 };
 
+// Lag compensation bonus (for high latency players)
+const LAG_COMPENSATION_BONUS = 150;
+
 // Function to get the correct alacrity threshold
 function getAlacrityThreshold() {
     const targetGCD = document.getElementById('targetGCD')?.value || '1.4';
     const guildPerk = document.getElementById('guildPerk')?.checked || false;
+    const lagCompensation = document.getElementById('lagCompensation')?.checked || false;
 
     // Get spec's passive alacrity buff
     let alacrityBuff = 0;
@@ -291,7 +333,14 @@ function getAlacrityThreshold() {
     const thresholds = ALACRITY_THRESHOLDS[alacrityBuff] || ALACRITY_THRESHOLDS[0];
     const gcdThresholds = thresholds[targetGCD] || thresholds['1.4'];
 
-    return guildPerk ? gcdThresholds[1] : gcdThresholds[0];
+    let baseThreshold = guildPerk ? gcdThresholds[1] : gcdThresholds[0];
+
+    // Add lag compensation if enabled
+    if (lagCompensation && baseThreshold > 0) {
+        baseThreshold += LAG_COMPENSATION_BONUS;
+    }
+
+    return baseThreshold;
 }
 
 // Function to check if current spec is a healer (no accuracy needed)
@@ -300,6 +349,22 @@ function isHealerSpec() {
         return SPEC_CONFIGS[currentSpec].role === 'healer';
     }
     return false;
+}
+
+// Function to check if current spec is a tank (uses Shield/Absorb instead of Alacrity/Accuracy/Critical)
+function isTankSpec() {
+    if (currentSpec && SPEC_CONFIGS[currentSpec]) {
+        return SPEC_CONFIGS[currentSpec].role === 'tank';
+    }
+    return false;
+}
+
+// Function to get shield target range for tanks
+function getShieldTarget() {
+    if (currentSpec && SPEC_CONFIGS[currentSpec] && SPEC_CONFIGS[currentSpec].shieldTarget) {
+        return SPEC_CONFIGS[currentSpec].shieldTarget;
+    }
+    return [5000, 5500]; // Default
 }
 
 // Function to check if current spec is Lightning/Telekinetics (has Mental Alacrity)
@@ -331,30 +396,85 @@ function getAccuracyThreshold() {
     return isHealerSpec() ? 0 : 2694;
 }
 
-// Function to update threshold display
+// Function to update threshold display and toggle DPS/Tank UI panels
 function updateThresholdDisplay() {
-    const alacrityThreshold = getAlacrityThreshold();
-    const accuracyThreshold = getAccuracyThreshold();
+    const dpsThresholds = document.getElementById('dps-thresholds');
+    const tankThresholds = document.getElementById('tank-thresholds');
+    const dpsAugmentButtons = document.getElementById('dps-augment-buttons');
+    const tankAugmentButtons = document.getElementById('tank-augment-buttons');
+    const dpsDetails = document.getElementById('dps-details');
+    const tankDetails = document.getElementById('tank-details');
+    const dpsGearDist = document.getElementById('dps-gear-distribution');
+    const tankGearDist = document.getElementById('tank-gear-distribution');
+    const dpsAugmentsSummary = document.getElementById('dps-augments-summary');
+    const tankAugmentsSummary = document.getElementById('tank-augments-summary');
+    const dpsBreakdownHeader = document.getElementById('dps-breakdown-header');
+    const tankBreakdownHeader = document.getElementById('tank-breakdown-header');
 
-    const alacrityEl = document.getElementById('alacrityThreshold');
-    const accuracyEl = document.getElementById('accuracyThreshold');
+    if (isTankSpec()) {
+        // Show tank UI, hide DPS UI
+        if (dpsThresholds) dpsThresholds.style.display = 'none';
+        if (tankThresholds) tankThresholds.style.display = 'block';
+        if (dpsAugmentButtons) dpsAugmentButtons.style.display = 'none';
+        if (tankAugmentButtons) tankAugmentButtons.style.display = 'flex';
+        if (dpsDetails) dpsDetails.style.display = 'none';
+        if (tankDetails) tankDetails.style.display = 'block';
+        if (dpsGearDist) dpsGearDist.style.display = 'none';
+        if (tankGearDist) tankGearDist.style.display = 'grid';
+        if (dpsAugmentsSummary) dpsAugmentsSummary.style.display = 'none';
+        if (tankAugmentsSummary) tankAugmentsSummary.style.display = 'flex';
+        if (dpsBreakdownHeader) dpsBreakdownHeader.style.display = 'none';
+        if (tankBreakdownHeader) tankBreakdownHeader.style.display = '';
 
-    if (alacrityEl) {
-        alacrityEl.textContent = alacrityThreshold;
-    }
-    if (accuracyEl) {
-        if (accuracyThreshold === 0) {
-            accuracyEl.textContent = 'N/A (Healer)';
-            accuracyEl.style.color = '#666';
-        } else {
-            accuracyEl.textContent = accuracyThreshold;
-            accuracyEl.style.color = '';
+        const shieldTarget = getShieldTarget();
+        const shieldEl = document.getElementById('shieldThreshold');
+        if (shieldEl) {
+            shieldEl.textContent = `${shieldTarget[0]}-${shieldTarget[1]}`;
         }
-    }
 
-    // Update global thresholds
-    THRESHOLDS.alacrity = alacrityThreshold;
-    THRESHOLDS.accuracy = accuracyThreshold;
+        // Update global thresholds for tanks
+        THRESHOLDS.shield = shieldTarget;
+        THRESHOLDS.alacrity = 0;
+        THRESHOLDS.accuracy = 0;
+    } else {
+        // Show DPS/Healer UI, hide tank UI
+        if (dpsThresholds) dpsThresholds.style.display = 'block';
+        if (tankThresholds) tankThresholds.style.display = 'none';
+        if (dpsAugmentButtons) dpsAugmentButtons.style.display = 'flex';
+        if (tankAugmentButtons) tankAugmentButtons.style.display = 'none';
+        if (dpsDetails) dpsDetails.style.display = 'block';
+        if (tankDetails) tankDetails.style.display = 'none';
+        if (dpsGearDist) dpsGearDist.style.display = 'grid';
+        if (tankGearDist) tankGearDist.style.display = 'none';
+        if (dpsAugmentsSummary) dpsAugmentsSummary.style.display = 'flex';
+        if (tankAugmentsSummary) tankAugmentsSummary.style.display = 'none';
+        if (dpsBreakdownHeader) dpsBreakdownHeader.style.display = '';
+        if (tankBreakdownHeader) tankBreakdownHeader.style.display = 'none';
+
+        const alacrityThreshold = getAlacrityThreshold();
+        const accuracyThreshold = getAccuracyThreshold();
+
+        const alacrityEl = document.getElementById('alacrityThreshold');
+        const accuracyEl = document.getElementById('accuracyThreshold');
+
+        if (alacrityEl) {
+            alacrityEl.textContent = alacrityThreshold;
+        }
+        if (accuracyEl) {
+            if (accuracyThreshold === 0) {
+                accuracyEl.textContent = 'N/A (Healer)';
+                accuracyEl.style.color = '#666';
+            } else {
+                accuracyEl.textContent = accuracyThreshold;
+                accuracyEl.style.color = '';
+            }
+        }
+
+        // Update global thresholds
+        THRESHOLDS.alacrity = alacrityThreshold;
+        THRESHOLDS.accuracy = accuracyThreshold;
+        THRESHOLDS.shield = null;
+    }
 }
 
 const STIM_STATS = {
@@ -371,11 +491,12 @@ const CRYSTAL_STATS = {
 
 // Sets e seus stats por peca
 const SETS = {
-    'Force-Lord': {
-        head: 'accuracy',
+    // DPS Sets
+    'Boltblaster': {
+        head: 'alacrity',
         chest: 'accuracy',
         gloves: 'critical',
-        legs: 'alacrity',
+        legs: 'accuracy',
         boots: 'alacrity'
     },
     'Pummeler': {
@@ -385,11 +506,11 @@ const SETS = {
         legs: 'accuracy',
         boots: 'critical'
     },
-    'Boltblaster': {
-        head: 'alacrity',
+    'Force-Lord': {
+        head: 'accuracy',
         chest: 'accuracy',
         gloves: 'critical',
-        legs: 'accuracy',
+        legs: 'alacrity',
         boots: 'alacrity'
     },
     'Targeter': {
@@ -399,11 +520,12 @@ const SETS = {
         legs: 'critical',
         boots: 'accuracy'
     },
-    'Force-Healer': {
-        head: 'critical',
-        chest: 'critical',
-        gloves: 'alacrity',
-        legs: 'alacrity',
+    // Healer Sets
+    'Med-Tech': {
+        head: 'alacrity',
+        chest: 'alacrity',
+        gloves: 'critical',
+        legs: 'critical',
         boots: 'critical'
     },
     'Mender': {
@@ -413,21 +535,48 @@ const SETS = {
         legs: 'alacrity',
         boots: 'alacrity'
     },
-    'Med-Tech': {
-        head: 'alacrity',
-        chest: 'alacrity',
-        gloves: 'critical',
-        legs: 'critical',
+    'Force-Healer': {
+        head: 'critical',
+        chest: 'critical',
+        gloves: 'alacrity',
+        legs: 'alacrity',
         boots: 'critical'
+    },
+    // Tank Sets (armor only - weapons are separate)
+    'Bulwark': {
+        head: 'shield',
+        chest: 'absorb',
+        gloves: 'shield',
+        legs: 'absorb',
+        boots: 'shield'
+    },
+    'Duelist': {
+        head: 'shield',
+        chest: 'absorb',
+        gloves: 'absorb',
+        legs: 'shield',
+        boots: 'absorb'
+    },
+    'Demolisher': {
+        head: 'absorb',
+        chest: 'shield',
+        gloves: 'shield',
+        legs: 'absorb',
+        boots: 'shield'
     }
 };
+
+// Tank mainhand options: Bulwark, Demolisher, Duelist (all Shield)
+// Tank offhand options: Bulwark Shield, Demolisher Shield (all Shield)
 
 // Imagens para cada peca/stat
 const GEAR_IMAGES = {
     earpiece: {
         critical: 'items/ear_adept.png',
         accuracy: 'items/ear_initiative.png',
-        alacrity: 'items/ear_nimble.png'
+        alacrity: 'items/ear_nimble.png',
+        shield: 'items/ear_bastion.png',
+        absorb: 'items/ear_bulwark.png'
     },
     head: 'items/virulent_head.png',
     chest: 'items/virulent_chest.png',
@@ -439,12 +588,19 @@ const GEAR_IMAGES = {
     wrists: 'items/virulent_bracer.png',
     waist: 'items/virulent_belt.png',
     relic1: 'items/relic_red.png',
-    relic2: 'items/relic_red.png'
+    relic2: 'items/relic_red.png',
+    // Tank-specific images
+    relic1_tank: 'items/relic_blue.png',
+    relic2_tank: 'items/relic_blue.png',
+    offhand_tank: 'items/virulent_shield.png'
 };
 
 const IMPLANT_IMAGES = {
     critical: 'items/implant_critical.png',
-    alacrity: 'items/implant_alacrity.png'
+    alacrity: 'items/implant_alacrity.png',
+    shield: 'items/implant_shield.png',
+    absorb: 'items/implant_absorb.png',
+    absorption: 'items/implant_absorb.png'
 };
 
 // Estado atual do tooltip
@@ -516,6 +672,9 @@ function getSlotColor(stat) {
         case 'critical': return 'slot-red';
         case 'accuracy': return 'slot-yellow';
         case 'alacrity': return 'slot-green';
+        case 'shield': return 'slot-lightblue';
+        case 'absorb':
+        case 'absorption': return 'slot-darkblue';
         default: return 'slot-empty';
     }
 }
@@ -525,6 +684,8 @@ function getStatColor(stat) {
         case 'critical': return '#f44336';
         case 'accuracy': return '#ffd700';
         case 'alacrity': return '#4caf50';
+        case 'shield': return '#5dade2';
+        case 'absorb': return '#2874a6';
         default: return '#96D6F1';
     }
 }
@@ -541,24 +702,61 @@ function showGearTooltip(event, pieceId) {
 
     currentTooltipPiece = pieceId;
 
-    // Get current stat for this piece
-    const currentStat = document.getElementById(pieceId).value;
-    select.value = currentStat;
-
     // Check if it's a weapon piece
     const weaponPiece = WEAPON_PIECES.find(p => p.id === pieceId);
     const gearPiece = GEAR_PIECES.find(p => p.id === pieceId);
+
+    // Get gear tier stats
+    const gearTierValue = document.getElementById('gearTier')?.value || '344';
+
+    // Tank weapons are always Shield - no selection allowed
+    if (weaponPiece && isTankSpec()) {
+        const tankTertiary = TANK_TERTIARY_STATS[gearTierValue] || TANK_TERTIARY_STATS['344'];
+        titleEl.textContent = weaponPiece.name;
+        statsEl.innerHTML = `<span style="color:#5dade2">+${tankTertiary} Shield</span>`;
+
+        // Show available sets for tank weapons
+        if (pieceId === 'mainhand') {
+            setEl.textContent = 'Sets: Bulwark, Demolisher, Duelist';
+        } else {
+            setEl.textContent = 'Sets: Bulwark Shield, Demolisher Shield';
+        }
+        select.style.display = 'none';
+
+        const rect = event.target.getBoundingClientRect();
+        tooltip.style.left = (rect.right + 10) + 'px';
+        tooltip.style.top = rect.top + 'px';
+        tooltip.style.display = 'block';
+        return;
+    }
+
+    // Show select for non-tank weapons and all gear pieces
+    select.style.display = 'block';
+
+    // Get current stat for this piece
+    const currentStat = document.getElementById(pieceId).value;
+    select.value = currentStat;
 
     let pieceName = '';
     let statValue = 0;
 
     if (weaponPiece) {
         pieceName = weaponPiece.name;
-        statValue = getWeaponStats();
+        // DPS/Healer weapons use full gear stats
+        statValue = getGearStats();
         setEl.textContent = '';
     } else if (gearPiece) {
         pieceName = gearPiece.name;
-        statValue = getGearStats();
+        // For tanks, use tank gear stats per piece
+        if (isTankSpec() && pieceId !== 'earpiece') {
+            const tankGearStats = TANK_GEAR_STATS[gearTierValue] || TANK_GEAR_STATS['344'];
+            statValue = tankGearStats[pieceId] || getGearStats();
+        } else if (isTankSpec() && pieceId === 'earpiece') {
+            const tankGearStats = TANK_GEAR_STATS[gearTierValue] || TANK_GEAR_STATS['344'];
+            statValue = tankGearStats.head; // Earpiece uses head stats
+        } else {
+            statValue = getGearStats();
+        }
         // Get set info for armor pieces
         if (pieceId !== 'earpiece') {
             const sets = getAllSetsForPiece(pieceId, currentStat);
@@ -800,6 +998,11 @@ function selectAugmentStat(stat) {
 }
 
 function calculateWithCustomAugments() {
+    if (isTankSpec()) {
+        calculateTankWithCustomAugments();
+        return;
+    }
+
     // Calculate stats from custom augment configuration
     let augmentStats = { critical: 0, accuracy: 0, alacrity: 0 };
     let augmentCounts = { critical: 0, accuracy: 0, alacrity: 0 };
@@ -822,11 +1025,252 @@ function calculateWithCustomAugments() {
     calculateWithAugmentOverride(augmentStats);
 }
 
+function calculateTankWithCustomAugments() {
+    // Calculate stats from custom augment configuration for tanks
+    let augmentStats = { shield: 0, absorb: 0 };
+    let augmentCounts = { shield: 0, absorb: 0 };
+
+    AUGMENT_SLOTS.forEach(slot => {
+        const config = augmentConfig[slot];
+        if (config && (config.stat === 'shield' || config.stat === 'absorb')) {
+            const tierStats = TANK_AUGMENT_TIERS[config.tier]?.stats || 162;
+            augmentStats[config.stat] += tierStats;
+            augmentCounts[config.stat]++;
+        }
+    });
+
+    // Update augment count display for tanks
+    const shieldAugEl = document.getElementById('shieldAugments');
+    const absorbAugEl = document.getElementById('absorbAugments');
+    if (shieldAugEl) shieldAugEl.textContent = augmentCounts.shield;
+    if (absorbAugEl) absorbAugEl.textContent = augmentCounts.absorb;
+
+    // Recalculate total stats
+    calculateTankStats(augmentStats);
+}
+
+function calculateTankStats(augmentStatsOverride = { shield: 0, absorb: 0 }) {
+    // Get current gear tier
+    const gearTierValue = document.getElementById('gearTier')?.value || '344';
+    const tankGearStats = TANK_GEAR_STATS[gearTierValue] || TANK_GEAR_STATS['344'];
+    const implantStats = getImplantStats();
+
+    // Update item rating display
+    updateItemRating();
+
+    let stats = {
+        shield: 0,
+        absorb: 0
+    };
+
+    let breakdown = [];
+
+    // Implants (skip if empty, check for shield/absorb)
+    const implant1 = document.getElementById('implant1').value;
+    const implant2 = document.getElementById('implant2').value;
+
+    if (implant1 && (implant1 === 'shield' || implant1 === 'absorb')) {
+        stats[implant1] += implantStats;
+        breakdown.push({
+            name: 'Implant 1 (' + implant1 + ')',
+            shield: implant1 === 'shield' ? implantStats : 0,
+            absorb: implant1 === 'absorb' ? implantStats : 0
+        });
+    }
+
+    if (implant2 && (implant2 === 'shield' || implant2 === 'absorb')) {
+        stats[implant2] += implantStats;
+        breakdown.push({
+            name: 'Implant 2 (' + implant2 + ')',
+            shield: implant2 === 'shield' ? implantStats : 0,
+            absorb: implant2 === 'absorb' ? implantStats : 0
+        });
+    }
+
+    // Weapons - Tank weapons are always Shield
+    const weaponStatValue = TANK_TERTIARY_STATS[gearTierValue] || TANK_TERTIARY_STATS['344'];
+
+    // Main Hand - Shield (Bulwark, Demolisher, or Duelist)
+    stats.shield += weaponStatValue;
+    breakdown.push({
+        name: 'Main Hand (Shield)',
+        shield: weaponStatValue,
+        absorb: 0
+    });
+
+    // Off Hand - Shield (Bulwark Shield or Demolisher Shield)
+    stats.shield += weaponStatValue;
+    breakdown.push({
+        name: 'Off Hand (Shield)',
+        shield: weaponStatValue,
+        absorb: 0
+    });
+
+    // Earpiece
+    const earpieceStat = document.getElementById('earpiece')?.value;
+    if (earpieceStat && (earpieceStat === 'shield' || earpieceStat === 'absorb')) {
+        const earpieceStats = tankGearStats.head; // Use head stats for earpiece
+        stats[earpieceStat] += earpieceStats;
+        breakdown.push({
+            name: 'Earpiece',
+            shield: earpieceStat === 'shield' ? earpieceStats : 0,
+            absorb: earpieceStat === 'absorb' ? earpieceStats : 0
+        });
+    }
+
+    // Armor pieces with tank-specific stats
+    const armorPieces = ['head', 'chest', 'gloves', 'legs', 'boots'];
+    armorPieces.forEach(piece => {
+        const stat = document.getElementById(piece)?.value;
+        if (stat && (stat === 'shield' || stat === 'absorb')) {
+            const pieceStats = tankGearStats[piece];
+            stats[stat] += pieceStats;
+
+            let pieceName = piece.charAt(0).toUpperCase() + piece.slice(1);
+            const setName = getSetForPiece(piece, stat);
+            if (setName) {
+                pieceName += ` (${setName})`;
+            }
+
+            breakdown.push({
+                name: pieceName,
+                shield: stat === 'shield' ? pieceStats : 0,
+                absorb: stat === 'absorb' ? pieceStats : 0
+            });
+        }
+    });
+
+    // Tank Relics (one Shield, one Absorb)
+    const relicStats = TANK_RELIC_STATS[gearTierValue] || TANK_RELIC_STATS['344'];
+
+    // Relic 1 - Shield Matrix (Shield Rating)
+    stats.shield += relicStats;
+    breakdown.push({
+        name: 'Relic (Shield Matrix)',
+        shield: relicStats,
+        absorb: 0
+    });
+
+    // Relic 2 - Avoidance (Absorption Rating)
+    stats.absorb += relicStats;
+    breakdown.push({
+        name: 'Relic (Avoidance)',
+        shield: 0,
+        absorb: relicStats
+    });
+
+    // Add augment stats
+    stats.shield += augmentStatsOverride.shield || 0;
+    stats.absorb += augmentStatsOverride.absorb || 0;
+
+    // Count augments by type for breakdown
+    let augCounts = { shield: 0, absorb: 0 };
+    AUGMENT_SLOTS.forEach(slot => {
+        const config = augmentConfig[slot];
+        if (config && (config.stat === 'shield' || config.stat === 'absorb')) {
+            augCounts[config.stat]++;
+        }
+    });
+
+    if (augCounts.shield > 0) {
+        breakdown.push({
+            name: `Shield Augments (${augCounts.shield}x)`,
+            shield: augmentStatsOverride.shield || 0,
+            absorb: 0
+        });
+    }
+
+    if (augCounts.absorb > 0) {
+        breakdown.push({
+            name: `Absorb Augments (${augCounts.absorb}x)`,
+            shield: 0,
+            absorb: augmentStatsOverride.absorb || 0
+        });
+    }
+
+    // Update display
+    const shieldValueEl = document.getElementById('shieldValue');
+    const absorbValueEl = document.getElementById('absorbValue');
+    if (shieldValueEl) shieldValueEl.textContent = stats.shield;
+    if (absorbValueEl) absorbValueEl.textContent = stats.absorb;
+
+    // Update gear distribution count for tanks
+    updateTankGearDistribution();
+
+    // Update breakdown table for tanks
+    const tbody = document.getElementById('breakdownTable');
+    if (tbody) {
+        tbody.innerHTML = breakdown.map(row => `
+            <tr>
+                <td>${row.name}</td>
+                <td style="color: #5dade2">${row.shield || '-'}</td>
+                <td style="color: #2874a6">${row.absorb || '-'}</td>
+            </tr>
+        `).join('');
+
+        // Add totals row
+        tbody.innerHTML += `
+            <tr class="total-row">
+                <td>TOTAL</td>
+                <td style="color: #5dade2">${stats.shield}</td>
+                <td style="color: #2874a6">${stats.absorb}</td>
+            </tr>
+        `;
+    }
+
+    // Update table header for tanks
+    updateBreakdownTableHeader(true);
+}
+
+function updateTankGearDistribution() {
+    let counts = { shield: 0, absorb: 0 };
+
+    // Count earpiece
+    const earpieceStat = document.getElementById('earpiece')?.value;
+    if (earpieceStat === 'shield' || earpieceStat === 'absorb') {
+        counts[earpieceStat]++;
+    }
+
+    // Count armor pieces
+    const armorPieces = ['head', 'chest', 'gloves', 'legs', 'boots'];
+    armorPieces.forEach(piece => {
+        const stat = document.getElementById(piece)?.value;
+        if (stat === 'shield' || stat === 'absorb') {
+            counts[stat]++;
+        }
+    });
+
+    // Update display
+    const shieldCountEl = document.getElementById('shieldGearCount');
+    const absorbCountEl = document.getElementById('absorbGearCount');
+    if (shieldCountEl) shieldCountEl.textContent = counts.shield;
+    if (absorbCountEl) absorbCountEl.textContent = counts.absorb;
+}
+
+function updateBreakdownTableHeader(isTank) {
+    const headerRow = document.querySelector('#statsBreakdownTable thead tr');
+    if (!headerRow) return;
+
+    if (isTank) {
+        headerRow.innerHTML = `
+            <th>Source</th>
+            <th style="color: #5dade2">Shield</th>
+            <th style="color: #2874a6">Absorb</th>
+        `;
+    } else {
+        headerRow.innerHTML = `
+            <th>Source</th>
+            <th style="color: #f44336">Crit</th>
+            <th style="color: #ffd700">Acc</th>
+            <th style="color: #4caf50">Alac</th>
+        `;
+    }
+}
+
 function calculateWithAugmentOverride(augmentStatsOverride) {
     // Get current gear tier stats
     const gearStats = getGearStats();
     const implantStats = getImplantStats();
-    const weaponStats = getWeaponStats();
 
     // Update item rating display
     updateItemRating();
@@ -863,16 +1307,23 @@ function calculateWithAugmentOverride(augmentStatsOverride) {
         });
     }
 
-    // Weapons (customizable, skip if empty)
+    // Weapons (customizable, skip if empty) - use gearStats same as armor pieces
     WEAPON_PIECES.forEach(weapon => {
         const stat = document.getElementById(weapon.id)?.value;
         if (stat && stats[stat] !== undefined) {
-            stats[stat] += weaponStats;
+            stats[stat] += gearStats;
+
+            let weaponName = weapon.name;
+            const setName = getSetForPiece(weapon.id, stat);
+            if (setName) {
+                weaponName += ` (${setName})`;
+            }
+
             breakdown.push({
-                name: weapon.name,
-                critical: stat === 'critical' ? weaponStats : 0,
-                accuracy: stat === 'accuracy' ? weaponStats : 0,
-                alacrity: stat === 'alacrity' ? weaponStats : 0
+                name: weaponName,
+                critical: stat === 'critical' ? gearStats : 0,
+                accuracy: stat === 'accuracy' ? gearStats : 0,
+                alacrity: stat === 'alacrity' ? gearStats : 0
             });
         }
     });
@@ -1037,20 +1488,53 @@ function updateImplantIcons() {
     const img2 = document.getElementById('implant2-img');
 
     if (img1 && slot1) {
-        img1.src = IMPLANT_IMAGES[implant1];
+        img1.src = IMPLANT_IMAGES[implant1] || 'items/empty_implant.png';
         slot1.className = 'gear-slot ' + getSlotColor(implant1);
     }
     if (img2 && slot2) {
-        img2.src = IMPLANT_IMAGES[implant2];
+        img2.src = IMPLANT_IMAGES[implant2] || 'items/empty_implant.png';
         slot2.className = 'gear-slot ' + getSlotColor(implant2);
     }
 }
 
 function updateWeaponIcons() {
+    // Tanks don't have tertiary stats on weapons - show purple/defense style
+    if (isTankSpec()) {
+        updateTankWeaponIcons();
+        return;
+    }
+
     WEAPON_PIECES.forEach(weapon => {
         const stat = document.getElementById(weapon.id)?.value;
         if (stat) {
             updateWeaponIcon(weapon.id, stat);
+        }
+    });
+}
+
+function updateTankWeaponIcons() {
+    // Tank weapons are always Shield - set both mainhand and offhand to shield
+    WEAPON_PIECES.forEach(weapon => {
+        const slot = document.getElementById(weapon.id + '-slot');
+        const img = document.getElementById(weapon.id + '-img');
+
+        // Set hidden value to shield for calculations
+        const hiddenSelect = document.getElementById(weapon.id);
+        if (hiddenSelect) {
+            hiddenSelect.value = 'shield';
+        }
+
+        if (slot) {
+            slot.className = 'gear-slot ' + getSlotColor('shield');
+        }
+        if (img) {
+            // Use tank-specific weapon images
+            if (weapon.id === 'mainhand') {
+                img.src = GEAR_IMAGES.mainhand;
+            } else if (weapon.id === 'offhand') {
+                // Tanks use shield generator as offhand
+                img.src = GEAR_IMAGES.offhand_tank;
+            }
         }
     });
 }
@@ -1063,18 +1547,30 @@ function showImplantTooltip(event, implantId) {
     const titleEl = document.getElementById('implantTooltipTitle');
     const statEl = document.getElementById('implantTooltipStat');
 
+    // Get the currently selected stat for this implant
+    const selectedStat = document.getElementById(implantId)?.value || '';
+
     // Get current spec's implant names
     if (currentSpec && SPEC_CONFIGS[currentSpec]) {
         const specConfig = SPEC_CONFIGS[currentSpec];
-        const implantNames = specConfig.implantNames ? specConfig.implantNames.split(' + ') : [];
-        const implantIndex = implantId === 'implant1' ? 0 : 1;
-        const implantStat = specConfig.implants ? specConfig.implants[implantIndex] : '';
 
-        // Get the implant name
-        let implantName = implantNames[implantIndex] || 'Unknown Implant';
+        let implantName = 'Unknown Implant';
+        let statName = selectedStat ? selectedStat.charAt(0).toUpperCase() + selectedStat.slice(1) : 'Unknown';
 
-        // Capitalize stat name
-        const statName = implantStat ? implantStat.charAt(0).toUpperCase() + implantStat.slice(1) : 'Unknown';
+        // Check for separate implant mappings (implant1ByStat / implant2ByStat)
+        const implantMapping = implantId === 'implant1' ? specConfig.implant1ByStat : specConfig.implant2ByStat;
+
+        if (implantMapping && selectedStat && implantMapping[selectedStat]) {
+            implantName = implantMapping[selectedStat];
+        } else if (specConfig.implantByStat && selectedStat && specConfig.implantByStat[selectedStat]) {
+            // Fallback to shared implantByStat mapping
+            implantName = specConfig.implantByStat[selectedStat];
+        } else {
+            // Fallback to old method using implantNames array
+            const implantNames = specConfig.implantNames ? specConfig.implantNames.split(' + ') : [];
+            const implantIndex = implantId === 'implant1' ? 0 : 1;
+            implantName = implantNames[implantIndex] || 'Unknown Implant';
+        }
 
         titleEl.textContent = implantName;
         statEl.textContent = `Tertiary: ${statName}`;
@@ -1102,8 +1598,6 @@ function calculateOptimalBuild() {
     const augmentStats = getAugmentStats();
     const gearStats = getGearStats();
     const implantStats = getImplantStats();
-    const weaponStats = getWeaponStats();
-
     // Calculate base stats
     let baseStats = {
         critical: 0,
@@ -1119,11 +1613,11 @@ function calculateOptimalBuild() {
         baseStats[implant2] += implantStats;
     }
 
-    // Weapons (customizable)
+    // Weapons (customizable) - use gearStats same as armor pieces
     WEAPON_PIECES.forEach(weapon => {
         const stat = document.getElementById(weapon.id)?.value || weapon.defaultStat;
         if (stat && baseStats[stat] !== undefined) {
-            baseStats[stat] += weaponStats;
+            baseStats[stat] += gearStats;
         }
     });
 
@@ -1262,6 +1756,12 @@ function showBuildSuggestions() {
     updateImplantIcons();
     updateWeaponIcons();
 
+    // Check if this is a tank spec
+    if (isTankSpec()) {
+        showTankBuildSuggestions();
+        return;
+    }
+
     const allBuilds = calculateOptimalBuild();
     const topBuilds = getTopBuilds(allBuilds, 3);
 
@@ -1309,9 +1809,210 @@ function showBuildSuggestions() {
 
     // Store builds for later use
     window.currentBuildSuggestions = topBuilds;
+    window.isTankBuildSuggestion = false;
 
     // Apply the first (best) build automatically
     applyBuildSuggestion(0);
+}
+
+// Calculate and show tank build suggestions
+function showTankBuildSuggestions() {
+    const shieldTarget = getShieldTarget();
+    const targetShield = Math.floor((shieldTarget[0] + shieldTarget[1]) / 2);
+
+    const gearTierValue = document.getElementById('gearTier')?.value || '344';
+    const tankGearStats = TANK_GEAR_STATS[gearTierValue] || TANK_GEAR_STATS['344'];
+    const implantStats = getImplantStats();
+    const augmentStats = getAugmentStats();
+    const relicStats = TANK_RELIC_STATS[gearTierValue] || TANK_RELIC_STATS['344'];
+
+    // Get spec's recommended implants
+    const specConfig = SPEC_CONFIGS[currentSpec];
+    const recommendedImplants = specConfig?.implants || ['shield', 'shield'];
+
+    // Calculate base shield from implants
+    let baseShieldFromImplants = 0;
+    if (recommendedImplants[0] === 'shield') baseShieldFromImplants += implantStats;
+    if (recommendedImplants[1] === 'shield') baseShieldFromImplants += implantStats;
+
+    // Earpiece always shield for tanks
+    const earpieceShield = tankGearStats.head;
+
+    // Relic Shield Matrix adds shield
+    const relicShield = relicStats;
+
+    // Base shield before armor and augments
+    const baseShield = baseShieldFromImplants + earpieceShield + relicShield;
+
+    // Tank sets available: Bulwark, Duelist, Demolisher
+    const tankSets = ['Bulwark', 'Duelist', 'Demolisher'];
+    const tankBuilds = [];
+
+    tankSets.forEach(setName => {
+        const setConfig = SETS[setName];
+        if (!setConfig) return;
+
+        // Calculate shield from armor set
+        let armorShield = 0;
+        let armorAbsorb = 0;
+        const armorPieces = ['head', 'chest', 'gloves', 'legs', 'boots'];
+        let shieldPieces = 0;
+        let absorbPieces = 0;
+
+        armorPieces.forEach(piece => {
+            const stat = setConfig[piece];
+            if (stat === 'shield') {
+                armorShield += tankGearStats[piece];
+                shieldPieces++;
+            } else {
+                armorAbsorb += tankGearStats[piece];
+                absorbPieces++;
+            }
+        });
+
+        const shieldFromGear = baseShield + armorShield;
+
+        // Calculate augments needed to reach target shield
+        const shieldNeeded = targetShield - shieldFromGear;
+        const shieldAugmentsNeeded = Math.min(MAX_AUGMENTS, Math.max(0, Math.ceil(shieldNeeded / augmentStats)));
+        const absorbAugments = MAX_AUGMENTS - shieldAugmentsNeeded;
+
+        // Calculate final stats
+        const finalShield = shieldFromGear + (shieldAugmentsNeeded * augmentStats);
+        const finalAbsorb = armorAbsorb + relicStats + (absorbAugments * augmentStats);
+
+        // Determine tag
+        let tag = '';
+        let tagClass = '';
+        const shieldDiff = Math.abs(finalShield - targetShield);
+        if (shieldDiff <= 100) {
+            tag = 'Optimal';
+            tagClass = 'tag-optimal';
+        } else if (finalShield >= shieldTarget[0] && finalShield <= shieldTarget[1]) {
+            tag = 'In Range';
+            tagClass = 'tag-good';
+        }
+
+        tankBuilds.push({
+            setName,
+            setConfig,
+            stats: {
+                shield: finalShield,
+                absorb: finalAbsorb
+            },
+            gearCount: {
+                shield: shieldPieces,
+                absorb: absorbPieces
+            },
+            augments: {
+                shield: shieldAugmentsNeeded,
+                absorb: absorbAugments
+            },
+            implants: recommendedImplants,
+            shieldDiff,
+            tag,
+            tagClass
+        });
+    });
+
+    // Sort by closest to target shield
+    tankBuilds.sort((a, b) => a.shieldDiff - b.shieldDiff);
+
+    // Render tank suggestions
+    const panel = document.getElementById('suggestionsPanel');
+    const list = document.getElementById('suggestionsList');
+
+    let html = '';
+    tankBuilds.forEach((build, index) => {
+        const isSelected = index === 0 ? 'selected' : '';
+        const tagHtml = build.tag ? `<span class="suggestion-tag ${build.tagClass}">${build.tag}</span>` : '';
+
+        html += `
+            <div class="suggestion-item ${isSelected}" onclick="applyTankBuildSuggestion(${index})" data-index="${index}">
+                <div class="suggestion-stats">
+                    <div class="suggestion-stat" style="color:#5dade2">
+                        <div class="suggestion-stat-value">${build.stats.shield}</div>
+                        <div class="suggestion-stat-label">Shield</div>
+                    </div>
+                    <div class="suggestion-stat" style="color:#2874a6">
+                        <div class="suggestion-stat-value">${build.stats.absorb}</div>
+                        <div class="suggestion-stat-label">Absorb</div>
+                    </div>
+                </div>
+                <div class="suggestion-gear">
+                    ${build.setName} | ${build.augments.shield}S/${build.augments.absorb}A augs
+                </div>
+                ${tagHtml}
+            </div>
+        `;
+    });
+
+    list.innerHTML = html;
+    panel.style.display = 'block';
+
+    // Store builds for later use
+    window.currentTankBuildSuggestions = tankBuilds;
+    window.isTankBuildSuggestion = true;
+
+    // Apply the first (best) build automatically
+    applyTankBuildSuggestion(0);
+}
+
+// Apply a specific tank build suggestion
+function applyTankBuildSuggestion(index) {
+    const builds = window.currentTankBuildSuggestions;
+    if (!builds || !builds[index]) return;
+
+    const build = builds[index];
+
+    // Update selection visual
+    document.querySelectorAll('.suggestion-item').forEach((item, i) => {
+        item.classList.toggle('selected', i === index);
+    });
+
+    // Apply implants
+    const implant1El = document.getElementById('implant1');
+    const implant2El = document.getElementById('implant2');
+    if (implant1El) implant1El.value = build.implants[0];
+    if (implant2El) implant2El.value = build.implants[1];
+
+    // Apply earpiece
+    const earpieceEl = document.getElementById('earpiece');
+    if (earpieceEl) earpieceEl.value = 'shield';
+
+    // Apply armor set config
+    const armorPieces = ['head', 'chest', 'gloves', 'legs', 'boots'];
+    armorPieces.forEach(piece => {
+        const stat = build.setConfig[piece];
+        const select = document.getElementById(piece);
+        if (select) {
+            select.value = stat;
+            updateGearIcon(piece, stat);
+        }
+    });
+
+    // Apply augments
+    const augmentTier = document.getElementById('augmentTier')?.value || 'superior_86';
+    let shieldCount = 0;
+    AUGMENT_SLOTS.forEach((slot, idx) => {
+        const stat = shieldCount < build.augments.shield ? 'shield' : 'absorb';
+        if (stat === 'shield') shieldCount++;
+        augmentConfig[slot] = { stat: stat, tier: augmentTier };
+
+        const indicator = document.querySelector(`#aug-${slot}`);
+        if (indicator) {
+            indicator.className = 'augment-indicator ' + stat;
+        }
+    });
+
+    // Update icons
+    updateTankRelicImages();
+    updateTankWeaponIcons();
+    updateImplantIcons();
+    updateGearIcon('earpiece', 'shield');
+
+    // Calculate and display
+    calculateTankWithCustomAugments();
 }
 
 // Apply a specific build suggestion
@@ -1339,6 +2040,9 @@ function applyBuildSuggestion(index) {
 
 function applyOptimalBuild() {
     const gearTier = document.getElementById('gearTier').value;
+
+    // Update optimize button state
+    updateOptimizeButtonState();
 
     // If gear rating is selected, render gear images
     if (gearTier) {
@@ -1368,6 +2072,12 @@ function applyOptimalBuild() {
         return;
     }
 
+    // Handle tank specs separately
+    if (isTankSpec()) {
+        applyOptimalTankBuild();
+        return;
+    }
+
     const allBuilds = calculateOptimalBuild();
     const topBuilds = getTopBuilds(allBuilds, 1);
 
@@ -1391,9 +2101,129 @@ function applyOptimalBuild() {
     calculate();
 }
 
+function applyOptimalTankBuild() {
+    // Get shield target for this tank spec
+    const shieldTarget = getShieldTarget();
+    const targetShield = Math.floor((shieldTarget[0] + shieldTarget[1]) / 2); // Use middle of range
+
+    // Get current gear tier
+    const gearTierValue = document.getElementById('gearTier')?.value || '344';
+    const tankGearStats = TANK_GEAR_STATS[gearTierValue] || TANK_GEAR_STATS['344'];
+    const implantStats = getImplantStats();
+    const augmentStats = getAugmentStats();
+
+    // Get spec's recommended implants
+    const specConfig = SPEC_CONFIGS[currentSpec];
+    const recommendedImplants = specConfig?.implants || ['shield', 'shield'];
+
+    // Set implants based on spec recommendation
+    const implant1El = document.getElementById('implant1');
+    const implant2El = document.getElementById('implant2');
+    if (implant1El) implant1El.value = recommendedImplants[0];
+    if (implant2El) implant2El.value = recommendedImplants[1];
+
+    // Calculate shield from implants
+    let currentShield = 0;
+    if (recommendedImplants[0] === 'shield') currentShield += implantStats;
+    if (recommendedImplants[1] === 'shield') currentShield += implantStats;
+
+    // Calculate shield from earpiece (use shield earpiece by default)
+    const earpieceEl = document.getElementById('earpiece');
+    if (earpieceEl) {
+        earpieceEl.value = 'shield';
+        currentShield += tankGearStats.head; // Earpiece uses same stats as head
+    }
+
+    // Add shield from Relic (Shield Matrix)
+    const relicStats = TANK_RELIC_STATS[gearTierValue] || TANK_RELIC_STATS['344'];
+    currentShield += relicStats;
+
+    // Tank sets available: Bulwark, Duelist, Demolisher
+    const tankSets = ['Bulwark', 'Duelist', 'Demolisher'];
+    let bestConfig = null;
+    let bestShieldDiff = Infinity;
+
+    // Try each tank set combination to find the one closest to target shield
+    tankSets.forEach(setName => {
+        const setConfig = SETS[setName];
+        if (!setConfig) return;
+
+        let testShield = currentShield;
+        const armorPieces = ['head', 'chest', 'gloves', 'legs', 'boots'];
+
+        armorPieces.forEach(piece => {
+            const stat = setConfig[piece];
+            if (stat === 'shield') {
+                testShield += tankGearStats[piece];
+            }
+        });
+
+        const diff = Math.abs(testShield - targetShield);
+        if (diff < bestShieldDiff) {
+            bestShieldDiff = diff;
+            bestConfig = { setName, config: setConfig, baseShield: testShield };
+        }
+    });
+
+    // Apply best set config
+    if (bestConfig) {
+        const armorPieces = ['head', 'chest', 'gloves', 'legs', 'boots'];
+        armorPieces.forEach(piece => {
+            const stat = bestConfig.config[piece];
+            const select = document.getElementById(piece);
+            if (select) {
+                select.value = stat;
+                updateGearIcon(piece, stat);
+            }
+        });
+
+        // Calculate how many shield augments needed to reach target
+        const shieldNeeded = targetShield - bestConfig.baseShield;
+        const shieldAugmentsNeeded = Math.min(MAX_AUGMENTS, Math.max(0, Math.ceil(shieldNeeded / augmentStats)));
+
+        // Set augment configuration
+        AUGMENT_SLOTS.forEach((slot, index) => {
+            const stat = index < shieldAugmentsNeeded ? 'shield' : 'absorb';
+            augmentConfig[slot] = { stat: stat, tier: 'superior_86' };
+
+            // Update visual indicator
+            const indicator = document.querySelector(`#aug-${slot}`);
+            if (indicator) {
+                indicator.className = 'augment-indicator ' + stat;
+            }
+        });
+    }
+
+    // Update relic images for tanks
+    updateTankRelicImages();
+
+    // Update weapon icons for tanks (no tertiary stats)
+    updateTankWeaponIcons();
+
+    // Update implant icons for tanks
+    updateImplantIcons();
+
+    // Update earpiece icon
+    updateGearIcon('earpiece', 'shield');
+
+    // Calculate and display tank stats
+    calculateTankWithCustomAugments();
+}
+
+function updateTankRelicImages() {
+    ['relic1', 'relic2'].forEach(id => {
+        const img = document.getElementById(id + '-img');
+        if (img) {
+            img.src = 'items/relic_blue.png';
+        }
+    });
+}
+
 // Restore fixed slot images (wrists, waist, relics) to their normal state
 function restoreFixedSlotImages() {
-    ['wrists', 'waist', 'relic1', 'relic2'].forEach(id => {
+    const isTank = isTankSpec();
+
+    ['wrists', 'waist'].forEach(id => {
         const slot = document.getElementById(id + '-slot');
         if (slot) {
             slot.className = 'gear-slot slot-purple fixed';
@@ -1403,9 +2233,32 @@ function restoreFixedSlotImages() {
             img.src = GEAR_IMAGES[id];
         }
     });
+
+    // Handle relics separately - blue for tanks, red for DPS/healers
+    ['relic1', 'relic2'].forEach(id => {
+        const slot = document.getElementById(id + '-slot');
+        if (slot) {
+            slot.className = 'gear-slot slot-purple fixed';
+        }
+        const img = document.getElementById(id + '-img');
+        if (img) {
+            img.src = isTank ? 'items/relic_blue.png' : GEAR_IMAGES[id];
+        }
+    });
 }
 
 function calculate() {
+    // Handle tank specs separately
+    if (isTankSpec()) {
+        // Restore fixed slot images but with tank relics
+        restoreFixedSlotImages();
+        updateTankRelicImages();
+        updateTankWeaponIcons();
+        updateImplantIcons();
+        calculateTankWithCustomAugments();
+        return;
+    }
+
     // Restore fixed slot images when calculating a build
     restoreFixedSlotImages();
 
@@ -1415,7 +2268,6 @@ function calculate() {
     // Get current gear tier stats
     const gearStats = getGearStats();
     const implantStats = getImplantStats();
-    const weaponStats = getWeaponStats();
 
     // Update item rating display
     updateItemRating();
@@ -1452,16 +2304,23 @@ function calculate() {
         });
     }
 
-    // Weapons (customizable, skip if empty)
+    // Weapons (customizable, skip if empty) - use gearStats same as armor pieces
     WEAPON_PIECES.forEach(weapon => {
         const stat = document.getElementById(weapon.id)?.value;
         if (stat && stats[stat] !== undefined) {
-            stats[stat] += weaponStats;
+            stats[stat] += gearStats;
+
+            let weaponName = weapon.name;
+            const setName = getSetForPiece(weapon.id, stat);
+            if (setName) {
+                weaponName += ` (${setName})`;
+            }
+
             breakdown.push({
-                name: weapon.name,
-                critical: stat === 'critical' ? weaponStats : 0,
-                accuracy: stat === 'accuracy' ? weaponStats : 0,
-                alacrity: stat === 'alacrity' ? weaponStats : 0
+                name: weaponName,
+                critical: stat === 'critical' ? gearStats : 0,
+                accuracy: stat === 'accuracy' ? gearStats : 0,
+                alacrity: stat === 'alacrity' ? gearStats : 0
             });
         }
     });
@@ -1650,8 +2509,10 @@ const SPEC_CONFIGS = {
         role: 'tank',
         tactical: 'Grit Teeth',
         tacticalImage: 'taticals/Grit-Teeth.webp',
-        implants: ['shield', 'shield'], // Force Resistance (shield) + Retaliator (shield) + Second Wind (alacrity)
-        implantNames: 'Force Resistance + Retaliator + Second Wind'
+        implants: ['shield', 'shield'], // Force Resistance (shield) + Retaliator (shield)
+        implantNames: 'Force Resistance + Retaliator',
+        implantByStat: { shield: 'Force Resistance / Retaliator', absorb: 'Ballast Point', alacrity: 'Second Wind', critical: 'Fearless Victor' },
+        shieldTarget: [5000, 5500] // Shield target range for Jugg/Guardian tanks
     },
     'juggernaut-vengeance': {
         name: 'Juggernaut - Vengeance',
@@ -1702,8 +2563,20 @@ const SPEC_CONFIGS = {
         role: 'tank',
         tactical: 'Two Cloaks',
         tacticalImage: 'taticals/Two-Cloaks.webp',
-        implants: ['shield', 'critical'], // Force Resistance (shield) + Dynamic Force (crit) + Ballast Point (absorption)
-        implantNames: 'Force Resistance + Dynamic Force + Ballast Point'
+        implants: ['shield', 'critical'], // Force Resistance (Shield) + Dynamic Force (Crit)
+        implantNames: 'Force Resistance + Dynamic Force',
+        // Implant 1: Force Resistance (Shield or Absorb)
+        // Implant 2: Dynamic Force (Crit), Force Resistance (Shield), Ballast Point (Absorb)
+        implant1ByStat: {
+            shield: 'Force Resistance',
+            absorb: 'Force Resistance'
+        },
+        implant2ByStat: {
+            shield: 'Force Resistance',
+            absorb: 'Ballast Point',
+            critical: 'Dynamic Force'
+        },
+        shieldTarget: [5000, 5500] // Shield target range for Sin/Shadow tanks
     },
     'assassin-deception': {
         name: 'Assassin - Deception',
@@ -1806,8 +2679,10 @@ const SPEC_CONFIGS = {
         role: 'tank',
         tactical: 'Thermal Screen',
         tacticalImage: 'taticals/Thermal-Screen-Tactical.webp',
-        implants: ['shield', 'absorption'], // Supercommando (shield) + Squad Leader (absorption) + Shock Trooper (alacrity)
-        implantNames: 'Supercommando + Squad Leader + Shock Trooper'
+        implants: ['shield', 'absorb'], // Supercommando (shield) + Squad Leader (absorb)
+        implantNames: 'Supercommando + Squad Leader',
+        implantByStat: { shield: 'Supercommando', absorb: 'Squad Leader', alacrity: 'Shock Trooper', critical: 'Mandalorian Armaments' },
+        shieldTarget: [6000, 6500] // Shield target range for PT/Vanguard tanks (higher due to no self-shield ability)
     },
     'powertech-ap': {
         name: 'Powertech - Advanced Prototype',
@@ -1859,8 +2734,10 @@ const SPEC_CONFIGS = {
         role: 'tank',
         tactical: 'Grit Teeth',
         tacticalImage: 'taticals/Grit-Teeth.webp',
-        implants: ['shield', 'shield'], // Force Resistance (shield) + Retaliator (shield) + Second Wind (alacrity)
-        implantNames: 'Force Resistance + Retaliator + Second Wind'
+        implants: ['shield', 'shield'], // Force Resistance (shield) + Retaliator (shield)
+        implantNames: 'Force Resistance + Retaliator',
+        implantByStat: { shield: 'Force Resistance / Retaliator', absorb: 'Ballast Point', alacrity: 'Second Wind', critical: 'Fearless Victor' },
+        shieldTarget: [5000, 5500] // Shield target range for Jugg/Guardian tanks
     },
     'guardian-vigilance': {
         name: 'Guardian - Vigilance',
@@ -1911,8 +2788,20 @@ const SPEC_CONFIGS = {
         role: 'tank',
         tactical: 'Two Cloaks',
         tacticalImage: 'taticals/Two-Cloaks.webp',
-        implants: ['shield', 'critical'], // Force Resistance (shield) + Dynamic Force (crit) + Ballast Point (absorb)
-        implantNames: 'Force Resistance + Dynamic Force + Ballast Point'
+        implants: ['shield', 'critical'], // Force Resistance (Shield) + Dynamic Force (Crit)
+        implantNames: 'Force Resistance + Dynamic Force',
+        // Implant 1: Force Resistance (can be Shield OR Absorb)
+        // Implant 2: Dynamic Force (Crit), Force Resistance (Shield), or Ballast Point (Absorb)
+        implant1ByStat: {
+            shield: 'Force Resistance',
+            absorb: 'Force Resistance'
+        },
+        implant2ByStat: {
+            shield: 'Force Resistance',
+            absorb: 'Ballast Point',
+            critical: 'Dynamic Force'
+        },
+        shieldTarget: [5000, 5500] // Shield target range for Sin/Shadow tanks
     },
     'shadow-infiltration': {
         name: 'Shadow - Infiltration',
@@ -2015,8 +2904,10 @@ const SPEC_CONFIGS = {
         role: 'tank',
         tactical: 'Thermal Screen',
         tacticalImage: 'taticals/Thermal-Screen-Tactical.webp',
-        implants: ['shield', 'absorption'], // Supercommando (shield) + Squad Leader (absorb) + Shock Trooper (alacrity)
-        implantNames: 'Supercommando + Squad Leader + Shock Trooper'
+        implants: ['shield', 'absorb'], // Supercommando (shield) + Squad Leader (absorb)
+        implantNames: 'Supercommando + Squad Leader',
+        implantByStat: { shield: 'Supercommando', absorb: 'Squad Leader', alacrity: 'Shock Trooper', critical: 'Mandalorian Armaments' },
+        shieldTarget: [6000, 6500] // Shield target range for PT/Vanguard tanks (higher due to no self-shield ability)
     },
     'vanguard-tactics': {
         name: 'Vanguard - Tactics',
@@ -2880,6 +3771,9 @@ function onSpecChange() {
 
     // Update tactical for the spec
     updateTacticalFromSpec(selectedSpec);
+
+    // Update optimize button state
+    updateOptimizeButtonState();
 }
 
 // Set implants based on spec's recommended configuration
@@ -3579,6 +4473,19 @@ function loadCharacterFromStorage() {
 }
 
 // Initialize on DOM ready
+// Update Optimize Build button state based on gear rating and augment tier selection
+function updateOptimizeButtonState() {
+    const gearTier = document.getElementById('gearTier').value;
+    const augmentTier = document.getElementById('augmentTier').value;
+    const specSelect = document.getElementById('specSelect').value;
+    const optimizeBtn = document.getElementById('optimizeBtn');
+
+    if (optimizeBtn) {
+        // Enable only if spec is selected and both gear rating and augment tier are selected
+        optimizeBtn.disabled = !specSelect || !gearTier || !augmentTier;
+    }
+}
+
 document.addEventListener('DOMContentLoaded', function() {
     initAugmentConfig();
     loadSavedBuildsFromLocalStorage();
@@ -3592,6 +4499,18 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Initialize with empty state - no build calculated
     initializeEmptyState();
+
+    // Initialize optimize button state
+    updateOptimizeButtonState();
+
+    // Add listeners to update optimize button state when configuration changes
+    const configFields = ['gearTier', 'augmentTier', 'specSelect'];
+    configFields.forEach(fieldId => {
+        const field = document.getElementById(fieldId);
+        if (field) {
+            field.addEventListener('change', updateOptimizeButtonState);
+        }
+    });
 
     // Render saved builds in sidebar
     renderSavedBuilds();
