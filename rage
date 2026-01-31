@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="google-site-verification" content="J-x6_veFjgoAKPdI8HUvoUjsMP6PeRx_Bctlz0Po0hU" />
+        <meta name="description" content="Combat Log Viewer and Analyzer for Star Wars: The Old Republic" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Parsely.io" />
+                <meta id="open-graph-title" property="og:title" content="Parsely - Combat Styles - Rage / Focus" />
+        <meta id="open-graph-description" property="og:description" content="Combat Log Viewer and Analyzer for Star Wars: The Old Republic" />
+        <meta id="open-graph-image" property="og:image" content="https://parsely.io/img/icons/blizz_dark.png" />
+                <meta id="open-graph-image-width" property="og:image:width" content="50" />
+        <meta id="open-graph-image-height" property="og:image:height" content="50" />
+        <title>Parsely - Combat Styles - Rage / Focus</title>
+        <link rel="stylesheet" href="/css/light.css?v=1.18">
+        <link href="//cdnjs.cloudflare.com/ajax/libs/x-editable/1.5.0/bootstrap3-editable/css/bootstrap-editable.css" rel="stylesheet"/>
+        <link rel="stylesheet" href="/css/parser.css?v=1.50">
+        <link rel="stylesheet" href="/css/form.css">
+        <link rel="stylesheet" href="/css/fa-font.css">
+        <script src="https://www.gstatic.com/charts/loader.js"></script>
+        <script>
+            google.charts.load('current', {language: '', packages: ['corechart', 'timeline', 'line']});
+        </script>
+    </head>
+    <body class="light" data-language="en">
+        <div class="navbar navbar-default navbar-fixed-top">
+            <div class="container">
+                <div class="navbar-header">
+                    <a class="navbar-brand" href="/">Parsely</a>
+                </div>
+                <div class="nav-header collapse">
+                    <span class="dropdown-toggle fa fa-bars" data-toggle="collapse" data-target="#menu-toggle"></span>
+                    <div class="menu-toggle collapse" id="menu-toggle">
+                        <ul class="nav navbar-nav">
+                            <li class="leaderboard-dropdown">
+                                <a class="btn btn-secondary dropdown-toggle" href="#" role="button" id="leaderboard-dropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Leaderboards
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="leaderboard-dropdown">
+                                    <a href="/parser/leaderboard">DPS Parse Leaderboard</a>
+                                    <a href="/parser/guilds">Guild Leaderboard</a>
+                                    <a href="/parser/operations">Operations Leaderboard</a>
+                                    <a href="/parser/challenges">Challenges Leaderboard</a>
+                                    <a href="/parser/history">History</a>
+                                                                    </div>
+                            </li>
+                            <li class="leaderboard-list"><a href="/parser/leaderboard">DPS Parse Leaderboard</a></li>
+                            <li class="leaderboard-list"><a href="/parser/guilds">Guild Leaderboard</a></li>
+                            <li class="leaderboard-list"><a href="/parser/operations">Operations Leaderboard</a></li>
+                            <li class="leaderboard-list"><a href="/parser/challenges">Challenges Leaderboard</a></li>
+                            <li class="leaderboard-list"><a href="/parser/history">History</a></li>
+                                                        <li class="leaderboard-list"><a href="/parser/stats">Parse Statistics</a></li>
+                            <li class="leaderboard-list"><a href="/parser/operation-stats">Operations Statistics</a></li>
+                            <li class="leaderboard-list"><a href="/parser/challenge-stats">Challenges Statistics</a></li>
+                            <li class="leaderboard-list"><a href="/parser/abilities">Abilities</a></li>
+                            <li class="leaderboard-list"><a href="/parser/combat-styles">Combat Styles</a></li>
+                            <li class="leaderboard-list"><a href="/data/damaging-abilities">Damaging Abilities</a></li>
+                            <li class="leaderboard-list"><a href="/parser/reference">Ability Search</a></li>
+                            <li class="stats-dropdown">
+                                <a class="btn btn-secondary dropdown-toggle" href="#" role="button" id="stats-dropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Stats
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="stats-dropdown">
+                                    <a href="/parser/stats">Parse Statistics</a>
+                                    <a href="/parser/operation-stats">Operations Statistics</a>
+                                    <a href="/parser/challenge-stats">Challenges Statistics</a>
+                                </div>
+                            </li>
+                            <li class="abilities-dropdown">
+                                <a class="btn btn-secondary dropdown-toggle" href="#" role="button" id="abilities-dropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Abilities
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="abilities-dropdown">
+                                    <a href="/parser/abilities">Abilities</a>
+                                    <a href="/parser/combat-styles">Combat Styles</a>
+                                    <a href="/data/damaging-abilities">Damaging Abilities</a>
+                                    <a href="/parser/reference">Search</a>
+                                </div>
+                            </li>
+                            <li><a href="/calculator">Calculator</a></li>
+                            <li class="nav-search-btn"><a href="/parser/search">Search</a></li>
+                                                        <li><a href="https://legends.parsely.io" target="_new">Legends</a></li>
+                            <li><a href="https://pazaak.parsely.io" target="_new">Pazaak</a></li>
+                        </ul>
+                                                <ul class="nav navbar-nav navbar-right">
+                            <li class="nav-register-btn"><a href="/register">Register</a></li>
+                            <li class="nav-login-btn"><a href="/login">Login</a></li>
+                                                        <a class="btn btn-default btn-theme" id="change-theme" title="Dark Mode"><i class="far fa-moon"></i></a>
+                                                    </ul>
+                       <form class="navbar-form hidden login-form" role="search" method="post" action="/login">
+                            <div class="form-group">
+                                <input type="text" class="form-control" name="username" placeholder="Username">
+                            </div>
+                            <div class="form-group">
+                                <input type="password" class="form-control" name="password" placeholder="Password">
+                            </div>
+                            <button type="submit" class="btn btn-default">Login</button>
+                        </form>
+                                                <form class="navbar-form hidden search-form" role="search" method="post" action="/parser/search">
+                            <div class="form-group">
+                                <input type="text" class="form-control search-field" name="search" placeholder="Player Name">
+                            </div>
+                            <button type="submit" class="btn btn-default search-btn">Search</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+                        <div class="container register combat-style-container">
+    <div class="row center">
+        <div class="col-lg-12 col-sm-12 col-12">
+            <form method="get" action="/parser/abilities" class="form-inline" id="combat-style-form">
+                <div class="form-group">
+                    <select name="class" class="form-control" id="combat-style">
+                        <option value="advanced-prototype">Advanced Prototype / Tactics</option>
+                        <option value="annihilation">Annihilation / Watchman</option>
+                        <option value="arsenal">Arsenal / Gunnery</option>
+                        <option value="bodyguard">Bodyguard / Combat Medic</option>
+                        <option value="carnage">Carnage / Combat</option>
+                        <option value="concealment">Concealment / Scrapper</option>
+                        <option value="corruption">Corruption / Seer</option>
+                        <option value="darkness">Darkness / Kinetic Combat</option>
+                        <option value="deception">Deception / Infiltration</option>
+                        <option value="engineering">Engineering / Saboteur</option>
+                        <option value="fury">Fury / Concentration</option>
+                        <option value="hatred">Hatred / Serenity</option>
+                        <option value="immortal">Immortal / Defense</option>
+                        <option value="innovative-ordnance">Innovative Ordnance / Assault Specialist</option>
+                        <option value="lethality">Lethality / Ruffian</option>
+                        <option value="lightning">Lightning / Telekinetics</option>
+                        <option value="madness">Madness / Balance</option>
+                        <option value="marksmanship">Marksmanship / Sharpshooter</option>
+                        <option value="medicine">Medicine / Sawbones</option>
+                        <option value="pyrotech">Pyrotech / Plasmatech</option>
+                        <option selected value="rage">Rage / Focus</option>
+                        <option value="shield-tech">Shield Tech / Shield Specialist</option>
+                        <option value="vengeance">Vengeance / Vigilance</option>
+                        <option value="virulence">Virulence / Dirty Fighting</option>
+                    </select>
+                </div>               
+                <div class="form-group">
+                    <button id="update-combat-style" class="btn btn-default">Show</button>
+                </div>
+                <div class="form-group">
+                    <button type="button" class="btn btn-default" id="combat-style-button"><span class="glyphicon glyphicon-link" aria-hidden="true"></span></button>&nbsp;
+                    <span class="language" data-lang="de">DE</span>&nbsp;<span class="language active" data-lang="en">EN</span>&nbsp;<span class="language" data-lang="fr">FR</span>                </div>
+            </form>
+                        <div class="combat-style imperial">
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">78</div>
+                                                    <div class="combat-style-name">
+                                RAGE                            </div>
+                                                                        <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Enveloping Rage</strong><br>Passive<p>Activating Raging Burst or Smash increases your damage reduction by 10% for X. This effect cannot occur more than once every 8 seconds.</p>" style='background-image: url("/img/icons/jugg_pass_enveloping_rage.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">73</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3426524908748800" data-level="73" data-html="true" title="<strong>Pooled Hatred</strong><br>Passive<p>Whenever your movement is impaired, you gain a 10% damage bonus to your next ability that consumes rage. This effect can stack up to 5 times and lasts X seconds.</p>" style='background-image: url("/img/icons/damageincreased.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3426546383585280" data-level="73" data-html="true" title="<strong>Crushing Fist</strong><br>Passive<p>Smash and Vengeful Slam sunder the targets they damage for Y seconds. Sundered targets have their armor rating decreased by 20%.</p>" style='background-image: url("/img/icons/smash.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141027953856955952" data-level="73" data-html="true" title="<strong>Through Passion</strong><br>Passive<p>Reduces the cooldown of Enraged Defense by 30 seconds.</p>" style='background-image: url("/img/icons/identifyweakness.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Fuming Rage</strong><br>Passive<p>Force Crush grants Fuming Rage, making your next Obliterate or Furious Strike consume no rage.</p>" style='background-image: url("/img/icons/abl_sw_ju_enkindling_agony.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">68</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3126177845739520" data-level="68" data-html="true" title="<strong>Saber Reflect</strong><p>Reflects all direct single target ranged, Force, and tech attacks back to the attacker for X seconds. The damage done by each reflect is capped.</p>" style='background-image: url("/img/icons/saberreflectguardian.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="1596770056404992" data-level="68" data-html="true" title="<strong>Intimidating Roar</strong><p>Paralyzes up to 8 nearby enemies in fear, preventing all action for up to X seconds. Damage ends the effect prematurely.</p>" style='background-image: url("/img/icons/afraid.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3602532668538880" data-level="68" data-html="true" title="<strong>Mad Dash</strong><p>Madly dash forward 20 meters, dealing X weapon damage to enemies in your path and increasing your defense chance by 100% while dashing. Can be used while immobilized and purges movement-impairing effects when activated.</p>" style='background-image: url("/img/icons/jugg_mara_mad_dash.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Force Lash</strong><br>Passive<p>Furious Strike enables Retaliation and beats down its target for 45 seconds. Beat Down targets take 5% more damage from melee attacks. In addition, Vicious Slash, Sweeping Slash, and Retaliation deal X additional Force energy damage.</p>" style='background-image: url("/img/icons/novasaber.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">64</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4498269572956160" data-level="64" data-html="true" title="<strong>War Master</strong><br>Passive<p>Force Charge grants Unstoppable, granting immunity to interrupts, stuns, knockdowns, incapacitating and movement-impairing effects, and effects that push or pull you around for X seconds. Additionally, during this time, damage reduction is increased by 20%. for X seconds.</p>" style='background-image: url("/img/icons/rampage.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4151090186551296" data-level="64" data-html="true" title="<strong>Hardened Defense</strong><br>Passive<p>All area effect damage is reduced by 60% for 15 seconds after Threatening Scream is activated.</p>" style='background-image: url("/img/icons/spiritarmor.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141074381452091159" data-level="64" data-html="true" title="<strong>Payback</strong><br>Passive<p>Reduces the cooldown of Unleash by 30 seconds and causes Unleash to heal you for 10% of your maximum health when used.</p>" style='background-image: url("/img/icons/drainingpresence.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">60</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Furious Strike</strong><p>Strikes the target for X weapon damage. Attacks with both weapons if dual wielding.</p>" style='background-image: url("/img/icons/abl_sw_ju_furious_strike.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Shockwave</strong><br>Passive<p>Enrage and Force Crush grant Shockwave, increasing the damage dealt by your next Smash or Raging Burst by 15% and making your next Smash or Raging Burst consume no rage. Additionally, the cooldown of Enrage is reduced by 15 seconds, and Enrage generates 6 additional rage over X seconds when used.</p>" style='background-image: url("/img/icons/riflegrenade.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">51</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4082933350531072" data-level="51" data-html="true" title="<strong>Extending Roar</strong><br>Passive<p>Increases the range of Force Scream to 30 meters, but Force Scream deals reduced damage beyond 10 meters. Additionally, Force Push deals 20% more damage and grants Extending Roar, allowing your next Force Scream to deal full damage regardless of the distance from the target.</p>" style='background-image: url("/img/icons/abl_sw_ju_extending_ire.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3438847169921024" data-level="51" data-html="true" title="<strong>Warmonger</strong><br>Passive<p>Getting attacked reduces the active cooldown of Force Charge by 1 second. This effect cannot occur more than once every 1.5 seconds. Force Charge enables your next Vicious Throw or Hew to be used against a target with any percentage of health.</p>" style='background-image: url("/img/icons/guard_uti_ardent_advocate.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3423694525300736" data-level="51" data-html="true" title="<strong>Unyielding</strong><br>Passive<p>You generate 4 rage when stunned, immobilized, put to sleep, or knocked around.</p>" style='background-image: url("/img/icons/chargedgauntlets.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Overpower</strong><br>Passive<p>Assault, Sundering Assault, Vicious Slash, Sweeping Slash, Retaliation, Force Scream, Vicious Throw, and Furious Strike reduce the active cooldowns of Smash, Raging Burst, and Obliterate by 1 second and Enrage by 2 seconds.</p>" style='background-image: url("/img/icons/meleedpsunlock.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">47</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Force Crush</strong><p>Progressively slows the target from 50% to 5% movement speed over X and deals Z kinetic damage each second. At the end of the duration, the target is crushed and takes an additional Y kinetic damage.</p>" style='background-image: url("/img/icons/forceCrush.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">43</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4267054303543296" data-level="43" data-html="true" title="<strong>Furious Power</strong><p>Consumes all ability charges of Furious Power and applies that many Furious Power stacks to you for 15 seconds. Each stack increases your next direct single target melee attack by 25% and is consumed whenever you deal damage with these attacks. Recharges 1 ability charge every 15 seconds to a maximum of 4 charges.</p>" style='background-image: url("/img/icons/Raging_Face_6_0.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4490190739472384" data-level="43" data-html="true" title="<strong>Domination</strong><br>Passive<p>Critically hitting with a Force-based kinetic or energy attack reduces the cooldown of your Enrage by 1 second. Enrage purges movement imparing effects and triggers Dominate, which now stacks up to 2 times.</p>" style='background-image: url("/img/icons/warknight_critical_condition_7_0_imp.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4490195034439680" data-level="43" data-html="true" title="<strong>Indignant Rumination</strong><br>Passive<p>Each time you deal damage with a Force-based kinetic or energy attack, you generate 1 rage. Rage spending attacks have no cooldown during Enrage.</p>" style='background-image: url("/img/icons/warknight_meditation_7_0_imp.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Dominate</strong><br>Passive<p>Force Charge and Obliterate make your next Smash or Raging Burst used within X seconds an automatic critical hit.</p>" style='background-image: url("/img/icons/thunder.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">39</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4490285228752896" data-level="39" data-html="true" title="<strong>Rage Engine</strong><br>Passive<p>Activating Obliterate reduces the cooldown of Enrage by 3 seconds.</p>" style='background-image: url("/img/icons/upgrade_cooldown.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4490306703589376" data-level="39" data-html="true" title="<strong>Seething Defense</strong><br>Passive<p>Activating Obliterate puts a mini ward on yourself, which absorbs Y damage. Lasts up to X seconds.</p>" style='background-image: url("/img/icons/upgrade_buff.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4490310998556672" data-level="39" data-html="true" title="<strong>Obliteration</strong><br>Passive<p>Killing an enemy within 3 seconds of dealing damage with Obliterate resets the cooldown of Obliterate, Smash, and Raging Burst and increases their damage by 25% for X seconds. This effect can only occur once every 6 seconds.</p>" style='background-image: url("/img/icons/upgrade_increaseTargets.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">35</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Obliterate</strong><p>Jumps to a target, dealing X weapon damage and immobilizing it for Y second. Can be used while immobilized. Strikes with both weapons if dual wielding.</p>" style='background-image: url("/img/icons/saberstorm.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Cascading Power</strong><br>Passive<p>Increases all damage dealt by 5% for X seconds after dealing damage with Smash or Raging Burst. This effect cannot occur more than once every 8 seconds.</p>" style='background-image: url("/img/icons/elementaloverload.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">27</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4490164969668608" data-level="27" data-html="true" title="<strong>Overwhelming Slashes</strong><br>Passive<p>Ravage immobilizes the target for 3 seconds and generates 1 rage.</p>" style='background-image: url("/img/icons/sw_jk_blade_barrage.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4490160674701312" data-level="27" data-html="true" title="<strong>Projected Scream</strong><br>Passive<p>Force Scream does damage to additional enemies around your target and slows them by 50% for 6 seconds.</p>" style='background-image: url("/img/icons/whirling_blow.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141060457060463126" data-level="27" data-html="true" title="<strong>Path Carver</strong><br>Passive<p>Sweeping Slash deals 15% more damage.</p>" style='background-image: url("/img/icons/abl_sw_ju_path_carver.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">23</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4490268048883712" data-level="23" data-html="true" title="<strong>Dark Synergy</strong><br>Passive<p>Dealing damage with Raging Burst or Smash increases your critical hit chance and critical hit damage by 15% for X seconds. This effect cannot occur more than once every 8 seconds.</p>" style='background-image: url("/img/icons/upgrade_critChance.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4490272343851008" data-level="23" data-html="true" title="<strong>Subjugate</strong><br>Passive<p>Raging Burst unleashes a burst of energy around the primary target dealing X kinetic damage to nearby enemies.</p>" style='background-image: url("/img/icons/upgrade_addAOE.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4490276638818304" data-level="23" data-html="true" title="<strong>Unrelenting Rage</strong><br>Passive<p>Raging Burst deals 15% more damage and applies Trauma to targets. Trauma reduces the healing received by 20% for X.</p>" style='background-image: url("/img/icons/upgrade_damageDirect_force.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Battle Cry</strong><br>Passive<p>Reduces the cooldown of Obliterate by 3 seconds and causes Force Charge and Obliterate to make your next Force Scream deal 5% more damage and generate 1 rage, rather than consume rage.</p>" style='background-image: url("/img/icons/nightmare.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">15</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Enrage</strong><p>Instantly generates 6 rage and increases movement speed by 50% for 6 seconds.</p>" style='background-image: url("/img/icons/rage.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Raging Burst</strong><p>Blasts the enemy target with a powerful burst of Force energy, dealing X kinetic damage.</p>" style='background-image: url("/img/icons/abl_sw_ju_raging_burst2.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Shii-Cho Mastery</strong><br>Passive<p>Increases armor penetration and critical hit damage by 15% and Force attack damage by 3%.</p>" style='background-image: url("/img/icons/spike.png")'></div>
+                        </div>
+                                            </div>
+                            </div>
+            <div class="combat-style republic">
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">78</div>
+                                                    <div class="combat-style-name">
+                                FOCUS                            </div>
+                                                                        <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Protective Focus</strong><br>Passive<p>Activating Focused Burst or Force Sweep increases your damage reduction by 10% for X. This effect cannot occur more than once every 8 seconds.</p>" style="background-image: url('/img/icons/guard_pass_protective_focus.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">73</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3430012422193152" data-level="73" data-html="true" title="<strong>Purifying Sweep</strong><br>Passive<p>Force Sweep and Vigilant Thrust sunder the targets they damage for Y seconds. Sundered targets have their armor rating decreased by 20%.</p>" style='background-image: url("/img/icons/legsweep.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3429990947356672" data-level="73" data-html="true" title="<strong>Gather Strength</strong><br>Passive<p>Whenever your movement is impaired, you gain a 10% damage bonus to your next ability that consumes focus. This effect can stack up to 5 times and lasts X seconds.</p>" style='background-image: url("/img/icons/auraoflight.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16140965728885303629" data-level="73" data-html="true" title="<strong>Through Peace</strong><br>Passive<p>Reduces the cooldown of Focused Defense by 30 seconds.</p>" style='background-image: url("/img/icons/mindtrick.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Focused Vision</strong><br>Passive<p>Force Exhaustion grants Focused Vision, making your next Zealous Leap or Concentrated Slice consume no focus.</p>" style="background-image: url('/img/icons/abl_jk_gu_auspicious_acumen.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">68</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="1596834480914432" data-level="68" data-html="true" title="<strong>Awe</strong><p>Confounds up to 8 nearby enemies, preventing all action for up to 6 seconds. Damage ends the effect prematurely.</p>" style='background-image: url("/img/icons/blinded.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3126160665870336" data-level="68" data-html="true" title="<strong>Saber Reflect</strong><p>Reflects all direct single target ranged, Force, and tech attacks back to the attacker for X seconds. The damage done by each reflect is capped.</p>" style='background-image: url("/img/icons/saberreflectjuggernaut.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3618351033090048" data-level="68" data-html="true" title="<strong>Blade Blitz</strong><p>Quickly rush forward 20 meters, dealing X weapon damage to enemies in your path and increasing your defense chance by 100% while blitzing. Can be used while immobilized and purges movement-impairing effects when activated.</p>" style='background-image: url("/img/icons/guard_sent_blade_blitz.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Force Lash</strong><br>Passive<p>Concentrated Slice enables Riposte and beats down its target for 45 seconds. Beat Down targets take 5% more damage from melee attacks. Slash, Cyclone Slash, and Riposte deal X additional Force energy damage.</p>" style="background-image: url('/img/icons/forcetechnique.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">64</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4151124546289664" data-level="64" data-html="true" title="<strong>Stalwart Defense</strong><br>Passive<p>For Vigilance and Focus, all area effect damage is reduced by 60% for 15 seconds after Challenging Call is activated. For Defense, all damage is reduced by 30% while stunned.</p>" style='background-image: url("/img/icons/spiritarmor.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4474548468580352" data-level="64" data-html="true" title="<strong>War Master</strong><br>Passive<p>Force Leap grants Unremitting granting immunity to interrupts, stuns, knockdowns, incapacitating and movement-impairing effects, and effects that push or pull you around for X seconds. Additionally, during this time, damage reduction is increased by 20%. for X seconds.</p>" style='background-image: url("/img/icons/promulgator.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141151994182383710" data-level="64" data-html="true" title="<strong>Second Wind</strong><br>Passive<p>Reduces the cooldown of Resolute by 30 seconds and causes Resolute to heal you for 10% of your maximum health when used.</p>" style='background-image: url("/img/icons/unwaveringresolve.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">60</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Concentrated Slice</strong><p>Slices the target for X weapon damage. Attacks with both weapons if dual wielding.</p>" style='background-image: url("/img/icons/abl_jk_gu_focused_strike.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Singularity</strong><br>Passive<p>Combat Focus and Force Exhaustion grant Singularity, increasing the damage dealt by your next Force Sweep or Focused Burst by 15% and making your next Force Sweep or Focused Burst consume no focus. Additionally, the cooldown of Combat Focus is reduced by 15 seconds, and Combat Focus generates 6 additional focus over X seconds when used.</p>" style="background-image: url('/img/icons/riflegrenade.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">51</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3973695152324608" data-level="51" data-html="true" title="<strong>Unyielding Justice</strong><br>Passive<p>Increases the range of Blade Storm to 30 meters, but Blade Storm deals reduced damage beyond 10 meters. Additionally, Force Push deals 20% more damage and grants Unyielding Justice, allowing your next Blade Storm to deal full damage regardless of the distance from the target.</p>" style='background-image: url("/img/icons/abl_jk_gu_unyielding_justice.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3429982357422080" data-level="51" data-html="true" title="<strong>Defiance</strong><br>Passive<p>You generate 4 focus when stunned, immobilized, put to sleep, or knocked around.</p>" style='background-image: url("/img/icons/force_crush.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3429973767487488" data-level="51" data-html="true" title="<strong>Battlefield Command</strong><br>Passive<p>Getting attacked reduces the active cooldown of Force Leap by 1 second. This effect cannot occur more than once every 1.5 seconds. Force Leap enables your next Dispatch or Whirling Blade to be used against a target with any percentage of health.</p>" style='background-image: url("/img/icons/guard_uti_ardent_advocate.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Zephyrean Slash</strong><br>Passive<p>Strike, Sundering Strike, Slash, Cyclone Slash, Riposte, Blade Storm, Dispatch, and Concentrated Slice reduce the active cooldowns of Force Sweep, Focused Burst, and Zealous Leap by 1 second and Combat Focus by 2 seconds.</p>" style="background-image: url('/img/icons/twinarcs.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">47</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Force Exhaustion</strong><p>Progressively slows the target from 50% to 5% movement speed over X and deals Z kinetic damage each second. At the end of the duration, the target is crushed and takes an additional Y kinetic damage.</p>" style='background-image: url("/img/icons/forceexhaustion.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">43</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4328931897376768" data-level="43" data-html="true" title="<strong>Force Clarity</strong><p>Consumes all ability charges of Force Clarity and applies that many Force Clarity stacks to you for 15 seconds. Each stack increases your next direct single target melee attack by 25% and is consumed whenever you deal damage with these attacks. Recharges 1 ability charge every 15 seconds to a maximum of 4 charges.</p>" style='background-image: url("/img/icons/Determined_Face_6_0.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4456329217310720" data-level="43" data-html="true" title="<strong>Focused Meditation</strong><br>Passive<p>Each time you deal damage with a Force-based kinetic or energy attack, you generate 1 focus. Focus spending attacks have no cooldown during Combat Focus.</p>" style='background-image: url("/img/icons/warknight_meditation_7_0_rep.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4468754557698048" data-level="43" data-html="true" title="<strong>Critical Conditions</strong><br>Passive<p>Critically hitting with a Force-based kinetic or energy attack reduces the cooldown of your Combat Focus by 1 second. Combat Focus purges movement imparing effects and triggers Felling Blow, which now stacks up to 2 times.</p>" style='background-image: url("/img/icons/warknight_critical_condition_7_0_rep.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Felling Blow</strong><br>Passive<p>Force Leap and Zealous Leap make your next Force Sweep or Focused Burst used within X seconds an automatic critical hit.</p>" style="background-image: url('/img/icons/jumping_strike.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">39</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4468776032534528" data-level="39" data-html="true" title="<strong>Zealous Annihilation</strong><br>Passive<p>Killing an enemy within 3 seconds of dealing damage with Zealous Leap resets the cooldown of Zealous Leap, Force Sweep, and Focused Burst and increases their damage by 25% for X seconds. This effect can only occur once every 6 seconds.</p>" style='background-image: url("/img/icons/upgrade_increaseTargets.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4468780327501824" data-level="39" data-html="true" title="<strong>Zealous Defense</strong><br>Passive<p>Activating Zealous Leap puts a mini ward on yourself, which absorbs Y damage. Lasts up to X seconds.</p>" style='background-image: url("/img/icons/upgrade_buff.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4456320627376128" data-level="39" data-html="true" title="<strong>Zealous Discovery</strong><br>Passive<p>Activating Zealous Leap reduces the cooldown of Combat Focus by 3 seconds.</p>" style='background-image: url("/img/icons/upgrade_cooldown.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">35</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Zealous Leap</strong><p>Leaps to a target, dealing X weapon damage and immobilizing the target for 1 second. Can be used while immobilized. Strikes with both weapons if dual wielding.</p>" style='background-image: url("/img/icons/abl_jk_ZealousLeap.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Heightened Power</strong><br>Passive<p>Increases all damage dealt by 5% for X seconds after dealing damage with Force Sweep or Focused Burst. This effect cannot occur more than once every 8 seconds.</p>" style="background-image: url('/img/icons/energyrebounder.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">27</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4489739767906304" data-level="27" data-html="true" title="<strong>Debilitating Slashes</strong><br>Passive<p>Blade Barrage immobilizes the target for 3 seconds and generates 1 focus.</p>" style='background-image: url("/img/icons/immobilized.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4465194029809664" data-level="27" data-html="true" title="<strong>Blade Burst</strong><br>Passive<p>Blade Storm does damage to additional enemies around your target and slows them by 50% for 6 seconds.</p>" style='background-image: url("/img/icons/whirling_blow.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16140938504010909416" data-level="27" data-html="true" title="<strong>Trailblazer</strong><br>Passive<p>Cyclone Slash deals 15% more damage.</p>" style='background-image: url("/img/icons/abl_jk_gu_trailblazer.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">23</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4468763147632640" data-level="23" data-html="true" title="<strong>Unstable Focus</strong><br>Passive<p>Focused Burst unleashes a burst of energy around the primary target dealing X kinetic damage to nearby enemies.</p>" style='background-image: url("/img/icons/upgrade_addAOE.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4468771737567232" data-level="23" data-html="true" title="<strong>Focusing Strike</strong><br>Passive<p>Focused Burst deals 15% more damage and applies Trauma to targets. Trauma reduces the healing received by 20% for X.</p>" style='background-image: url("/img/icons/upgrade_damageDirect_force.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4456316332408832" data-level="23" data-html="true" title="<strong>Zenith</strong><br>Passive<p>Dealing damage with Focused Burst or Force Sweep increases your critical hit chance and critical hit damage by 15% for X seconds. This effect cannot occur more than once every 8 seconds.</p>" style='background-image: url("/img/icons/upgrade_critChance.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Momentum</strong><br>Passive<p>Reduces the cooldown of Zealous Leap by 3 seconds and causes Force Leap and Zealous Leap to make your next Blade Storm deal 5% more damage and generate 1 focus, rather than consume focus.</p>" style="background-image: url('/img/icons/cc_follow.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">15</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Combat Focus</strong><p>Instantly generates 6 focus and increases movement speed by 50% for 6 seconds.</p>" style='background-image: url("/img/icons/gatherStrength.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Focused Burst</strong><p>Blasts the enemy target with a powerful burst of Force energy, dealing X kinetic damage.</p>" style='background-image: url("/img/icons/abl_jk_gu_concentrated_burst.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Shii-Cho Mastery</strong><br>Passive<p>Increases armor penetration and critical hit damage by 15% and Force attack damage by 3%.</p>" style="background-image: url('/img/icons/abl_jk_gu_ShiiChoMastery.png')"></div>
+                        </div>
+                                            </div>
+                            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+const mirrorAbilities = {"3434638101970944":"3460562524569600","2515566640234496":"3461146640121856","16140974665096863504":"16140979992458400648","4490268048883712":"4456316332408832","4490272343851008":"4468763147632640","4490276638818304":"4468771737567232","3229128211824640":"3229407384698880","4490164969668608":"4489739767906304","4490160674701312":"4465194029809664","16141060457060463126":"16140938504010909416","3191740521512960":"3187673187483648","1009763991158784":"1263330270380032","4490285228752896":"4456320627376128","4490306703589376":"4468780327501824","4490310998556672":"4468776032534528","4267054303543296":"4328931897376768","1261775492218880":"1263403284824064","4490190739472384":"4468754557698048","4490195034439680":"4456329217310720","1148263801552896":"1263338860314624","2849431628021760":"2848937706782720","4082933350531072":"3973695152324608","3438847169921024":"3429973767487488","3423694525300736":"3429982357422080","3451633287561216":"3462722893119488","1383701023817728":"1417102984478720","4498269572956160":"4474548468580352","4151090186551296":"4151124546289664","16141074381452091159":"16141151994182383710","3452354842066944":"3462830267301888","3126177845739520":"3126160665870336","1596770056404992":"1596834480914432","3602532668538880":"3618351033090048","3426524908748800":"3429990947356672","3426546383585280":"3430012422193152","16141118115205505614":"16140989544136229081","16141027953856955952":"16140965728885303629","3617801277276160":"3621061157453824","3460562524569600":"3434638101970944","3461146640121856":"2515566640234496","16140979992458400648":"16140974665096863504","4468763147632640":"4490272343851008","4468771737567232":"4490276638818304","3229407384698880":"3229128211824640","4456316332408832":"4490268048883712","4489739767906304":"4490164969668608","4465194029809664":"4490160674701312","16140938504010909416":"16141060457060463126","1263330270380032":"1009763991158784","3187673187483648":"3191740521512960","4468776032534528":"4490310998556672","4468780327501824":"4490306703589376","4456320627376128":"4490285228752896","4328931897376768":"4267054303543296","4456329217310720":"4490195034439680","1263403284824064":"1261775492218880","4468754557698048":"4490190739472384","1263338860314624":"1148263801552896","3973695152324608":"4082933350531072","3429982357422080":"3423694525300736","2848937706782720":"2849431628021760","3429973767487488":"3438847169921024","3462722893119488":"3451633287561216","1417102984478720":"1383701023817728","4151124546289664":"4151090186551296","4474548468580352":"4498269572956160","16141151994182383710":"16141074381452091159","3462830267301888":"3452354842066944","1596834480914432":"1596770056404992","3126160665870336":"3126177845739520","3618351033090048":"3602532668538880","3430012422193152":"3426546383585280","16140989544136229081":"16141118115205505614","3429990947356672":"3426524908748800","16140965728885303629":"16141027953856955952","3621061157453824":"3617801277276160"};
+</script>        <script src="https://code.jquery.com/jquery-2.2.4.min.js" integrity="sha256-BbhdlvQf/xTY9gja0Dq3HiwQF8LaCRTXxZKRutelT44=" crossorigin="anonymous"></script>
+        <script type="text/javascript" src="/js/swtor.js?v=1.65"></script>
+        <script type="text/javascript" src="/js/jquery.tablesorter.min.js"></script>
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js" integrity="sha384-0mSbJDEHialfmuBBQP6A4Qrprq5OVfW37PRR3j5ELqxss1yVqOtnepnHVP9aJ7xS" crossorigin="anonymous"></script>
+        <script src="//cdnjs.cloudflare.com/ajax/libs/x-editable/1.5.0/bootstrap3-editable/js/bootstrap-editable.min.js"></script>
+        <script async src="https://www.googletagmanager.com/gtag/js?id=UA-59749785-1"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+
+            gtag('config', 'UA-59749785-1');
+        </script>
+            </body>
+</html>

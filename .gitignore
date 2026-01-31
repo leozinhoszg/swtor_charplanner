@@ -18,3 +18,5 @@ contexto.md
 www.charplanner.com/
 
 .vercel
+.env*.local
+nul

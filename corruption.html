@@ -1,0 +1,1893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="saber.ico">
+    <title>SWTOR Build Planner - Corruption / Seer</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #00050D;
+            color: #96D6F1;
+            min-height: 100vh;
+            padding: 0;
+            display: flex;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            min-width: 280px;
+            background: linear-gradient(180deg, #0a1929 0%, #00050D 100%);
+            border-right: 2px solid #1a4a6a;
+            height: 100vh;
+            overflow-y: auto;
+            position: sticky;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            padding: 15px;
+            border-bottom: 2px solid #1a4a6a;
+            text-align: center;
+        }
+
+        .sidebar-title {
+            color: #00bfff;
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        /* Navigation */
+        .nav-section {
+            padding: 10px 15px;
+            border-bottom: 2px solid #1a4a6a;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid #1a4a6a;
+            border-radius: 6px;
+            cursor: pointer;
+            color: #6AB6D2;
+            font-size: 13px;
+            transition: all 0.2s;
+            text-decoration: none;
+            margin-bottom: 8px;
+            width: 100%;
+        }
+
+        .nav-btn:last-child {
+            margin-bottom: 0;
+        }
+
+        .nav-btn:hover {
+            background: rgba(0, 191, 255, 0.1);
+            border-color: #00bfff;
+        }
+
+        .nav-btn.active {
+            background: rgba(0, 191, 255, 0.2);
+            border-color: #00bfff;
+            color: #00bfff;
+        }
+
+        .nav-icon {
+            font-size: 18px;
+        }
+
+        /* Combat Style Selector */
+        .style-selector-section {
+            padding: 15px;
+            border-bottom: 2px solid #1a4a6a;
+        }
+
+        .section-title {
+            font-size: 11px;
+            color: #6AB6D2;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .style-select {
+            width: 100%;
+            padding: 10px 12px;
+            background: #0a1929;
+            border: 2px solid #1a4a6a;
+            border-radius: 5px;
+            color: #96D6F1;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .style-select:focus {
+            outline: none;
+            border-color: #00bfff;
+        }
+
+        /* Build Summary */
+        .build-summary-section {
+            padding: 15px;
+            border-bottom: 2px solid #1a4a6a;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .selected-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .selected-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 10px;
+            background: rgba(0, 191, 255, 0.1);
+            border: 1px solid #1a4a6a;
+            border-radius: 4px;
+            font-size: 11px;
+        }
+
+        .selected-item.secondary {
+            background: rgba(255, 152, 0, 0.1);
+            border-color: #ff9800;
+        }
+
+        .selected-item.secondary .selected-item-level {
+            color: #ff9800;
+        }
+
+        .selected-item-name {
+            color: #96D6F1;
+        }
+
+        .selected-item-level {
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        .no-selection {
+            text-align: center;
+            padding: 20px;
+            color: #4a8aa8;
+            font-size: 12px;
+        }
+
+        /* Action Buttons */
+        .action-section {
+            padding: 15px;
+            border-bottom: 2px solid #1a4a6a;
+        }
+
+        .action-btn {
+            width: 100%;
+            padding: 12px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.2s;
+            margin-bottom: 8px;
+        }
+
+        .action-btn:last-child {
+            margin-bottom: 0;
+        }
+
+        .action-btn.primary {
+            background: linear-gradient(180deg, #1a5a8a 0%, #0a2a4a 100%);
+            border: 2px solid #00bfff;
+            color: #00bfff;
+        }
+
+        .action-btn.primary:hover {
+            background: linear-gradient(180deg, #2a6a9a 0%, #1a3a5a 100%);
+            box-shadow: 0 0 10px rgba(0, 191, 255, 0.4);
+        }
+
+        .action-btn.danger {
+            background: linear-gradient(180deg, #5a1a1a 0%, #2a0a0a 100%);
+            border: 2px solid #e74c3c;
+            color: #e74c3c;
+        }
+
+        .action-btn.danger:hover {
+            background: linear-gradient(180deg, #6a2a2a 0%, #3a1a1a 100%);
+            box-shadow: 0 0 10px rgba(231, 76, 60, 0.4);
+        }
+
+        /* Footer */
+        .site-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(180deg, #0a1929 0%, #00050D 100%);
+            border-top: 1px solid #1a4a6a;
+            padding: 6px 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            z-index: 100;
+        }
+
+        .footer-credit {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-credit-label {
+            font-size: 9px;
+            color: #4a8aa8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-logo {
+            width: 40px;
+            height: auto;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+
+        .footer-logo:hover {
+            opacity: 1;
+        }
+
+        .footer-discord {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            background: rgba(88, 101, 242, 0.2);
+            border: 1px solid #5865F2;
+            border-radius: 4px;
+            text-decoration: none;
+            color: #96D6F1;
+            font-size: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .footer-discord:hover {
+            background: rgba(88, 101, 242, 0.4);
+        }
+
+        .footer-discord-icon {
+            width: 14px;
+            height: 14px;
+        }
+
+        /* Old Creator Credit - hidden */
+        .creator-credit {
+            display: none;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 20px 20px 50px 20px;
+            overflow-y: auto;
+            height: 100vh;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            color: #00bfff;
+            font-size: 24px;
+            font-weight: normal;
+            margin-bottom: 5px;
+        }
+
+        .page-subtitle {
+            color: #6AB6D2;
+            font-size: 14px;
+        }
+
+        /* Build Container */
+        .build-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        /* Combat Style Panel */
+        .combat-style {
+            background: linear-gradient(180deg, #0a1929 0%, #00050D 100%);
+            border: 2px solid #1a4a6a;
+            border-radius: 8px;
+            padding: 15px;
+            min-width: 380px;
+            max-width: 450px;
+        }
+
+        .combat-style.imperial {
+            border-left: 4px solid #e74c3c;
+        }
+
+        .combat-style.republic {
+            border-left: 4px solid #3498db;
+        }
+
+        .combat-style-header {
+            text-align: center;
+            font-size: 16px;
+            font-weight: bold;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+
+        .imperial .combat-style-header {
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.3), rgba(74, 0, 0, 0.5));
+            color: #ff6b6b;
+            border: 1px solid #8b0000;
+        }
+
+        .republic .combat-style-header {
+            background: linear-gradient(135deg, rgba(0, 0, 139, 0.3), rgba(0, 0, 74, 0.5));
+            color: #6bb5ff;
+            border: 1px solid #00008b;
+        }
+
+        .combat-style-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            padding: 8px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid #0a2a3a;
+            border-radius: 6px;
+        }
+
+        .combat-style-level {
+            width: 35px;
+            font-weight: bold;
+            font-size: 14px;
+            color: #ffd700;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .ability-slots {
+            display: flex;
+            gap: 8px;
+            width: 168px;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-left: 20px;
+        }
+
+        .ability-slot {
+            width: 46px;
+            height: 46px;
+            border: 2px solid #00bfff;
+            border-radius: 5px;
+            background: rgba(10, 25, 41, 0.8);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .ability-slot:hover {
+            border-color: #00ffff;
+            transform: scale(1.1);
+            z-index: 10;
+            box-shadow: 0 0 10px rgba(0, 191, 255, 0.4);
+        }
+
+        .ability-slot.empty {
+            border-color: transparent;
+            background: transparent;
+            cursor: default;
+        }
+
+        .ability-slot.empty:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        .ability-slot.passive {
+            border-color: #ffd700;
+            cursor: default;
+        }
+
+        .ability-slot.passive:hover {
+            transform: none;
+            border-color: #ffd700;
+            box-shadow: 0 0 8px rgba(255, 215, 0, 0.3);
+        }
+
+        .ability-slot.selected {
+            border-color: #4caf50;
+            box-shadow: 0 0 15px rgba(76, 175, 80, 0.6);
+        }
+
+        .ability-slot.secondary {
+            border-color: #ff9800;
+            box-shadow: 0 0 15px rgba(255, 152, 0, 0.6);
+        }
+
+        .ability-slot.selected.secondary {
+            border-color: #4caf50;
+            box-shadow: 0 0 15px rgba(76, 175, 80, 0.6), inset 0 0 8px rgba(255, 152, 0, 0.8);
+        }
+
+        .ability-slot.mirror-highlight {
+            border-color: #9c27b0;
+            box-shadow: 0 0 15px rgba(156, 39, 176, 0.6);
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 15px rgba(156, 39, 176, 0.6); }
+            50% { box-shadow: 0 0 25px rgba(156, 39, 176, 0.9); }
+        }
+
+        .ability-slot.dimmed {
+            opacity: 0.3;
+            filter: grayscale(80%);
+        }
+
+        .ability-slot.dimmed:hover {
+            opacity: 0.5;
+            filter: grayscale(50%);
+        }
+
+        .passive-column {
+            margin-left: auto;
+            padding-left: 15px;
+            border-left: 1px solid #1a4a6a;
+            flex-shrink: 0;
+        }
+
+        /* Placeholder text for abilities */
+        .ability-slot::after {
+            content: attr(data-abbr);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 8px;
+            color: #6AB6D2;
+            text-align: center;
+            width: 100%;
+            padding: 2px;
+        }
+
+        .ability-slot[style*="background-image"]::after {
+            content: none;
+        }
+
+        /* Tooltip */
+        .tooltip {
+            position: fixed;
+            background: linear-gradient(180deg, #0a1929 0%, #00050D 100%);
+            border: 2px solid #00bfff;
+            border-radius: 8px;
+            padding: 15px;
+            max-width: 350px;
+            z-index: 1000;
+            pointer-events: none;
+            display: none;
+        }
+
+        .tooltip h3 {
+            color: #00bfff;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .tooltip .type {
+            color: #ffd700;
+            font-size: 11px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .tooltip p {
+            font-size: 12px;
+            line-height: 1.5;
+            color: #96D6F1;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 900px) {
+            .sidebar {
+                position: fixed;
+                left: -300px;
+                top: 0;
+                height: 100vh;
+                z-index: 1000;
+                transition: left 0.3s ease;
+            }
+
+            .sidebar.open {
+                left: 0;
+            }
+
+            .main-content {
+                padding: 60px 10px 50px 10px;
+            }
+
+            .build-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .combat-style {
+                min-width: 100%;
+                max-width: 100%;
+            }
+
+            .ability-slots {
+                padding-left: 40px;
+            }
+
+            .ability-slot {
+                width: 40px;
+                height: 40px;
+            }
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            position: fixed;
+            top: 8px;
+            left: 8px;
+            z-index: 1001;
+            background: linear-gradient(180deg, #0a1929 0%, #00050D 100%);
+            border: 1px solid #1a4a6a;
+            border-radius: 5px;
+            padding: 8px 12px;
+            cursor: pointer;
+            color: #6AB6D2;
+            font-size: 18px;
+        }
+
+        .mobile-menu-btn:hover {
+            border-color: #00bfff;
+            color: #00bfff;
+        }
+
+        @media (max-width: 900px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 999;
+        }
+
+        .sidebar-overlay.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile Menu Button -->
+    <button class="mobile-menu-btn" onclick="toggleSidebar()">&#9776;</button>
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-title">Build Planner</div>
+        </div>
+
+        <div class="nav-section">
+            <a href="index.html" class="nav-btn">
+                <span class="nav-icon">&#9876;</span>
+                <span>Augment Calculator</span>
+            </a>
+            <a href="characters.html" class="nav-btn">
+                <span class="nav-icon">&#128101;</span>
+                <span>Characters</span>
+            </a>
+            <a href="build-planner.html" class="nav-btn active">
+                <span class="nav-icon">&#128203;</span>
+                <span>Build Planner</span>
+            </a>
+        </div>
+
+        <div class="style-selector-section">
+            <div class="section-title">Combat Style</div>
+            <select class="style-select" id="combat-style-select" onchange="changeCombatStyle(this.value)">
+                <option value="advanced-prototype">Advanced Prototype / Tactics</option>
+                <option value="annihilation">Annihilation / Watchman</option>
+                <option value="arsenal">Arsenal / Gunnery</option>
+                <option value="bodyguard">Bodyguard / Combat Medic</option>
+                <option value="carnage">Carnage / Combat</option>
+                <option value="concealment">Concealment / Scrapper</option>
+                <option value="corruption" selected>Corruption / Seer</option>
+            </select>
+        </div>
+
+        <div class="build-summary-section">
+            <div class="section-title">Selected Abilities</div>
+            <div class="selected-list" id="selected-abilities">
+                <div class="no-selection">No abilities selected</div>
+            </div>
+        </div>
+
+        <div class="action-section">
+            <button class="action-btn primary" id="copy-link-btn">
+                Copy Build Link
+            </button>
+            <button class="action-btn danger" id="reset-btn">
+                Reset Build
+            </button>
+        </div>
+
+        <div class="creator-credit">
+            <div class="creator-credit-label">Created by</div>
+            <img src="the_mentor_logo.png" alt="The Mentor" class="creator-logo">
+            <a href="https://discord.gg/UQ4EzPFVDa" target="_blank" class="discord-link">
+                <img src="discord.png" alt="Discord" class="discord-icon">
+                Join Discord
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="page-header">
+            <h1>Combat Style Build Planner</h1>
+            <p class="page-subtitle">Select abilities to create your build - mirror abilities are highlighted</p>
+        </div>
+
+        <div class="build-container">
+            <!-- Imperial Side - Corruption -->
+            <div class="combat-style imperial" id="imperial-side">
+                <div class="combat-style-header">CORRUPTION</div>
+
+                <!-- Level 78 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">78</div>
+                    <div class="ability-slots"></div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Sustaining Darkness"
+                            data-type="Passive"
+                            data-desc="Static Barrier grants 10 charges of Sustaining Darkness to the target. Targets with your Sustaining Darkness will lose a charge of it each time you directly heal them. If Static Barrier concludes early, the target is healed for X health per remaining charge of Sustaining Darkness."
+                            data-abbr="SD"
+                            style="background-image: url('img/icons/abl_si_so_forbidding_fervor.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 73 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">73</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="3424175561637888"
+                            data-level="73"
+                            data-name="Emersion"
+                            data-type="Passive"
+                            data-desc="Force Speed grants Emersion, removing all movement-impairing effects and granting immunity to them for the duration."
+                            data-abbr="EM"
+                            style="background-image: url('img/icons/fade.png')"></div>
+                        <div class="ability-slot"
+                            data-id="16141004451322060603"
+                            data-level="73"
+                            data-name="Corrupted Flesh"
+                            data-type="Passive"
+                            data-desc="Reduces the damage taken from all periodic effects by 15%."
+                            data-abbr="CF"
+                            style="background-image: url('img/icons/lightningstorm.png')"></div>
+                        <div class="ability-slot"
+                            data-id="16141123573058461247"
+                            data-level="73"
+                            data-name="Conspiring Force"
+                            data-type="Passive"
+                            data-desc="Targets affected by your Affliction are slowed by 30% for its duration."
+                            data-abbr="CoF"
+                            style="background-image: url('img/icons/doom_aura.png')"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Reverse Corruptions"
+                            data-type="Passive"
+                            data-desc="Force Barrier now purges the Weary effect caused by Consuming Darkness. In addition, spending a charge of Force Surge on Consuming Darkness grants Reverse Corruptions, increasing your Force regeneration rate by 2 for up to 10 seconds if you are not Weary or removing a single stack of Weary otherwise. The Reverse Corruptions effect will be lost early if Consuming Darkness is activated without a charge of Force Surge."
+                            data-abbr="RC"
+                            style="background-image: url('img/icons/consumption.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 68 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">68</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="808334319943680"
+                            data-level="68"
+                            data-name="Whirlwind"
+                            data-type="Active"
+                            data-desc="Traps the target in a whirlwind for X seconds. Non-player, non-standard, and non-weak targets heal rapidly while trapped. Damage causes this effect to end prematurely."
+                            data-abbr="WW"
+                            style="background-image: url('img/icons/whirlwind.png')"></div>
+                        <div class="ability-slot"
+                            data-id="3200459305123840"
+                            data-level="68"
+                            data-name="Phase Walk"
+                            data-type="Active"
+                            data-desc="Activating this ability marks your current location for 10 minutes. When this ability is activated again, if you are within 60 meters of the marked location, you instantly return to the marked location. Phase Walk goes on cooldown for 60 seconds when used to return to the marked location."
+                            data-abbr="PW"
+                            style="background-image: url('img/icons/phasewalkassassin.png')"></div>
+                        <div class="ability-slot"
+                            data-id="4251807169642496"
+                            data-level="68"
+                            data-name="Volt Rush"
+                            data-type="Active"
+                            data-desc="Deals X energy damage to your target and leaves you feeling Energized for up to 5 seconds. Energized can stack three times, with each stack increasing Volt Rush damage by 30%. The ability has 3 charges and recharges every 10 seconds."
+                            data-abbr="VR"
+                            style="background-image: url('img/icons/Volt_Rush_6_0.png')"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Dark Concentration"
+                            data-type="Passive"
+                            data-desc="Crushing Darkness, Lightning Strike, Dark Infusion, and Revivification grant Dark Concentration, which causes your next Dark Heal to activate instantly, consume no Force, and heal for 60% more. This effect may not occur more than once every 10 seconds."
+                            data-abbr="DC"
+                            style="background-image: url('img/icons/abl_si_so_dark_concentration.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 64 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">64</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="4075558891683840"
+                            data-level="64"
+                            data-name="Unnatural Vigor"
+                            data-type="Passive"
+                            data-desc="Unnatural Preservation increases your damage reduction by 15% for 6 seconds. Additionally, reduces the cooldown of Unnatural Preservation by 5 seconds."
+                            data-abbr="UV"
+                            style="background-image: url('img/icons/abl_si_so_wicked_vivacity.png')"></div>
+                        <div class="ability-slot"
+                            data-id="3411325019488256"
+                            data-level="64"
+                            data-name="Surging Speed"
+                            data-type="Passive"
+                            data-desc="Reduces the cooldowns of Force Speed by 5 seconds and Force Barrier by 30 seconds. In addition, Force Speed lasts 0.5 seconds longer, Polarity Shift increases your movement speed by 100% while active, and the active cooldown of Force Speed is finished when Force Barrier ends."
+                            data-abbr="SS"
+                            style="background-image: url('img/icons/cc_follow.png')"></div>
+                        <div class="ability-slot"
+                            data-id="16140983913065095758"
+                            data-level="64"
+                            data-name="Backlash"
+                            data-type="Passive"
+                            data-desc="Static Barriers you place on yourself erupt in a flash of light when they end, blinding up to 8 nearby enemies for 3 seconds. This effect breaks from direct damage."
+                            data-abbr="BL"
+                            style="background-image: url('img/icons/backlash.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 60 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">60</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot empty"></div>
+                        <div class="ability-slot passive"
+                            data-name="Roaming Mend"
+                            data-type="Active"
+                            data-desc="Places a mending Force on a friendly target that heals them for X health the next time they take damage. After healing the target, Roaming Mend travels to another friendly target within 20 meters. Roaming Mend lasts up to Y seconds on each target and travels up to 3 times, healing up to 4 targets. Roaming Mend can only be placed on one target at a time. Roaming Mend grants resistance to the targets it heals for 45 seconds. Resistant targets have their internal and elemental damage reduction increased by 3%."
+                            data-abbr="RM"
+                            style="background-image: url('img/icons/abl_si_so_roaming_mend.png')"></div>
+                        <div class="ability-slot empty"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Force Surge"
+                            data-type="Passive"
+                            data-desc="Innervate critical heals grant a charge of Force Surge, stacking up to 3 times. Using Consuming Darkness with Force Surge consumes a charge, restores 5 additional Force, and does not make you Weary."
+                            data-abbr="FS"
+                            style="background-image: url('img/icons/berserk.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 51 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">51</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="3968412342550528"
+                            data-level="51"
+                            data-name="Lightning Barrier"
+                            data-type="Passive"
+                            data-desc="Your Static Barrier crackles with electricity, shocking attackers for X energy damage when it absorbs direct damage to you. This effect does not affect Static Barriers placed on allies and cannot occur more than once each second."
+                            data-abbr="LB"
+                            style="background-image: url('img/icons/barriercleanse.png')"></div>
+                        <div class="ability-slot"
+                            data-id="16140940047342947591"
+                            data-level="51"
+                            data-name="Defiance"
+                            data-type="Passive"
+                            data-desc="Increases damage reduction by 3%."
+                            data-abbr="DEF"
+                            style="background-image: url('img/icons/smash.png')"></div>
+                        <div class="ability-slot"
+                            data-id="16141001262613509695"
+                            data-level="51"
+                            data-name="Force Mobility"
+                            data-type="Passive"
+                            data-desc="Innervate may be activated while moving."
+                            data-abbr="FM"
+                            style="background-image: url('img/icons/abl_sijc_sosa_force_mobility.png')"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Penetrating Darkness"
+                            data-type="Passive"
+                            data-desc="Increases the critical chance of Dark Heal by 10%. Increases the healing done by Resurgence and Renewal by 15%."
+                            data-abbr="PD"
+                            style="background-image: url('img/icons/identifyweakness.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 47 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">47</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot empty"></div>
+                        <div class="ability-slot passive"
+                            data-name="Revivification"
+                            data-type="Active"
+                            data-desc="Applies a periodic healing effect to up to 8 allies within 8 meters of the targeted area, which heals for X over Y seconds. Once a target has received the periodic healing effect, the target may leave the area and will continue to be healed by the effect."
+                            data-abbr="REV"
+                            style="background-image: url('img/icons/darkaffliction.png')"></div>
+                        <div class="ability-slot empty"></div>
+                    </div>
+                </div>
+
+                <!-- Level 43 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">43</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="4484036051337216"
+                            data-level="43"
+                            data-name="Unhindered Resolve"
+                            data-type="Passive"
+                            data-desc="Channeling Innervate grants a stack of Unhindered Resolve. Each stack grants 2% damage reduction per stack. Max of 3 stacks."
+                            data-abbr="UR"
+                            style="background-image: url('img/icons/rejuvinate.png')"></div>
+                        <div class="ability-slot"
+                            data-id="4484031756369920"
+                            data-level="43"
+                            data-name="Death's Embrace"
+                            data-type="Passive"
+                            data-desc="If a friendly player has Resurgence applied to them and are killed during the duration of Resurgence, your next Reanimation, Rally, or Dark Infusion is instant. In addition, when taking direct damage the cooldown on Force Barrier is reduced by 3 seconds and the cooldown on Extrication is reduced by 2 seconds. This effect can occur once every 5 seconds."
+                            data-abbr="DE"
+                            style="background-image: url('img/icons/reanimation.png')"></div>
+                        <div class="ability-slot"
+                            data-id="3415495432732672"
+                            data-level="43"
+                            data-name="Unlimited Power"
+                            data-type="Active"
+                            data-desc="Increases mastery, endurance, and presence for you and your Operation group members within 40 meters by 10%. Lasts X seconds. Those affected by Unlimited Power become Drained and cannot regain Unlimited Power for 5 minutes."
+                            data-abbr="UP"
+                            style="background-image: url('img/icons/uti_imp_rep_power_raid_buff.png')"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Reconstruct"
+                            data-type="Passive"
+                            data-desc="Increases the duration of Resurgence by 6 seconds. In addition, Resurgence grants protection to its target for 45 seconds. Protected targets have their armor rating increased by 10%. After refreshing your Resurgence on a target, the target will receive a heal plus any healing that remained from the previous Resurgence. Reduces the base force cost of Resurgance by 10."
+                            data-abbr="REC"
+                            style="background-image: url('img/icons/recuperativenanotech.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 39 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">39</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="4484018871468032"
+                            data-level="39"
+                            data-name="Dark Resurgence"
+                            data-type="Passive"
+                            data-desc="Innervate spreads your Resurgence up to 4 allies within 8 meters."
+                            data-abbr="DR"
+                            style="background-image: url('img/icons/smugglerrecuperate.png')"></div>
+                        <div class="ability-slot"
+                            data-id="4484023166435328"
+                            data-level="39"
+                            data-name="Polarizing"
+                            data-type="Passive"
+                            data-desc="Polarity Shift increases the healing done of Innervate by 3%."
+                            data-abbr="POL"
+                            style="background-image: url('img/icons/polarityCharge.png')"></div>
+                        <div class="ability-slot"
+                            data-id="4484014576500736"
+                            data-level="39"
+                            data-name="Corrupted Bastion"
+                            data-type="Passive"
+                            data-desc="Innervate builds stacks of Corrupted Bastion, each stack increases the healing done by Dark Heal, Rally or Dark Infusion by 5% per stack. Max stacks 3."
+                            data-abbr="CB"
+                            style="background-image: url('img/icons/sorcsage_corrupted_defense_imp.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 35 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">35</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot empty"></div>
+                        <div class="ability-slot passive"
+                            data-name="Innervate"
+                            data-type="Active"
+                            data-desc="Heals a friendly target for X health and consumes 60 Force over the channel duration. Innervate channels and ticks 10% faster."
+                            data-abbr="INN"
+                            style="background-image: url('img/icons/drainingpresence.png')"></div>
+                        <div class="ability-slot empty"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Purity"
+                            data-type="Passive"
+                            data-desc="Expunge now removes negative physical effects and heals the target for X health. Increases Force critical chance and damage reduction by 3%."
+                            data-abbr="PUR"
+                            style="background-image: url('img/icons/casting.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 27 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">27</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="3590133097955328"
+                            data-level="27"
+                            data-name="Dark Speed"
+                            data-type="Passive"
+                            data-desc="Dark Heal increases the movement speed of the target by 50% for X. This effect cannot occur more than once every 12 seconds."
+                            data-abbr="DS"
+                            style="background-image: url('img/icons/sorc_uti_dark_speed.png')"></div>
+                        <div class="ability-slot"
+                            data-id="808209765892096"
+                            data-level="27"
+                            data-name="Cloud Mind"
+                            data-type="Active"
+                            data-desc="Wipes your enemies' thoughts, instantly lowering your threat by a moderate amount and increases your damage reduction by 25% for 6 seconds."
+                            data-abbr="CM"
+                            style="background-image: url('img/icons/cloudmind.png')"></div>
+                        <div class="ability-slot"
+                            data-id="4484005986566144"
+                            data-level="27"
+                            data-name="Dark Power"
+                            data-type="Passive"
+                            data-desc="Dark Heal has a 50% chance to cause your Resurgence to tick twice."
+                            data-abbr="DP"
+                            style="background-image: url('img/icons/darkGift.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 23 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">23</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="4483988806696960"
+                            data-level="23"
+                            data-name="Fueled Corruption"
+                            data-type="Passive"
+                            data-desc="Dark Infusion applies Fueled Corruption, which heals the target for X over 12 seconds."
+                            data-abbr="FC"
+                            style="background-image: url('img/icons/sorc_pass_secrets_of_the_dark_side.png')"></div>
+                        <div class="ability-slot"
+                            data-id="4483984511729664"
+                            data-level="23"
+                            data-name="Rally"
+                            data-type="Active"
+                            data-desc="Heals up to two friendly targets for X health. Replaces Dark Infusion."
+                            data-abbr="RAL"
+                            style="background-image: url('img/icons/sorcsage_rally.png')"></div>
+                        <div class="ability-slot"
+                            data-id="4483993101664256"
+                            data-level="23"
+                            data-name="Haste"
+                            data-type="Passive"
+                            data-desc="After casting Dark Infusion you are granted haste, making your next Dark Infusion instant. This effect can occur once every 10 seconds."
+                            data-abbr="HST"
+                            style="background-image: url('img/icons/koltostream.png')"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Force Bending"
+                            data-type="Passive"
+                            data-desc="Your Resurgence grants Force Bending for up to 15 seconds, which increases the effect of your next healing ability: Dark Heal: Critical chance increased by 60%. Dark Infusion or Rally: Activation time reduced by 0.5 seconds. Innervate: Critical chance increased by 25%. Revivification: Activates instantly. Roaming Mend: Immediately roams to and heals each target, without waiting for the target to take damage first."
+                            data-abbr="FB"
+                            style="background-image: url('img/icons/drain_life.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 15 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">15</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot passive"
+                            data-name="Static Barrier"
+                            data-type="Active"
+                            data-desc="Surrounds the target in a lightning shield that lasts up to X seconds and absorbs Z damage. The target becomes deionized and cannot benefit from Static Barrier again for Y seconds."
+                            data-abbr="SB"
+                            style="background-image: url('img/icons/electricshield.png')"></div>
+                        <div class="ability-slot empty"></div>
+                        <div class="ability-slot passive"
+                            data-name="Dark Infusion"
+                            data-type="Active"
+                            data-desc="Heals a friendly target for X health."
+                            data-abbr="DI"
+                            style="background-image: url('img/icons/darkInfusion.png')"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Lucidity"
+                            data-type="Passive"
+                            data-desc="Reduces the pushback suffered while activating healing abilities by 75% and lowers the threat generated by healing abilities by 10%."
+                            data-abbr="LUC"
+                            style="background-image: url('img/icons/shadowcloak.png')"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Republic Side - Seer -->
+            <div class="combat-style republic" id="republic-side">
+                <div class="combat-style-header">SEER</div>
+
+                <!-- Level 78 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">78</div>
+                    <div class="ability-slots"></div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Soothing Protection"
+                            data-type="Passive"
+                            data-desc="Force Armor grants 10 charges of Soothing Protection to the target. Targets with your Soothing Protection will lose a charge of it each time you directly heal them. If Force Armor concludes early, the target is healed for X health per remaining charge of Soothing Protection."
+                            data-abbr="SP"
+                            style="background-image: url('img/icons/abl_jc_sa_resonating_restitution.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 73 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">73</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="3413970719342592"
+                            data-level="73"
+                            data-name="Egress"
+                            data-type="Passive"
+                            data-desc="Force Speed grants Egress, removing all movement-impairing effects and granting immunity to them for the duration."
+                            data-abbr="EG"
+                            style="background-image: url('img/icons/fade.png')"></div>
+                        <div class="ability-slot"
+                            data-id="16140948759470778127"
+                            data-level="73"
+                            data-name="Confound"
+                            data-type="Passive"
+                            data-desc="Targets affected by your Weaken Mind are slowed by 30% for its duration."
+                            data-abbr="CNF"
+                            style="background-image: url('img/icons/damagevulnerability.png')"></div>
+                        <div class="ability-slot"
+                            data-id="16140981675979069211"
+                            data-level="73"
+                            data-name="Mind Ward"
+                            data-type="Passive"
+                            data-desc="Reduces the damage taken by all periodic effects by 15%."
+                            data-abbr="MW"
+                            style="background-image: url('img/icons/introspection.png')"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Amnesty"
+                            data-type="Passive"
+                            data-desc="Force Barrier now purges the Weary effect caused by Vindicate. In addition, spending a charge of Resplendence on Vindicate grants Amnesty, increasing your Force regeneration rate by 2 for up to 10 seconds if you are not Weary or removing a single stack of Weary otherwise. The Amnesty effect will be lost early if Vindicate is activated without a charge of Resplendence."
+                            data-abbr="AMN"
+                            style="background-image: url('img/icons/sharedbenevolence.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 68 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">68</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="3488187754217472"
+                            data-level="68"
+                            data-name="Force Lift"
+                            data-type="Active"
+                            data-desc="Lifts the target helplessly into the air, preventing all action for up to X seconds. Non-player, non-standard and non-weak targets heal rapidly while lifted out of harm's way. Damage will break the effect prematurely."
+                            data-abbr="FL"
+                            style="background-image: url('img/icons/skydrop.png')"></div>
+                        <div class="ability-slot"
+                            data-id="3200416355450880"
+                            data-level="68"
+                            data-name="Phase Walk"
+                            data-type="Active"
+                            data-desc="Activating this ability marks your current location for 10 minutes. When this ability is activated again, if you are within 60 meters of the marked location, you instantly return to the marked location. Phase Walk goes on cooldown for 60 seconds when used to return to the marked location."
+                            data-abbr="PW"
+                            style="background-image: url('img/icons/phasewalkshadow.png')"></div>
+                        <div class="ability-slot"
+                            data-id="4274488891932672"
+                            data-level="68"
+                            data-name="Telekinetic Blitz"
+                            data-type="Active"
+                            data-desc="Deals X kinetic damage to your target and leaves you feeling Empowered for 5 seconds. Empowered can stack three times, with each stack increasing Telekinetic Blitz damage by 30%. The ability has 3 charges and recharges every 10 seconds."
+                            data-abbr="TB"
+                            style="background-image: url('img/icons/Telekinetic_Blitz_6_0.png')"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Altruism"
+                            data-type="Passive"
+                            data-desc="Mind Crush, Disturbance, Deliverance, and Salvation grant Altruism, which causes your next Benevolence to activate instantly, consume no Force, and heal for 60% more. This effect may not occur more than once every 10 seconds."
+                            data-abbr="ALT"
+                            style="background-image: url('img/icons/abl_jc_sa_altruism.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 64 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">64</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="4075588956454912"
+                            data-level="64"
+                            data-name="Valorous Spirit"
+                            data-type="Passive"
+                            data-desc="Force Mend increases your damage reduction by 15% for 6 seconds. Additionally, reduces the cooldown of Force Mend by 5 seconds."
+                            data-abbr="VS"
+                            style="background-image: url('img/icons/abl_jc_sa_unfettered_spirit.png')"></div>
+                        <div class="ability-slot"
+                            data-id="3413992194179072"
+                            data-level="64"
+                            data-name="Metaphysical Alacrity"
+                            data-type="Passive"
+                            data-desc="Reduces the cooldowns of Force Speed by 5 seconds and Force Barrier by 30 seconds. In addition, Force Speed lasts 0.5 seconds longer, Mental Alacrity increases your movement speed by 100% while active, and the active cooldown of Force Speed is finished when Force Barrier ends."
+                            data-abbr="MA"
+                            style="background-image: url('img/icons/stealthspeed.png')"></div>
+                        <div class="ability-slot"
+                            data-id="16140912886682836054"
+                            data-level="64"
+                            data-name="Kinetic Collapse"
+                            data-type="Passive"
+                            data-desc="Force Armors you place on yourself erupt in a flash of light when they end, blinding up to 8 nearby enemies for 3 seconds. This effect breaks from direct damage."
+                            data-abbr="KC"
+                            style="background-image: url('img/icons/interceptorshield.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 60 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">60</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot empty"></div>
+                        <div class="ability-slot passive"
+                            data-name="Wandering Mend"
+                            data-type="Active"
+                            data-desc="Places a mending Force on a friendly target that heals them for X health the next time they take damage. After healing the target, Wandering Mend travels to another friendly target within 20 meters. Wandering Mend lasts up to Y seconds on each target and travels up to 3 times, healing up to 4 targets. Wandering Mend can only be placed on one target at a time. Wandering Mend grants resistance to the targets it heals for 45 seconds. Resistant targets have their internal and elemental damage reduction increased by 3%."
+                            data-abbr="WM"
+                            style="background-image: url('img/icons/abl_jc_sa_wandering_mend.png')"></div>
+                        <div class="ability-slot empty"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Resplendence"
+                            data-type="Passive"
+                            data-desc="Healing Trance critical heals grant a charge of Resplendence, stacking up to 3 times. Using Vindicate with Resplendence consumes a charge, restores 5 additional Force, and does not make you Weary."
+                            data-abbr="RSP"
+                            style="background-image: url('img/icons/unleashedpalm.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 51 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">51</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="3968609911046144"
+                            data-level="51"
+                            data-name="Telekinetic Defense"
+                            data-type="Passive"
+                            data-desc="Your Force Armor reverberates with Force energy, blasting attackers for X energy damage when it absorbs direct damage to you. This effect does not affect Force Armors placed on allies and cannot occur more than once each second."
+                            data-abbr="TD"
+                            style="background-image: url('img/icons/unleash.png')"></div>
+                        <div class="ability-slot"
+                            data-id="16141071248076449355"
+                            data-level="51"
+                            data-name="Resistance"
+                            data-type="Passive"
+                            data-desc="Increases damage reduction by 3%."
+                            data-abbr="RES"
+                            style="background-image: url('img/icons/jedigeneral.png')"></div>
+                        <div class="ability-slot"
+                            data-id="16141108801368513138"
+                            data-level="51"
+                            data-name="Force Mobility"
+                            data-type="Passive"
+                            data-desc="Healing Trance can be activated while moving."
+                            data-abbr="FM"
+                            style="background-image: url('img/icons/abl_sijc_sosa_force_mobility.png')"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Clairvoyance"
+                            data-type="Passive"
+                            data-desc="Increases the critical chance of Benevolence by 10%. Increases the healing done by Rejuvenate and Renewal by 15%."
+                            data-abbr="CLR"
+                            style="background-image: url('img/icons/drainingpresence.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 47 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">47</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot empty"></div>
+                        <div class="ability-slot passive"
+                            data-name="Salvation"
+                            data-type="Active"
+                            data-desc="Applies a periodic healing effect to up to 8 allies within 8 meters of the targeted area, which heals for X over Y seconds. Once a target has received the periodic healing effect, the target may leave the area and will continue to be healed by the effect."
+                            data-abbr="SAL"
+                            style="background-image: url('img/icons/onewiththeforce.png')"></div>
+                        <div class="ability-slot empty"></div>
+                    </div>
+                </div>
+
+                <!-- Level 43 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">43</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="4530219834671104"
+                            data-level="43"
+                            data-name="Force Defense"
+                            data-type="Passive"
+                            data-desc="Channeling Healing Trance grants a stack of Force Defense. Each stack grants 2% damage reduction per stack. Max of 3 stacks."
+                            data-abbr="FD"
+                            style="background-image: url('img/icons/jkforcesensitiveorphan.png')"></div>
+                        <div class="ability-slot"
+                            data-id="4530185474932736"
+                            data-level="43"
+                            data-name="There is no Death"
+                            data-type="Passive"
+                            data-desc="If a friendly player has Rejuvenate applied to them and are killed during the duration of Rejuvenate, your next Revival, Rally, or Deliverance is instant. In addition, when taking direct damage the cooldown on Force Barrier is reduced by 3 seconds and the cooldown on Rescue is reduced by 2 seconds. This effect can occur once every 5 seconds."
+                            data-abbr="TND"
+                            style="background-image: url('img/icons/secondchance.png')"></div>
+                        <div class="ability-slot"
+                            data-id="3429041759584256"
+                            data-level="43"
+                            data-name="Force Empowerment"
+                            data-type="Active"
+                            data-desc="Increases mastery, endurance, and presence for you and your Operation group members within 40 meters by 10%. Lasts X seconds. Those affected by Force Empowerment become Drained and cannot regain Force Empowerment for 5 minutes."
+                            data-abbr="FE"
+                            style="background-image: url('img/icons/uti_imp_rep_power_raid_buff.png')"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Force Shelter"
+                            data-type="Passive"
+                            data-desc="Increases the duration of Rejuvenate by 6 seconds. In addition, Rejuvenate grants protection to its target for 45 seconds. Protected targets have their armor rating increased by 10%. 1 second after refreshing your Rejuvenate on a target, the target will be healed plus any healing that remained from the previous Rejuvenate. Reduces the base force cost of Rejuvenate by 10."
+                            data-abbr="FSH"
+                            style="background-image: url('img/icons/mediumarmors.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 39 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">39</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="4528394473570304"
+                            data-level="39"
+                            data-name="Rejuvenating Aura"
+                            data-type="Passive"
+                            data-desc="Healing Trance spreads your Rejuvenate up to 4 allies within 8 meters."
+                            data-abbr="RA"
+                            style="background-image: url('img/icons/salvation.png')"></div>
+                        <div class="ability-slot"
+                            data-id="4529584179511296"
+                            data-level="39"
+                            data-name="Potent Resolve"
+                            data-type="Passive"
+                            data-desc="Mental Alacrity increases the healing done of Healing Trance by 3%."
+                            data-abbr="PR"
+                            style="background-image: url('img/icons/mentalacuity.png')"></div>
+                        <div class="ability-slot"
+                            data-id="4528050876186624"
+                            data-level="39"
+                            data-name="Resurging Power"
+                            data-type="Passive"
+                            data-desc="Healing Trance builds stacks of Resurging Power, each stack increases the healing done by Benevolence, Keeper of Peace, or Deliverance by 5% per stack. Stacks up to 3 times."
+                            data-abbr="RP"
+                            style="background-image: url('img/icons/sorcsage_corrupted_defense_rep.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 35 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">35</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot empty"></div>
+                        <div class="ability-slot passive"
+                            data-name="Healing Trance"
+                            data-type="Active"
+                            data-desc="Heals a friendly target for X health and consumes 60 Force over the channel duration. In addition, Healing Trance channels and ticks 10% faster."
+                            data-abbr="HT"
+                            style="background-image: url('img/icons/rejuvinate.png')"></div>
+                        <div class="ability-slot empty"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Mend Wounds"
+                            data-type="Passive"
+                            data-desc="Restoration now removes negative physical effects and heals the target for X. Increases Force critical chance and damage reduction by 3%."
+                            data-abbr="MeW"
+                            style="background-image: url('img/icons/casting.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 27 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">27</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="3429037464616960"
+                            data-level="27"
+                            data-name="Cloud Mind"
+                            data-type="Active"
+                            data-desc="Clouds the minds of your enemies, instantly lowering your threat by a moderate amount. Activating Cloud Mind grants Blockout, which increases damage reduction by 25% for 6 seconds."
+                            data-abbr="CM"
+                            style="background-image: url('img/icons/cloudmind.png')"></div>
+                        <div class="ability-slot"
+                            data-id="3598967845683200"
+                            data-level="27"
+                            data-name="Benevolent Haste"
+                            data-type="Passive"
+                            data-desc="Benevolence increases the movement speed of the target by 50% for X. This effect cannot occur more than once every 12 seconds."
+                            data-abbr="BH"
+                            style="background-image: url('img/icons/sage_uti_benevolent_haste.png')"></div>
+                        <div class="ability-slot"
+                            data-id="4528033696317440"
+                            data-level="27"
+                            data-name="Bastion of Light"
+                            data-type="Passive"
+                            data-desc="Benevolence has a 50% chance to cause your Rejuvenate to tick twice."
+                            data-abbr="BoL"
+                            style="background-image: url('img/icons/darkGift.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 23 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">23</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="4528020811415552"
+                            data-level="23"
+                            data-name="Keeper of Peace"
+                            data-type="Active"
+                            data-desc="Heals up to two friendly target for X health. Replaces Deliverance."
+                            data-abbr="KoP"
+                            style="background-image: url('img/icons/sorcsage_rally.png')"></div>
+                        <div class="ability-slot"
+                            data-id="4527999336579072"
+                            data-level="23"
+                            data-name="Sustained Aura"
+                            data-type="Passive"
+                            data-desc="Deliverance applies Sustained Aura, which heals the target for X over 12 seconds."
+                            data-abbr="SA"
+                            style="background-image: url('img/icons/abl_sm_sc_bedside_manner.png')"></div>
+                        <div class="ability-slot"
+                            data-id="4528025106382848"
+                            data-level="23"
+                            data-name="Hastening Call"
+                            data-type="Passive"
+                            data-desc="After casting Deliverance you are granted haste, making your next Deliverance instant. This effect can occur once every 10 seconds."
+                            data-abbr="HC"
+                            style="background-image: url('img/icons/firstaid.png')"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Conveyance"
+                            data-type="Passive"
+                            data-desc="Your Rejuvenate grants Conveyance for up to 15 seconds, which increases the effect of your next healing ability: Benevolence: Critical chance increased by 60%. Deliverance or Keeper of Peace: Activation time reduced by 0.5 seconds. Healing Trance: Critical chance increased by 25%. Salvation: Activates instantly. Wandering Mend: Immediately wanders to and heals each target, without waiting for the target to take damage first."
+                            data-abbr="CNV"
+                            style="background-image: url('img/icons/jcjedischolar.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 15 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">15</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot passive"
+                            data-name="Force Armor"
+                            data-type="Active"
+                            data-desc="Surrounds the target in a Force shield that absorbs Z damage and lasts up to X seconds. The target becomes Force-imbalanced and cannot benefit from Force Armor again for Y seconds."
+                            data-abbr="FA"
+                            style="background-image: url('img/icons/forcearmor.png')"></div>
+                        <div class="ability-slot empty"></div>
+                        <div class="ability-slot passive"
+                            data-name="Deliverance"
+                            data-type="Active"
+                            data-desc="Heals a friendly target for X health."
+                            data-abbr="DEL"
+                            style="background-image: url('img/icons/benevolence.png')"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Foresight"
+                            data-type="Passive"
+                            data-desc="Reduces the pushback suffered while activating healing abilities by 75% and lowers the threat generated by healing abilities by 10%."
+                            data-abbr="FOR"
+                            style="background-image: url('img/icons/bhoutlaw.png')"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tooltip" id="tooltip"></div>
+
+    <script>
+        // Mirror abilities mapping (Imperial ID -> Republic ID)
+        const mirrorAbilities = {
+            // Level 73
+            "3424175561637888": "3413970719342592",  // Emersion <-> Egress
+            "16141004451322060603": "16140981675979069211",  // Corrupted Flesh <-> Mind Ward
+            "16141123573058461247": "16140948759470778127",  // Conspiring Force <-> Confound
+            // Level 68
+            "808334319943680": "3488187754217472",   // Whirlwind <-> Force Lift
+            "3200459305123840": "3200416355450880",  // Phase Walk <-> Phase Walk
+            "4251807169642496": "4274488891932672",  // Volt Rush <-> Telekinetic Blitz
+            // Level 64
+            "4075558891683840": "4075588956454912",  // Unnatural Vigor <-> Valorous Spirit
+            "3411325019488256": "3413992194179072",  // Surging Speed <-> Metaphysical Alacrity
+            "16140983913065095758": "16140912886682836054",  // Backlash <-> Kinetic Collapse
+            // Level 51
+            "3968412342550528": "3968609911046144",  // Lightning Barrier <-> Telekinetic Defense
+            "16140940047342947591": "16141071248076449355",  // Defiance <-> Resistance
+            "16141001262613509695": "16141108801368513138",  // Force Mobility <-> Force Mobility
+            // Level 43
+            "4484036051337216": "4530219834671104",  // Unhindered Resolve <-> Force Defense
+            "4484031756369920": "4530185474932736",  // Death's Embrace <-> There is no Death
+            "3415495432732672": "3429041759584256",  // Unlimited Power <-> Force Empowerment
+            // Level 39
+            "4484018871468032": "4528394473570304",  // Dark Resurgence <-> Rejuvenating Aura
+            "4484023166435328": "4529584179511296",  // Polarizing <-> Potent Resolve
+            "4484014576500736": "4528050876186624",  // Corrupted Bastion <-> Resurging Power
+            // Level 27
+            "3590133097955328": "3598967845683200",  // Dark Speed <-> Benevolent Haste
+            "808209765892096": "3429037464616960",   // Cloud Mind <-> Cloud Mind
+            "4484005986566144": "4528033696317440",  // Dark Power <-> Bastion of Light
+            // Level 23
+            "4483988806696960": "4527999336579072",  // Fueled Corruption <-> Sustained Aura
+            "4483984511729664": "4528020811415552",  // Rally <-> Keeper of Peace
+            "4483993101664256": "4528025106382848"   // Haste <-> Hastening Call
+        };
+
+        // Create reverse mapping
+        Object.keys(mirrorAbilities).forEach(key => {
+            mirrorAbilities[mirrorAbilities[key]] = key;
+        });
+
+        let selectedAbilities = {};
+        let secondaryAbilities = {};
+        const selectedAbilitiesContainer = document.getElementById('selected-abilities');
+        const tooltip = document.getElementById('tooltip');
+
+        function init() {
+            setupEventListeners();
+            loadFromURL();
+        }
+
+        function toggleSidebar() {
+            document.querySelector('.sidebar').classList.toggle('open');
+            document.querySelector('.sidebar-overlay').classList.toggle('active');
+        }
+
+        function changeCombatStyle(style) {
+            if (style !== 'corruption') {
+                window.location.href = style + '.html';
+            }
+        }
+
+        function setupEventListeners() {
+            document.addEventListener('click', (e) => {
+                const slot = e.target.closest('.ability-slot');
+                if (!slot || slot.classList.contains('passive') || slot.classList.contains('empty')) return;
+
+                const id = slot.dataset.id;
+                const level = slot.dataset.level;
+                const name = slot.dataset.name;
+
+                if (selectedAbilities[id]) {
+                    delete selectedAbilities[id];
+                    slot.classList.remove('selected');
+
+                    if (mirrorAbilities[id]) {
+                        const mirrorSlot = document.querySelector(`[data-id="${mirrorAbilities[id]}"]`);
+                        if (mirrorSlot) {
+                            mirrorSlot.classList.remove('selected');
+                            delete selectedAbilities[mirrorAbilities[id]];
+                        }
+                    }
+                } else {
+                    const side = slot.closest('.combat-style');
+                    const sameLevel = side.querySelectorAll(`[data-level="${level}"]`);
+                    sameLevel.forEach(s => {
+                        if (s.dataset.id && selectedAbilities[s.dataset.id]) {
+                            delete selectedAbilities[s.dataset.id];
+                            s.classList.remove('selected');
+
+                            if (mirrorAbilities[s.dataset.id]) {
+                                const mirrorSlot = document.querySelector(`[data-id="${mirrorAbilities[s.dataset.id]}"]`);
+                                if (mirrorSlot) {
+                                    mirrorSlot.classList.remove('selected');
+                                    delete selectedAbilities[mirrorAbilities[s.dataset.id]];
+                                }
+                            }
+                        }
+                    });
+
+                    selectedAbilities[id] = { name, level };
+                    slot.classList.add('selected');
+
+                    if (mirrorAbilities[id]) {
+                        const mirrorSlot = document.querySelector(`[data-id="${mirrorAbilities[id]}"]`);
+                        if (mirrorSlot) {
+                            mirrorSlot.classList.add('selected');
+                            selectedAbilities[mirrorAbilities[id]] = {
+                                name: mirrorSlot.dataset.name,
+                                level: mirrorSlot.dataset.level
+                            };
+                        }
+                    }
+                }
+
+                updateSelectedDisplay();
+            });
+
+            // Right-click for secondary selection
+            document.addEventListener('contextmenu', (e) => {
+                const slot = e.target.closest('.ability-slot');
+                if (!slot || slot.classList.contains('passive') || slot.classList.contains('empty')) return;
+
+                e.preventDefault();
+
+                const id = slot.dataset.id;
+                const level = slot.dataset.level;
+                const name = slot.dataset.name;
+
+                if (secondaryAbilities[id]) {
+                    delete secondaryAbilities[id];
+                    slot.classList.remove('secondary');
+
+                    if (mirrorAbilities[id]) {
+                        const mirrorSlot = document.querySelector(`[data-id="${mirrorAbilities[id]}"]`);
+                        if (mirrorSlot) {
+                            mirrorSlot.classList.remove('secondary');
+                            delete secondaryAbilities[mirrorAbilities[id]];
+                        }
+                    }
+                } else {
+                    secondaryAbilities[id] = { name, level };
+                    slot.classList.add('secondary');
+
+                    if (mirrorAbilities[id]) {
+                        const mirrorSlot = document.querySelector(`[data-id="${mirrorAbilities[id]}"]`);
+                        if (mirrorSlot) {
+                            mirrorSlot.classList.add('secondary');
+                            secondaryAbilities[mirrorAbilities[id]] = {
+                                name: mirrorSlot.dataset.name,
+                                level: mirrorSlot.dataset.level
+                            };
+                        }
+                    }
+                }
+
+                updateSelectedDisplay();
+            });
+
+            document.addEventListener('mouseover', (e) => {
+                const slot = e.target.closest('.ability-slot');
+                if (!slot || slot.classList.contains('empty')) return;
+
+                showTooltip(slot, e);
+
+                const id = slot.dataset.id;
+                if (id && mirrorAbilities[id]) {
+                    const mirrorSlot = document.querySelector(`[data-id="${mirrorAbilities[id]}"]`);
+                    if (mirrorSlot) {
+                        mirrorSlot.classList.add('mirror-highlight');
+                    }
+                }
+            });
+
+            document.addEventListener('mouseout', (e) => {
+                const slot = e.target.closest('.ability-slot');
+                if (!slot) return;
+
+                hideTooltip();
+                document.querySelectorAll('.mirror-highlight').forEach(el => {
+                    el.classList.remove('mirror-highlight');
+                });
+            });
+
+            document.addEventListener('mousemove', (e) => {
+                if (tooltip.style.display === 'block') {
+                    positionTooltip(e);
+                }
+            });
+
+            document.getElementById('reset-btn').addEventListener('click', () => {
+                selectedAbilities = {};
+                secondaryAbilities = {};
+                document.querySelectorAll('.ability-slot.selected').forEach(el => {
+                    el.classList.remove('selected');
+                });
+                document.querySelectorAll('.ability-slot.secondary').forEach(el => {
+                    el.classList.remove('secondary');
+                });
+                updateSelectedDisplay();
+                updateURL();
+            });
+
+            document.getElementById('copy-link-btn').addEventListener('click', () => {
+                const primaryIds = Object.keys(selectedAbilities).filter(id => {
+                    return document.querySelector(`#imperial-side [data-id="${id}"]`);
+                });
+                const secondaryIds = Object.keys(secondaryAbilities).filter(id => {
+                    return document.querySelector(`#imperial-side [data-id="${id}"]`);
+                });
+
+                let url = `${window.location.origin}${window.location.pathname}`;
+                const params = [];
+                if (primaryIds.length > 0) params.push(`build=${encodeURIComponent(primaryIds.join(','))}`);
+                if (secondaryIds.length > 0) params.push(`secondary=${encodeURIComponent(secondaryIds.join(','))}`);
+                if (params.length > 0) url += '?' + params.join('&');
+
+                navigator.clipboard.writeText(url).then(() => {
+                    alert('Build link copied to clipboard!');
+                });
+            });
+        }
+
+        function showTooltip(slot, e) {
+            const name = slot.dataset.name;
+            const type = slot.dataset.type;
+            const desc = slot.dataset.desc;
+
+            if (!name) return;
+
+            tooltip.innerHTML = `
+                <h3>${name}</h3>
+                <div class="type">${type || ''}</div>
+                <p>${desc || ''}</p>
+            `;
+            tooltip.style.display = 'block';
+            positionTooltip(e);
+        }
+
+        function positionTooltip(e) {
+            const tooltipRect = tooltip.getBoundingClientRect();
+            const padding = 15;
+
+            let x = e.clientX + padding;
+            let y = e.clientY + padding;
+
+            if (x + tooltipRect.width > window.innerWidth) {
+                x = e.clientX - tooltipRect.width - padding;
+            }
+
+            if (y + tooltipRect.height > window.innerHeight) {
+                y = e.clientY - tooltipRect.height - padding;
+            }
+
+            if (x < 0) x = padding;
+            if (y < 0) y = padding;
+
+            tooltip.style.left = x + 'px';
+            tooltip.style.top = y + 'px';
+        }
+
+        function hideTooltip() {
+            tooltip.style.display = 'none';
+        }
+
+        function updateDimmedAbilities() {
+            // Get all unique levels
+            const levels = new Set();
+            document.querySelectorAll('.ability-slot[data-level]').forEach(slot => {
+                if (!slot.classList.contains('passive') && !slot.classList.contains('empty')) {
+                    levels.add(slot.dataset.level);
+                }
+            });
+
+            levels.forEach(level => {
+                const slotsAtLevel = document.querySelectorAll(`.ability-slot[data-level="${level}"]:not(.passive):not(.empty)`);
+                const hasSelectionAtLevel = Array.from(slotsAtLevel).some(slot =>
+                    slot.classList.contains('selected') || slot.classList.contains('secondary')
+                );
+
+                slotsAtLevel.forEach(slot => {
+                    const isSelected = slot.classList.contains('selected') || slot.classList.contains('secondary');
+                    if (hasSelectionAtLevel && !isSelected) {
+                        slot.classList.add('dimmed');
+                    } else {
+                        slot.classList.remove('dimmed');
+                    }
+                });
+            });
+        }
+
+        function updateSelectedDisplay() {
+            const primaryAbilities = new Map();
+            const secondaryAbilitiesMap = new Map();
+
+            Object.entries(selectedAbilities).forEach(([id, data]) => {
+                const isImperial = document.querySelector(`#imperial-side [data-id="${id}"]`);
+                if (isImperial) {
+                    primaryAbilities.set(data.level + '-' + data.name, { ...data, isSecondary: false });
+                }
+            });
+
+            Object.entries(secondaryAbilities).forEach(([id, data]) => {
+                const isImperial = document.querySelector(`#imperial-side [data-id="${id}"]`);
+                if (isImperial) {
+                    const key = data.level + '-' + data.name;
+                    if (!primaryAbilities.has(key)) {
+                        secondaryAbilitiesMap.set(key, { ...data, isSecondary: true });
+                    }
+                }
+            });
+
+            const allAbilities = [...primaryAbilities.values(), ...secondaryAbilitiesMap.values()];
+
+            if (allAbilities.length === 0) {
+                selectedAbilitiesContainer.innerHTML = '<div class="no-selection">No abilities selected</div>';
+            } else {
+                const sorted = allAbilities.sort((a, b) => parseInt(b.level) - parseInt(a.level));
+                selectedAbilitiesContainer.innerHTML = sorted.map(data => `
+                    <div class="selected-item ${data.isSecondary ? 'secondary' : ''}">
+                        <span class="selected-item-name">${data.name}</span>
+                        <span class="selected-item-level">Lv ${data.level}</span>
+                    </div>
+                `).join('');
+            }
+
+            updateURL();
+            updateDimmedAbilities();
+        }
+
+        function updateURL() {
+            const primaryIds = Object.keys(selectedAbilities).filter(id => {
+                return document.querySelector(`#imperial-side [data-id="${id}"]`);
+            });
+            const secondaryIds = Object.keys(secondaryAbilities).filter(id => {
+                return document.querySelector(`#imperial-side [data-id="${id}"]`);
+            });
+
+            const params = [];
+            if (primaryIds.length > 0) params.push(`build=${encodeURIComponent(primaryIds.join(','))}`);
+            if (secondaryIds.length > 0) params.push(`secondary=${encodeURIComponent(secondaryIds.join(','))}`);
+
+            if (params.length > 0) {
+                const newUrl = `${window.location.pathname}?${params.join('&')}`;
+                window.history.replaceState({}, '', newUrl);
+            } else {
+                window.history.replaceState({}, '', window.location.pathname);
+            }
+        }
+
+        function loadFromURL() {
+            const params = new URLSearchParams(window.location.search);
+            const build = params.get('build');
+            const secondary = params.get('secondary');
+
+            if (build) {
+                const ids = build.split(',');
+                ids.forEach(id => {
+                    const slot = document.querySelector(`[data-id="${id}"]`);
+                    if (slot) {
+                        slot.classList.add('selected');
+                        selectedAbilities[id] = {
+                            name: slot.dataset.name,
+                            level: slot.dataset.level
+                        };
+
+                        if (mirrorAbilities[id]) {
+                            const mirrorSlot = document.querySelector(`[data-id="${mirrorAbilities[id]}"]`);
+                            if (mirrorSlot) {
+                                mirrorSlot.classList.add('selected');
+                                selectedAbilities[mirrorAbilities[id]] = {
+                                    name: mirrorSlot.dataset.name,
+                                    level: mirrorSlot.dataset.level
+                                };
+                            }
+                        }
+                    }
+                });
+            }
+
+            if (secondary) {
+                const ids = secondary.split(',');
+                ids.forEach(id => {
+                    const slot = document.querySelector(`[data-id="${id}"]`);
+                    if (slot) {
+                        slot.classList.add('secondary');
+                        secondaryAbilities[id] = {
+                            name: slot.dataset.name,
+                            level: slot.dataset.level
+                        };
+
+                        if (mirrorAbilities[id]) {
+                            const mirrorSlot = document.querySelector(`[data-id="${mirrorAbilities[id]}"]`);
+                            if (mirrorSlot) {
+                                mirrorSlot.classList.add('secondary');
+                                secondaryAbilities[mirrorAbilities[id]] = {
+                                    name: mirrorSlot.dataset.name,
+                                    level: mirrorSlot.dataset.level
+                                };
+                            }
+                        }
+                    }
+                });
+            }
+
+            updateSelectedDisplay();
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+
+    <footer class="site-footer">
+        <div class="footer-credit">
+            <span class="footer-credit-label">Created by</span>
+            <img src="the_mentor_logo.png" alt="The Mentor" class="footer-logo">
+        </div>
+        <a href="https://discord.gg/UQ4EzPFVDa" target="_blank" class="footer-discord">
+            <img src="discord.png" alt="Discord" class="footer-discord-icon">
+            Join Discord
+        </a>
+    </footer>
+</body>
+</html>

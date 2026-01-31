@@ -82,6 +82,13 @@
             min-height: 100vh;
             padding: 0;
             display: flex;
+            flex-direction: column;
+        }
+
+        /* Page Wrapper */
+        .page-wrapper {
+            display: flex;
+            flex: 1;
         }
 
         /* Sidebar */
@@ -356,59 +363,72 @@
             display: none;
         }
 
-        /* Creator Credit */
-        .creator-credit {
-            padding: 10px;
-            border-top: 2px solid #1a4a6a;
-            text-align: center;
-            flex-shrink: 0;
+        /* Footer */
+        .site-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(180deg, #0a1929 0%, #00050D 100%);
+            border-top: 1px solid #1a4a6a;
+            padding: 6px 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            z-index: 100;
         }
 
-        .creator-credit-label {
-            font-size: 9px;
-            color: #6AB6D2;
-            text-transform: uppercase;
-            margin-bottom: 6px;
-            opacity: 0.7;
-        }
-
-        .creator-logo {
-            width: 80px;
-            height: auto;
-            opacity: 0.8;
-            transition: opacity 0.2s, transform 0.2s;
-        }
-
-        .creator-logo:hover {
-            opacity: 1;
-            transform: scale(1.05);
-        }
-
-        .discord-link {
+        .footer-credit {
             display: flex;
             align-items: center;
-            justify-content: center;
-            gap: 8px;
-            margin-top: 10px;
-            padding: 8px 12px;
+            gap: 10px;
+        }
+
+        .footer-credit-label {
+            font-size: 9px;
+            color: #4a8aa8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-logo {
+            width: 40px;
+            height: auto;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+
+        .footer-logo:hover {
+            opacity: 1;
+        }
+
+        .footer-discord {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
             background: rgba(88, 101, 242, 0.2);
             border: 1px solid #5865F2;
-            border-radius: 6px;
+            border-radius: 4px;
             text-decoration: none;
             color: #96D6F1;
-            font-size: 12px;
+            font-size: 10px;
             transition: all 0.2s ease;
         }
 
-        .discord-link:hover {
+        .footer-discord:hover {
             background: rgba(88, 101, 242, 0.4);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(88, 101, 242, 0.3);
         }
 
-        .discord-icon {
-            width: 20px;
-            height: 20px;
+        .footer-discord-icon {
+            width: 14px;
+            height: 14px;
+        }
+
+        /* Old Creator Credit - hidden */
+        .creator-credit {
+            display: none;
         }
 
         /* Gear Build Section */
@@ -1159,7 +1179,7 @@
 
         .main-content-body {
             flex: 1;
-            padding: 20px;
+            padding: 20px 20px 50px 20px;
             overflow-y: auto;
         }
 
@@ -2170,7 +2190,7 @@
             }
 
             .main-content {
-                padding: 50px 10px 10px 10px;
+                padding: 50px 10px 50px 10px;
                 height: auto;
             }
 
@@ -2225,6 +2245,10 @@
             <a href="characters.html" class="nav-btn active">
                 <span class="nav-icon">&#128100;</span>
                 <span>Character Manager</span>
+            </a>
+            <a href="build-planner.html" class="nav-btn">
+                <span class="nav-icon">&#128203;</span>
+                <span>Build Planner</span>
             </a>
         </div>
 
@@ -3982,5 +4006,16 @@
             document.querySelector('.sidebar-overlay').classList.remove('active');
         }
     </script>
+
+    <footer class="site-footer">
+        <div class="footer-credit">
+            <span class="footer-credit-label">Created by</span>
+            <img src="the_mentor_logo.png" alt="The Mentor" class="footer-logo">
+        </div>
+        <a href="https://discord.gg/UQ4EzPFVDa" target="_blank" class="footer-discord">
+            <img src="discord.png" alt="Discord" class="footer-discord-icon">
+            Join Discord
+        </a>
+    </footer>
 </body>
 </html>

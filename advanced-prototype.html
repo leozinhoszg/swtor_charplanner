@@ -1,0 +1,1887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="saber.ico">
+    <title>SWTOR Build Planner - Advanced Prototype / Tactics</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #00050D;
+            color: #96D6F1;
+            min-height: 100vh;
+            padding: 0;
+            display: flex;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            min-width: 280px;
+            background: linear-gradient(180deg, #0a1929 0%, #00050D 100%);
+            border-right: 2px solid #1a4a6a;
+            height: 100vh;
+            overflow-y: auto;
+            position: sticky;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            padding: 15px;
+            border-bottom: 2px solid #1a4a6a;
+            text-align: center;
+        }
+
+        .sidebar-title {
+            color: #00bfff;
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        /* Navigation */
+        .nav-section {
+            padding: 10px 15px;
+            border-bottom: 2px solid #1a4a6a;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid #1a4a6a;
+            border-radius: 6px;
+            cursor: pointer;
+            color: #6AB6D2;
+            font-size: 13px;
+            transition: all 0.2s;
+            text-decoration: none;
+            margin-bottom: 8px;
+            width: 100%;
+        }
+
+        .nav-btn:last-child {
+            margin-bottom: 0;
+        }
+
+        .nav-btn:hover {
+            background: rgba(0, 191, 255, 0.1);
+            border-color: #00bfff;
+        }
+
+        .nav-btn.active {
+            background: rgba(0, 191, 255, 0.2);
+            border-color: #00bfff;
+            color: #00bfff;
+        }
+
+        .nav-icon {
+            font-size: 18px;
+        }
+
+        /* Combat Style Selector */
+        .style-selector-section {
+            padding: 15px;
+            border-bottom: 2px solid #1a4a6a;
+        }
+
+        .section-title {
+            font-size: 11px;
+            color: #6AB6D2;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .style-select {
+            width: 100%;
+            padding: 10px 12px;
+            background: #0a1929;
+            border: 2px solid #1a4a6a;
+            border-radius: 5px;
+            color: #96D6F1;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .style-select:focus {
+            outline: none;
+            border-color: #00bfff;
+        }
+
+        /* Build Summary */
+        .build-summary-section {
+            padding: 15px;
+            border-bottom: 2px solid #1a4a6a;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .selected-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .selected-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 10px;
+            background: rgba(0, 191, 255, 0.1);
+            border: 1px solid #1a4a6a;
+            border-radius: 4px;
+            font-size: 11px;
+        }
+
+        .selected-item.secondary {
+            background: rgba(255, 152, 0, 0.1);
+            border-color: #ff9800;
+        }
+
+        .selected-item.secondary .selected-item-level {
+            color: #ff9800;
+        }
+
+        .selected-item-name {
+            color: #96D6F1;
+        }
+
+        .selected-item-level {
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        .no-selection {
+            text-align: center;
+            padding: 20px;
+            color: #4a8aa8;
+            font-size: 12px;
+        }
+
+        /* Action Buttons */
+        .action-section {
+            padding: 15px;
+            border-bottom: 2px solid #1a4a6a;
+        }
+
+        .action-btn {
+            width: 100%;
+            padding: 12px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.2s;
+            margin-bottom: 8px;
+        }
+
+        .action-btn:last-child {
+            margin-bottom: 0;
+        }
+
+        .action-btn.primary {
+            background: linear-gradient(180deg, #1a5a8a 0%, #0a2a4a 100%);
+            border: 2px solid #00bfff;
+            color: #00bfff;
+        }
+
+        .action-btn.primary:hover {
+            background: linear-gradient(180deg, #2a6a9a 0%, #1a3a5a 100%);
+            box-shadow: 0 0 10px rgba(0, 191, 255, 0.4);
+        }
+
+        .action-btn.danger {
+            background: linear-gradient(180deg, #5a1a1a 0%, #2a0a0a 100%);
+            border: 2px solid #e74c3c;
+            color: #e74c3c;
+        }
+
+        .action-btn.danger:hover {
+            background: linear-gradient(180deg, #6a2a2a 0%, #3a1a1a 100%);
+            box-shadow: 0 0 10px rgba(231, 76, 60, 0.4);
+        }
+
+        /* Footer */
+        .site-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(180deg, #0a1929 0%, #00050D 100%);
+            border-top: 1px solid #1a4a6a;
+            padding: 6px 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            z-index: 100;
+        }
+
+        .footer-credit {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-credit-label {
+            font-size: 9px;
+            color: #4a8aa8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-logo {
+            width: 40px;
+            height: auto;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+
+        .footer-logo:hover {
+            opacity: 1;
+        }
+
+        .footer-discord {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            background: rgba(88, 101, 242, 0.2);
+            border: 1px solid #5865F2;
+            border-radius: 4px;
+            text-decoration: none;
+            color: #96D6F1;
+            font-size: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .footer-discord:hover {
+            background: rgba(88, 101, 242, 0.4);
+        }
+
+        .footer-discord-icon {
+            width: 14px;
+            height: 14px;
+        }
+
+        /* Old Creator Credit - hidden */
+        .creator-credit {
+            display: none;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 20px;
+            padding-bottom: 50px;
+            overflow-y: auto;
+            height: 100vh;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            color: #00bfff;
+            font-size: 24px;
+            font-weight: normal;
+            margin-bottom: 5px;
+        }
+
+        .page-subtitle {
+            color: #6AB6D2;
+            font-size: 14px;
+        }
+
+        /* Build Container */
+        .build-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        /* Combat Style Panel */
+        .combat-style {
+            background: linear-gradient(180deg, #0a1929 0%, #00050D 100%);
+            border: 2px solid #1a4a6a;
+            border-radius: 8px;
+            padding: 15px;
+            min-width: 380px;
+            max-width: 450px;
+        }
+
+        .combat-style.imperial {
+            border-left: 4px solid #e74c3c;
+        }
+
+        .combat-style.republic {
+            border-left: 4px solid #3498db;
+        }
+
+        .combat-style-header {
+            text-align: center;
+            font-size: 16px;
+            font-weight: bold;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+
+        .imperial .combat-style-header {
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.3), rgba(74, 0, 0, 0.5));
+            color: #ff6b6b;
+            border: 1px solid #8b0000;
+        }
+
+        .republic .combat-style-header {
+            background: linear-gradient(135deg, rgba(0, 0, 139, 0.3), rgba(0, 0, 74, 0.5));
+            color: #6bb5ff;
+            border: 1px solid #00008b;
+        }
+
+        .combat-style-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            padding: 8px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid #0a2a3a;
+            border-radius: 6px;
+        }
+
+        .combat-style-level {
+            width: 35px;
+            font-weight: bold;
+            font-size: 14px;
+            color: #ffd700;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .ability-slots {
+            display: flex;
+            gap: 8px;
+            width: 168px;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-left: 20px;
+        }
+
+        .ability-slot {
+            width: 46px;
+            height: 46px;
+            border: 2px solid #00bfff;
+            border-radius: 5px;
+            background: rgba(10, 25, 41, 0.8);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .ability-slot:hover {
+            border-color: #00ffff;
+            transform: scale(1.1);
+            z-index: 10;
+            box-shadow: 0 0 10px rgba(0, 191, 255, 0.4);
+        }
+
+        .ability-slot.empty {
+            border-color: transparent;
+            background: transparent;
+            cursor: default;
+        }
+
+        .ability-slot.empty:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        .ability-slot.passive {
+            border-color: #ffd700;
+            cursor: default;
+        }
+
+        .ability-slot.passive:hover {
+            transform: none;
+            border-color: #ffd700;
+            box-shadow: 0 0 8px rgba(255, 215, 0, 0.3);
+        }
+
+        .ability-slot.selected {
+            border-color: #4caf50;
+            box-shadow: 0 0 15px rgba(76, 175, 80, 0.6);
+        }
+
+        .ability-slot.secondary {
+            border-color: #ff9800;
+            box-shadow: 0 0 15px rgba(255, 152, 0, 0.6);
+        }
+
+        .ability-slot.selected.secondary {
+            border-color: #4caf50;
+            box-shadow: 0 0 15px rgba(76, 175, 80, 0.6), inset 0 0 8px rgba(255, 152, 0, 0.8);
+        }
+
+        .ability-slot.mirror-highlight {
+            border-color: #9c27b0;
+            box-shadow: 0 0 15px rgba(156, 39, 176, 0.6);
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 15px rgba(156, 39, 176, 0.6); }
+            50% { box-shadow: 0 0 25px rgba(156, 39, 176, 0.9); }
+        }
+
+        .ability-slot.dimmed {
+            opacity: 0.3;
+            filter: grayscale(80%);
+        }
+
+        .ability-slot.dimmed:hover {
+            opacity: 0.5;
+            filter: grayscale(50%);
+        }
+
+        .passive-column {
+            margin-left: auto;
+            padding-left: 15px;
+            border-left: 1px solid #1a4a6a;
+            flex-shrink: 0;
+        }
+
+        /* Placeholder text for abilities */
+        .ability-slot::after {
+            content: attr(data-abbr);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 8px;
+            color: #6AB6D2;
+            text-align: center;
+            width: 100%;
+            padding: 2px;
+        }
+
+        .ability-slot[style*="background-image"]::after {
+            content: none;
+        }
+
+        /* Tooltip */
+        .tooltip {
+            position: fixed;
+            background: linear-gradient(180deg, #0a1929 0%, #00050D 100%);
+            border: 2px solid #00bfff;
+            border-radius: 8px;
+            padding: 15px;
+            max-width: 350px;
+            z-index: 1000;
+            pointer-events: none;
+            display: none;
+        }
+
+        .tooltip h3 {
+            color: #00bfff;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .tooltip .type {
+            color: #ffd700;
+            font-size: 11px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .tooltip p {
+            font-size: 12px;
+            line-height: 1.5;
+            color: #96D6F1;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 900px) {
+            .sidebar {
+                position: fixed;
+                left: -300px;
+                top: 0;
+                height: 100vh;
+                z-index: 1000;
+                transition: left 0.3s ease;
+            }
+
+            .sidebar.open {
+                left: 0;
+            }
+
+            .main-content {
+                padding: 60px 10px 50px 10px;
+            }
+
+            .build-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .combat-style {
+                min-width: 100%;
+                max-width: 100%;
+            }
+
+            .ability-slots {
+                padding-left: 40px;
+            }
+
+            .ability-slot {
+                width: 40px;
+                height: 40px;
+            }
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            position: fixed;
+            top: 8px;
+            left: 8px;
+            z-index: 1001;
+            background: linear-gradient(180deg, #0a1929 0%, #00050D 100%);
+            border: 1px solid #1a4a6a;
+            border-radius: 5px;
+            padding: 8px 12px;
+            cursor: pointer;
+            color: #6AB6D2;
+            font-size: 18px;
+        }
+
+        .mobile-menu-btn:hover {
+            border-color: #00bfff;
+            color: #00bfff;
+        }
+
+        @media (max-width: 900px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 999;
+        }
+
+        .sidebar-overlay.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile Menu Button -->
+    <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-title">Build Planner</div>
+        </div>
+
+        <div class="nav-section">
+            <a href="index.html" class="nav-btn">
+                <span class="nav-icon">⚔️</span>
+                <span>Augment Calculator</span>
+            </a>
+            <a href="characters.html" class="nav-btn">
+                <span class="nav-icon">👥</span>
+                <span>Characters</span>
+            </a>
+            <a href="build-planner.html" class="nav-btn active">
+                <span class="nav-icon">📋</span>
+                <span>Build Planner</span>
+            </a>
+        </div>
+
+        <div class="style-selector-section">
+            <div class="section-title">Combat Style</div>
+            <select class="style-select" id="combat-style-select" onchange="changeCombatStyle(this.value)">
+                <option value="advanced-prototype" selected>Advanced Prototype / Tactics</option>
+                <option value="annihilation">Annihilation / Watchman</option>
+                <option value="arsenal">Arsenal / Gunnery</option>
+                <option value="bodyguard">Bodyguard / Combat Medic</option>
+                <option value="carnage">Carnage / Combat</option>
+                <option value="concealment">Concealment / Scrapper</option>
+                <option value="corruption">Corruption / Seer</option>
+            </select>
+        </div>
+
+        <div class="build-summary-section">
+            <div class="section-title">Selected Abilities</div>
+            <div class="selected-list" id="selected-abilities">
+                <div class="no-selection">No abilities selected</div>
+            </div>
+        </div>
+
+        <div class="action-section">
+            <button class="action-btn primary" id="copy-link-btn">
+                Copy Build Link
+            </button>
+            <button class="action-btn danger" id="reset-btn">
+                Reset Build
+            </button>
+        </div>
+
+        <div class="creator-credit">
+            <div class="creator-credit-label">Created by</div>
+            <img src="the_mentor_logo.png" alt="The Mentor" class="creator-logo">
+            <a href="https://discord.gg/UQ4EzPFVDa" target="_blank" class="discord-link">
+                <img src="discord.png" alt="Discord" class="discord-icon">
+                Join Discord
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="page-header">
+            <h1>Combat Style Build Planner</h1>
+            <p class="page-subtitle">Select abilities to create your build - mirror abilities are highlighted</p>
+        </div>
+
+        <div class="build-container">
+            <!-- Imperial Side -->
+            <div class="combat-style imperial" id="imperial-side">
+                <div class="combat-style-header">ADVANCED PROTOTYPE</div>
+
+                <!-- Level 78 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">78</div>
+                    <div class="ability-slots"></div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Prototype Weapon Systems"
+                            data-type="Passive"
+                            data-desc="Increases the critical strike damage bonus of Rocket Punch, Rail Shot, Magnetic Blast, Retractable Blade, Thermal Detonator, and Energy Burst by 15%. Additionally, when Thermal Detonator damages a target, the target will become Susceptible, increasing the damage it takes from tech attacks by 5% for 45 seconds."
+                            data-abbr="PWS"
+                            style="background-image: url('img/icons/armament2.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 73 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">73</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="16141060644175832946"
+                            data-level="73"
+                            data-name="Enhanced Paralytics"
+                            data-type="Passive"
+                            data-desc="Increases the stun durations of Electro Dart by 1 second and Carbonize by 0.5 seconds."
+                            data-abbr="EP"
+                            style="background-image: url('img/icons/abl_bh_pt_enhanced_paralytics.png')"></div>
+                        <div class="ability-slot"
+                            data-id="16141076067997312295"
+                            data-level="73"
+                            data-name="Sonic Rebounder"
+                            data-type="Passive"
+                            data-desc="Sonic Missile protects all friendly targets in its area of impact, excluding you, granting Sonic Rebounder, which reflects the next direct, single-target attack back at the attacker."
+                            data-abbr="SR"
+                            style="background-image: url('img/icons/abl_bh_pt_sonic_rebounder.png')"></div>
+                        <div class="ability-slot"
+                            data-id="16141102898495301074"
+                            data-level="73"
+                            data-name="Efficient Suit"
+                            data-type="Passive"
+                            data-desc="Allows Kolto Overload to be activated while stunned and causes Kolto Overload to purge most stun effects when activated. In addition, increases the range of Grapple and Shoulder Cannon by 10 meters and eliminates the heat generated by Electro Dart and Carbonize."
+                            data-abbr="ES"
+                            style="background-image: url('img/icons/abl_bh_pt_efficent_suit.png')"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Power Loaders"
+                            data-type="Passive"
+                            data-desc="Increases the damage dealt by Shoulder Cannon by 15%, and immediately loads 3 additional missiles. Additionally, this increases the critical hit chance of Rocket Punch and Thermal Detonator by 5%. Increases ranged and tech critical chance by 2% and reduces the cooldown of Vent Heat by 30 seconds."
+                            data-abbr="PL"
+                            style="background-image: url('img/icons/powerloaders.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 68 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">68</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="3391422141038592"
+                            data-level="68"
+                            data-name="Shield Cannon"
+                            data-type="Passive"
+                            data-desc="Damaging a target with your Shoulder Cannon missiles heals you for 3% of your total health."
+                            data-abbr="SC"
+                            style="background-image: url('img/icons/cannonheal.png')"></div>
+                        <div class="ability-slot"
+                            data-id="4516080802332672"
+                            data-level="68"
+                            data-name="Hydraulic Overrides"
+                            data-type="Active"
+                            data-desc="Grants 4 seconds of immunity from movement-impairing effects, knockdowns and physics and increases movement speed by 75%."
+                            data-abbr="HO"
+                            style="background-image: url('img/icons/deflection.png')"></div>
+                        <div class="ability-slot"
+                            data-id="814214130171904"
+                            data-level="68"
+                            data-name="Electro Dart"
+                            data-type="Active"
+                            data-desc="Fires an electro dart, dealing energy damage and stunning the target for 4 seconds."
+                            data-abbr="ED"
+                            style="background-image: url('img/icons/taserjolt.png')"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Prototype Particle Accelerator"
+                            data-type="Passive"
+                            data-desc="Rocket Punch, Magnetic Blast, Shatter Slug, and Flame Sweep finish the cooldown on Rail Shot and make the next Rail Shot generate no heat. This effect cannot occur more than once every 6 seconds."
+                            data-abbr="PPA"
+                            style="background-image: url('img/icons/terminate.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 64 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">64</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="3391057068818432"
+                            data-level="64"
+                            data-name="Reflective Armor"
+                            data-type="Passive"
+                            data-desc="When Close and Personal is triggered, it will also deal elemental damage to the attacker if the attacker is within 10 meters."
+                            data-abbr="RA"
+                            style="background-image: url('img/icons/abl_bhtr_ptvg_reflective_armor.png')"></div>
+                        <div class="ability-slot"
+                            data-id="4150918387859456"
+                            data-level="64"
+                            data-name="Hitman"
+                            data-type="Passive"
+                            data-desc="Reduces the cooldown of Quell by 2 seconds. Additionally, all area effect damage is reduced by 60% for 15 seconds after Sonic Missile is activated."
+                            data-abbr="HM"
+                            style="background-image: url('img/icons/pistolwhip.png')"></div>
+                        <div class="ability-slot"
+                            data-id="3390885270126592"
+                            data-level="64"
+                            data-name="Suppressive Tools"
+                            data-type="Passive"
+                            data-desc="Magnetic Blast, Flame Burst, and Flame Sweep reduce the movement speed of affected targets by 25% for 3 seconds. Additionally, Neural Dart slows the target by 50% for 6 seconds."
+                            data-abbr="ST"
+                            style="background-image: url('img/icons/creepingterror.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 60 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">60</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot empty"></div>
+                        <div class="ability-slot passive"
+                            data-name="Magnetic Blast"
+                            data-type="Active"
+                            data-desc="Fires a blast of electromagnetized energy at the target, dealing energy damage. Replaces Flame Burst."
+                            data-abbr="MB"
+                            style="background-image: url('img/icons/abl_bh_pt_magnetic_blast.png')"></div>
+                        <div class="ability-slot empty"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Energy Rebounder"
+                            data-type="Passive"
+                            data-desc="When you take damage, the active cooldown of Energy Shield is reduced by 3 seconds. This effect cannot occur more than once every 1.5 seconds."
+                            data-abbr="ER"
+                            style="background-image: url('img/icons/absorbtionfield.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 51 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">51</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="3391379191365632"
+                            data-level="51"
+                            data-name="Pyro Shield"
+                            data-type="Passive"
+                            data-desc="When activated, your Energy Shield ignites in a blaze, scorching attackers for elemental damage when they deal direct damage to you."
+                            data-abbr="PS"
+                            style="background-image: url('img/icons/armormelt.png')"></div>
+                        <div class="ability-slot"
+                            data-id="3390992644308992"
+                            data-level="51"
+                            data-name="Gyroscopic Alignment Jets"
+                            data-type="Passive"
+                            data-desc="You vent 20 heat when stunned, immobilized, knocked down or otherwise incapacitated. Additionally, your next tech ability deals 10% more damage or healing."
+                            data-abbr="GAJ"
+                            style="background-image: url('img/icons/determination.png')"></div>
+                        <div class="ability-slot"
+                            data-id="16141124047565029868"
+                            data-level="51"
+                            data-name="Iron Will"
+                            data-type="Passive"
+                            data-desc="Reduces the cooldown of Determination by 30 seconds and the cooldown of Vent Heat by 15 seconds."
+                            data-abbr="IW"
+                            style="background-image: url('img/icons/abl_bhtr_ptvg_iron_will.png')"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Prototype Missile Silos"
+                            data-type="Passive"
+                            data-desc="Reduces the cooldown of Deadly Onslaught by 5 seconds. In addition, Shatter Slug deals 25% more damage."
+                            data-abbr="PMS"
+                            style="background-image: url('img/icons/abl_bh_pt_prototype_missilesilos.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 47 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">47</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot empty"></div>
+                        <div class="ability-slot passive"
+                            data-name="Thermal Detonator"
+                            data-type="Active"
+                            data-desc="Hurls a thermal detonator that adheres to the target and detonates after several seconds, exploding for kinetic damage."
+                            data-abbr="TD"
+                            style="background-image: url('img/icons/thermaldetonator.png')"></div>
+                        <div class="ability-slot empty"></div>
+                    </div>
+                </div>
+
+                <!-- Level 43 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">43</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="4498432781713408"
+                            data-level="43"
+                            data-name="Advanced Yield"
+                            data-type="Passive"
+                            data-desc="Increases the range of Flame Burst, Magnetic Blast, Shatter Slug, Deadly Onslaught, Energy Burst, and Rail Shot to 15 meters."
+                            data-abbr="AY"
+                            style="background-image: url('img/icons/abl_bh_pt_override_pressure_limiters.png')"></div>
+                        <div class="ability-slot"
+                            data-id="4498488616288256"
+                            data-level="43"
+                            data-name="Advanced Shielding"
+                            data-type="Passive"
+                            data-desc="When activating Energy Shield you gain Advanced Shielding, making your next Kolto Overload heal up to 45% health or your next Power Yield last for 15 seconds."
+                            data-abbr="AS"
+                            style="background-image: url('img/icons/adv_shielding_imp.png')"></div>
+                        <div class="ability-slot"
+                            data-id="2025029835423744"
+                            data-level="43"
+                            data-name="Advanced Terminator Droid"
+                            data-type="Active"
+                            data-desc="Fires off a Terminator Droid to scan the area, revealing stealthed opponents and immobilizing them for 3 seconds."
+                            data-abbr="ATD"
+                            style="background-image: url('img/icons/probedroid.png')"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Prototype Rail"
+                            data-type="Passive"
+                            data-desc="Rail Shot may be fired at targets that are not incapacitated or suffering from periodic damage. Rail Shot ignores 30% of the target's armor."
+                            data-abbr="PR"
+                            style="background-image: url('img/icons/shrapround.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 39 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">39</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="4490667480842240"
+                            data-level="39"
+                            data-name="Power Burst"
+                            data-type="Passive"
+                            data-desc="Energy Burst grants you Power Burst, increasing the damage of Flame Burst or Thermal Detonator by 4% per Energy Lode."
+                            data-abbr="PB"
+                            style="background-image: url('img/icons/abl_bh_pt_mutilating_shards.png')"></div>
+                        <div class="ability-slot"
+                            data-id="4490714725482496"
+                            data-level="39"
+                            data-name="Heat Zone"
+                            data-type="Passive"
+                            data-desc="When Energy Burst deals damage to a target, it hits up to 3 additional targets with Energy Burst's initial damage within 5 meters."
+                            data-abbr="HZ"
+                            style="background-image: url('img/icons/snipe_pass_field_command.png')"></div>
+                        <div class="ability-slot"
+                            data-id="4490504272084992"
+                            data-level="39"
+                            data-name="Lingering Heat"
+                            data-type="Passive"
+                            data-desc="Energy Burst applies an additional burn dealing elemental damage over 12 seconds."
+                            data-abbr="LH"
+                            style="background-image: url('img/icons/pt_pass_energy_burn.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 35 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">35</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot empty"></div>
+                        <div class="ability-slot passive"
+                            data-name="Energy Burst"
+                            data-type="Active"
+                            data-desc="Unleashes your High Energy Gas Cylinder's stored energy to decimate the target, dealing energy damage."
+                            data-abbr="EB"
+                            style="background-image: url('img/icons/abl_si_as_demolish.png')"></div>
+                        <div class="ability-slot empty"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Prototype Armor"
+                            data-type="Passive"
+                            data-desc="Taking critical damage grants Prototype Armor, increasing damage reduction by 2% for 20 seconds. Stacks up to 3 times."
+                            data-abbr="PA"
+                            style="background-image: url('img/icons/tenacity.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 27 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">27</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="4509509502369792"
+                            data-level="27"
+                            data-name="Manhunter"
+                            data-type="Passive"
+                            data-desc="Grapple gets two charges and finishes the cooldown of Rocket Punch."
+                            data-abbr="MH"
+                            style="background-image: url('img/icons/frenzy.png')"></div>
+                        <div class="ability-slot"
+                            data-id="814257079844864"
+                            data-level="27"
+                            data-name="Jet Charge"
+                            data-type="Active"
+                            data-desc="Jet to a distant target, dealing kinetic damage, interrupting the target's current action and immobilizing the target for 3 seconds."
+                            data-abbr="JC"
+                            style="background-image: url('img/icons/jetcharge.png')"></div>
+                        <div class="ability-slot"
+                            data-id="3959534645149696"
+                            data-level="27"
+                            data-name="Reel and Rattle"
+                            data-type="Passive"
+                            data-desc="Grapple deals tech damage to pulled targets and grants Reel and Rattle, causing your next Rocket Punch to deal 20% additional damage and stun."
+                            data-abbr="RR"
+                            style="background-image: url('img/icons/abl_bh_pt_reel_and_rattle.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 23 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">23</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="4491483524628480"
+                            data-level="23"
+                            data-name="Retracted Refresh"
+                            data-type="Passive"
+                            data-desc="When the bleed effect from Retractable Blade is refreshed, you deal additional damage to 4 targets within 5 meters."
+                            data-abbr="RRf"
+                            style="background-image: url('img/icons/retractableblade.png')"></div>
+                        <div class="ability-slot"
+                            data-id="4491234416525312"
+                            data-level="23"
+                            data-name="Jugular"
+                            data-type="Passive"
+                            data-desc="When the bleed effect from Retractable Blade is refreshed, the target takes bonus kinetic damage."
+                            data-abbr="JG"
+                            style="background-image: url('img/icons/hiltstrike.png')"></div>
+                        <div class="ability-slot"
+                            data-id="4491311725936640"
+                            data-level="23"
+                            data-name="Easy Prey"
+                            data-type="Passive"
+                            data-desc="When Retractable Blade ticks, you gain a stack of Easy Prey. Each stack increases the damage done by your next initial hit with Retractable Blade by 25%."
+                            data-abbr="EP"
+                            style="background-image: url('img/icons/easy_prey_imp.png')"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Blood Tracker"
+                            data-type="Passive"
+                            data-desc="Increases the damage you deal to bleeding targets by 3% and further increases all energy and kinetic damage dealt by 2%."
+                            data-abbr="BT"
+                            style="background-image: url('img/icons/swwarhardenednoble.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 15 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">15</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot passive"
+                            data-name="Power Yield"
+                            data-type="Active"
+                            data-desc="Applies 5 stacks of Power Yield to you, each stack increases your armor by 40% and your damage done by 2% for 10 seconds."
+                            data-abbr="PY"
+                            style="background-image: url('img/icons/Orange_Energy_6_0.png')"></div>
+                        <div class="ability-slot empty"></div>
+                        <div class="ability-slot passive"
+                            data-name="Retractable Blade"
+                            data-type="Active"
+                            data-desc="Plunges a retractable blade into the target that deals kinetic damage and causes the target to bleed for internal damage."
+                            data-abbr="RB"
+                            style="background-image: url('img/icons/retractableblade.png')"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="High Energy Gas Cylinder"
+                            data-type="Passive"
+                            data-desc="Loads your blaster with a high-energy gas cylinder. While active, all energy and kinetic damage dealt is increased by 5%."
+                            data-abbr="HEGC"
+                            style="background-image: url('img/icons/armorpiercingclip.png')"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Republic Side -->
+            <div class="combat-style republic" id="republic-side">
+                <div class="combat-style-header">TACTICS</div>
+
+                <!-- Level 78 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">78</div>
+                    <div class="ability-slots"></div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Havoc Training"
+                            data-type="Passive"
+                            data-desc="Increases the critical strike damage bonus of Stockstrike, High Impact Bolt, Tactical Surge, Gut, Assault Plastique, and Cell Burst by 15%."
+                            data-abbr="HT"
+                            style="background-image: url('img/icons/trooper.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 73 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">73</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="16140904794743649699"
+                            data-level="73"
+                            data-name="Paralytic Augs"
+                            data-type="Passive"
+                            data-desc="Increases the stun durations of Cryo Grenade by 1 second and Neural Surge by 0.5 seconds."
+                            data-abbr="PA"
+                            style="background-image: url('img/icons/abl_tr_vg_paralytic_augs.png')"></div>
+                        <div class="ability-slot"
+                            data-id="16140999679435970053"
+                            data-level="73"
+                            data-name="Efficient Tools"
+                            data-type="Passive"
+                            data-desc="Allows Adrenaline Rush to be activated while stunned and causes Adrenaline Rush to purge most stun effects when activated."
+                            data-abbr="ET"
+                            style="background-image: url('img/icons/abl_tr_vg_efficent_tools.png')"></div>
+                        <div class="ability-slot"
+                            data-id="16141125045737468620"
+                            data-level="73"
+                            data-name="Sonic Rebounder"
+                            data-type="Passive"
+                            data-desc="Sonic Round protects all friendly targets in its area of impact, excluding you, granting Sonic Rebounder, which reflects the next direct, single-target attack."
+                            data-abbr="SR"
+                            style="background-image: url('img/icons/abl_tr_vg_sonic_rebounder.png')"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Charged Loaders"
+                            data-type="Passive"
+                            data-desc="Increases the damage dealt by Shoulder Cannon by 15%, and immediately loads 3 additional missiles. Increases critical hit chance of Stockstrike and Assault Plastique by 5%."
+                            data-abbr="CL"
+                            style="background-image: url('img/icons/powerloaders.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 68 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">68</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="3393419300831232"
+                            data-level="68"
+                            data-name="Guard Cannon"
+                            data-type="Passive"
+                            data-desc="Damaging a target with your Shoulder Cannon missiles heals you for 3% of your total health."
+                            data-abbr="GC"
+                            style="background-image: url('img/icons/cannonheal.png')"></div>
+                        <div class="ability-slot"
+                            data-id="958439131971584"
+                            data-level="68"
+                            data-name="Cryo Grenade"
+                            data-type="Active"
+                            data-desc="Hurls a cryo grenade that freezes the target, dealing energy damage and stunning it for 4 seconds."
+                            data-abbr="CG"
+                            style="background-image: url('img/icons/cryobanGrenade.png')"></div>
+                        <div class="ability-slot"
+                            data-id="4559408432414720"
+                            data-level="68"
+                            data-name="Hold the Line"
+                            data-type="Active"
+                            data-desc="Grants 4 seconds of immunity from all movement-impairing effects, knockdowns and physics and increases movement speed by 75%."
+                            data-abbr="HTL"
+                            style="background-image: url('img/icons/trepublicelite.png')"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Tactical Accelerator"
+                            data-type="Passive"
+                            data-desc="Stockstrike, Tactical Surge, Flak Shell, Ion Pulse, and Explosive Surge finish the cooldown on High Impact Bolt."
+                            data-abbr="TA"
+                            style="background-image: url('img/icons/terminate.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 64 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">64</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="3393367761223680"
+                            data-level="64"
+                            data-name="Reflective Armor"
+                            data-type="Passive"
+                            data-desc="When Into the Fray is triggered, it will also deal elemental damage to the attacker if the attacker is within 10 meters."
+                            data-abbr="RA"
+                            style="background-image: url('img/icons/abl_bhtr_ptvg_reflective_armor.png')"></div>
+                        <div class="ability-slot"
+                            data-id="4150922682826752"
+                            data-level="64"
+                            data-name="Frontline Defense"
+                            data-type="Passive"
+                            data-desc="Reduces the cooldown of Riot Strike by 2 seconds. Additionally, damage taken from area effects is reduced by 30%."
+                            data-abbr="FD"
+                            style="background-image: url('img/icons/battlefrenzy.png')"></div>
+                        <div class="ability-slot"
+                            data-id="3414073798557696"
+                            data-level="64"
+                            data-name="Entangling Tools"
+                            data-type="Passive"
+                            data-desc="Tactical Surge, Ion Pulse, and Explosive Surge reduce the movement speed of affected targets by 25% for 3 seconds."
+                            data-abbr="ET"
+                            style="background-image: url('img/icons/movementslowed.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 60 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">60</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot empty"></div>
+                        <div class="ability-slot passive"
+                            data-name="Tactical Surge"
+                            data-type="Active"
+                            data-desc="Fires a concentrated surge of energy at an enemy target, dealing energy damage. Replaces Ion Pulse."
+                            data-abbr="TS"
+                            style="background-image: url('img/icons/abl_tr_vg_tactical_surge.png')"></div>
+                        <div class="ability-slot empty"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Reflexive Shield"
+                            data-type="Passive"
+                            data-desc="When you take damage, the active cooldown of Reactive Shield is reduced by 3 seconds."
+                            data-abbr="RS"
+                            style="background-image: url('img/icons/absorbtionfield.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 51 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">51</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="3393406415929344"
+                            data-level="51"
+                            data-name="Electro Shield"
+                            data-type="Passive"
+                            data-desc="When activated, your Reactive Shield charges with electricity, zapping attackers for elemental damage."
+                            data-abbr="ES"
+                            style="background-image: url('img/icons/portablecover.png')"></div>
+                        <div class="ability-slot"
+                            data-id="3393363466256384"
+                            data-level="51"
+                            data-name="Parallactic Combat Stims"
+                            data-type="Passive"
+                            data-desc="You recharge 20 energy cells when stunned, immobilized, knocked down or otherwise incapacitated."
+                            data-abbr="PCS"
+                            style="background-image: url('img/icons/stimulants.png')"></div>
+                        <div class="ability-slot"
+                            data-id="16141005335053298153"
+                            data-level="51"
+                            data-name="Iron Will"
+                            data-type="Passive"
+                            data-desc="Reduces the cooldown of Tenacity by 30 seconds and the cooldown of Recharge Cells by 15 seconds."
+                            data-abbr="IW"
+                            style="background-image: url('img/icons/abl_bhtr_ptvg_iron_will.png')"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Grenadiership"
+                            data-type="Passive"
+                            data-desc="Reduces the cooldown of Artillery Blitz by 5 seconds. In addition, Flak Shell deals 25% more damage."
+                            data-abbr="GR"
+                            style="background-image: url('img/icons/abl_tr_vg_grenadiership.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 47 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">47</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot empty"></div>
+                        <div class="ability-slot passive"
+                            data-name="Assault Plastique"
+                            data-type="Active"
+                            data-desc="Throws a moldable plastic explosive that sticks to the target and detonates after several seconds, exploding for kinetic damage."
+                            data-abbr="AP"
+                            style="background-image: url('img/icons/security.png')"></div>
+                        <div class="ability-slot empty"></div>
+                    </div>
+                </div>
+
+                <!-- Level 43 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">43</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="4543770456489984"
+                            data-level="43"
+                            data-name="Advanced Infantry Tactics"
+                            data-type="Passive"
+                            data-desc="Increases the range of Ion Pulse, Tactical Surge, Flak Shell, Artillery Blitz, Cell Burst, and High Impact Bolt to 15 meters."
+                            data-abbr="AIT"
+                            style="background-image: url('img/icons/abl_tr_va_override_energy_constraints.png')"></div>
+                        <div class="ability-slot"
+                            data-id="4543697442045952"
+                            data-level="43"
+                            data-name="War Machine"
+                            data-type="Passive"
+                            data-desc="When activating Reactive Shield you gain War Machine, making your next Adrenaline Rush heal up to 45% health."
+                            data-abbr="WM"
+                            style="background-image: url('img/icons/adv_shielding_rep.png')"></div>
+                        <div class="ability-slot"
+                            data-id="801359293054976"
+                            data-level="43"
+                            data-name="Suppression Droid"
+                            data-type="Active"
+                            data-desc="Fires off a Suppression Droid to scan the area, revealing stealthed opponents and immobilizing them for 3 seconds."
+                            data-abbr="SD"
+                            style="background-image: url('img/icons/probedroid.png')"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="High Friction Bolts"
+                            data-type="Passive"
+                            data-desc="High Impact Bolt may be fired at targets that are not incapacitated or suffering from periodic damage. Ignores 30% of armor."
+                            data-abbr="HFB"
+                            style="background-image: url('img/icons/shrapround.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 39 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">39</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="4543529938321408"
+                            data-level="39"
+                            data-name="High Yield Explosives"
+                            data-type="Passive"
+                            data-desc="Cell Burst grants you High Yield Explosives, increasing the damage of Ion Pulse or Assault Plastique by 4% per Energy Lode."
+                            data-abbr="HYE"
+                            style="background-image: url('img/icons/democharge.png')"></div>
+                        <div class="ability-slot"
+                            data-id="4543495578583040"
+                            data-level="39"
+                            data-name="Superheated Cells"
+                            data-type="Passive"
+                            data-desc="Cell Burst applies an additional burn dealing elemental damage over 12 seconds."
+                            data-abbr="SC"
+                            style="background-image: url('img/icons/van_pass_cell_burn.png')"></div>
+                        <div class="ability-slot"
+                            data-id="4543633017536512"
+                            data-level="39"
+                            data-name="Kill Zone"
+                            data-type="Passive"
+                            data-desc="When Cell Burst deals damage to a target, it hits up to 3 additional targets with Cell Burst's initial damage within 5 meters."
+                            data-abbr="KZ"
+                            style="background-image: url('img/icons/snipe_pass_field_command.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 35 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">35</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot empty"></div>
+                        <div class="ability-slot passive"
+                            data-name="Cell Burst"
+                            data-type="Active"
+                            data-desc="Unleashes your High Energy Cell's stored energy to decimate the target, dealing energy damage."
+                            data-abbr="CB"
+                            style="background-image: url('img/icons/abl_si_as_demolish.png')"></div>
+                        <div class="ability-slot empty"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Tactical Armor"
+                            data-type="Passive"
+                            data-desc="Taking critical damage grants Tactical Armor, increasing damage reduction by 2% for 20 seconds. Stacks up to 3 times."
+                            data-abbr="TA"
+                            style="background-image: url('img/icons/assaultcannonshockabsorberb.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 27 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">27</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="3647535335866368"
+                            data-level="27"
+                            data-name="Storm"
+                            data-type="Active"
+                            data-desc="Storm a distant target, dealing kinetic damage, interrupting the target's current action and immobilizing the target for 3 seconds."
+                            data-abbr="ST"
+                            style="background-image: url('img/icons/chargedplating.png')"></div>
+                        <div class="ability-slot"
+                            data-id="4022649189564416"
+                            data-level="27"
+                            data-name="Pull and Pummel"
+                            data-type="Passive"
+                            data-desc="Harpoon deals tech damage to pulled targets and grants Pull and Pummel, causing your next Stockstrike to deal 20% additional damage and stun."
+                            data-abbr="PP"
+                            style="background-image: url('img/icons/abl_tr_va_pull_and_pummel.png')"></div>
+                        <div class="ability-slot"
+                            data-id="4543800521261056"
+                            data-level="27"
+                            data-name="Reserved Cables"
+                            data-type="Passive"
+                            data-desc="Harpoon gets two charges and finishes the cooldown of Stockstrike."
+                            data-abbr="RC"
+                            style="background-image: url('img/icons/frenzy.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 23 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">23</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="4543684557144064"
+                            data-level="23"
+                            data-name="Tactical Knife"
+                            data-type="Passive"
+                            data-desc="When Gut ticks, you gain a stack of Tactical Draw. Each stack increases the damage done by your next initial hit with Gut by 25%."
+                            data-abbr="TK"
+                            style="background-image: url('img/icons/easy_prey_rep.png')"></div>
+                        <div class="ability-slot"
+                            data-id="4543688852111360"
+                            data-level="23"
+                            data-name="Serrated Blade"
+                            data-type="Passive"
+                            data-desc="When the bleed effect from Gut is refreshed, the target takes bonus kinetic damage."
+                            data-abbr="SB"
+                            style="background-image: url('img/icons/trickblades.png')"></div>
+                        <div class="ability-slot"
+                            data-id="4543693147078656"
+                            data-level="23"
+                            data-name="Ricochet Rounds"
+                            data-type="Passive"
+                            data-desc="When the bleed effect from Gut is refreshed, you deal additional damage to 4 targets within 5 meters."
+                            data-abbr="RR"
+                            style="background-image: url('img/icons/abl_tr_co_blazing_barrel.png')"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Triumph"
+                            data-type="Passive"
+                            data-desc="Increases the damage you deal to bleeding targets by 3% and further increases all energy and kinetic damage dealt by 2%."
+                            data-abbr="TR"
+                            style="background-image: url('img/icons/recklessness.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 15 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">15</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot passive"
+                            data-name="Balmorran Advanced Weaponry"
+                            data-type="Active"
+                            data-desc="Applies 5 stacks of Power Yield to you, each stack increases your armor by 40% and your damage done by 2% for 10 seconds."
+                            data-abbr="BAW"
+                            style="background-image: url('img/icons/armament2.png')"></div>
+                        <div class="ability-slot empty"></div>
+                        <div class="ability-slot passive"
+                            data-name="Gut"
+                            data-type="Active"
+                            data-desc="Guts the target with a knuckle-plate vibroblade, dealing kinetic damage and causing the target to bleed for internal damage."
+                            data-abbr="GT"
+                            style="background-image: url('img/icons/retractableblade.png')"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="High Energy Cell"
+                            data-type="Passive"
+                            data-desc="Loads your rifle with a high-energy powercell. While active, all energy and kinetic damage dealt is increased by 5%."
+                            data-abbr="HEC"
+                            style="background-image: url('img/icons/armorpiercingclip.png')"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tooltip" id="tooltip"></div>
+
+    <script>
+        // Mirror abilities mapping
+        const mirrorAbilities = {
+            "16141060644175832946": "16140904794743649699",
+            "16141076067997312295": "16141125045737468620",
+            "16141102898495301074": "16140999679435970053",
+            "3391422141038592": "3393419300831232",
+            "4516080802332672": "4559408432414720",
+            "814214130171904": "958439131971584",
+            "3391057068818432": "3393367761223680",
+            "4150918387859456": "4150922682826752",
+            "3390885270126592": "3414073798557696",
+            "3391379191365632": "3393406415929344",
+            "3390992644308992": "3393363466256384",
+            "16141124047565029868": "16141005335053298153",
+            "4498432781713408": "4543770456489984",
+            "4498488616288256": "4543697442045952",
+            "2025029835423744": "801359293054976",
+            "4490667480842240": "4543529938321408",
+            "4490714725482496": "4543633017536512",
+            "4490504272084992": "4543495578583040",
+            "4509509502369792": "4543800521261056",
+            "814257079844864": "3647535335866368",
+            "3959534645149696": "4022649189564416",
+            "4491483524628480": "4543693147078656",
+            "4491234416525312": "4543688852111360",
+            "4491311725936640": "4543684557144064"
+        };
+
+        // Create reverse mapping
+        Object.keys(mirrorAbilities).forEach(key => {
+            mirrorAbilities[mirrorAbilities[key]] = key;
+        });
+
+        let selectedAbilities = {};
+        let secondaryAbilities = {};
+        const selectedAbilitiesContainer = document.getElementById('selected-abilities');
+        const tooltip = document.getElementById('tooltip');
+
+        function init() {
+            setupEventListeners();
+            loadFromURL();
+        }
+
+        function toggleSidebar() {
+            document.querySelector('.sidebar').classList.toggle('open');
+            document.querySelector('.sidebar-overlay').classList.toggle('active');
+        }
+
+        function changeCombatStyle(style) {
+            if (style !== 'advanced-prototype') {
+                window.location.href = style + '.html';
+            }
+        }
+
+        function setupEventListeners() {
+            document.addEventListener('click', (e) => {
+                const slot = e.target.closest('.ability-slot');
+                if (!slot || slot.classList.contains('passive') || slot.classList.contains('empty')) return;
+
+                const id = slot.dataset.id;
+                const level = slot.dataset.level;
+                const name = slot.dataset.name;
+
+                if (selectedAbilities[id]) {
+                    delete selectedAbilities[id];
+                    slot.classList.remove('selected');
+
+                    if (mirrorAbilities[id]) {
+                        const mirrorSlot = document.querySelector(`[data-id="${mirrorAbilities[id]}"]`);
+                        if (mirrorSlot) {
+                            mirrorSlot.classList.remove('selected');
+                            delete selectedAbilities[mirrorAbilities[id]];
+                        }
+                    }
+                } else {
+                    const side = slot.closest('.combat-style');
+                    const sameLevel = side.querySelectorAll(`[data-level="${level}"]`);
+                    sameLevel.forEach(s => {
+                        if (s.dataset.id && selectedAbilities[s.dataset.id]) {
+                            delete selectedAbilities[s.dataset.id];
+                            s.classList.remove('selected');
+
+                            if (mirrorAbilities[s.dataset.id]) {
+                                const mirrorSlot = document.querySelector(`[data-id="${mirrorAbilities[s.dataset.id]}"]`);
+                                if (mirrorSlot) {
+                                    mirrorSlot.classList.remove('selected');
+                                    delete selectedAbilities[mirrorAbilities[s.dataset.id]];
+                                }
+                            }
+                        }
+                    });
+
+                    selectedAbilities[id] = { name, level };
+                    slot.classList.add('selected');
+
+                    if (mirrorAbilities[id]) {
+                        const mirrorSlot = document.querySelector(`[data-id="${mirrorAbilities[id]}"]`);
+                        if (mirrorSlot) {
+                            mirrorSlot.classList.add('selected');
+                            selectedAbilities[mirrorAbilities[id]] = {
+                                name: mirrorSlot.dataset.name,
+                                level: mirrorSlot.dataset.level
+                            };
+                        }
+                    }
+                }
+
+                updateSelectedDisplay();
+            });
+
+            // Right-click for secondary selection
+            document.addEventListener('contextmenu', (e) => {
+                const slot = e.target.closest('.ability-slot');
+                if (!slot || slot.classList.contains('passive') || slot.classList.contains('empty')) return;
+
+                e.preventDefault();
+
+                const id = slot.dataset.id;
+                const level = slot.dataset.level;
+                const name = slot.dataset.name;
+
+                if (secondaryAbilities[id]) {
+                    delete secondaryAbilities[id];
+                    slot.classList.remove('secondary');
+
+                    if (mirrorAbilities[id]) {
+                        const mirrorSlot = document.querySelector(`[data-id="${mirrorAbilities[id]}"]`);
+                        if (mirrorSlot) {
+                            mirrorSlot.classList.remove('secondary');
+                            delete secondaryAbilities[mirrorAbilities[id]];
+                        }
+                    }
+                } else {
+                    secondaryAbilities[id] = { name, level };
+                    slot.classList.add('secondary');
+
+                    if (mirrorAbilities[id]) {
+                        const mirrorSlot = document.querySelector(`[data-id="${mirrorAbilities[id]}"]`);
+                        if (mirrorSlot) {
+                            mirrorSlot.classList.add('secondary');
+                            secondaryAbilities[mirrorAbilities[id]] = {
+                                name: mirrorSlot.dataset.name,
+                                level: mirrorSlot.dataset.level
+                            };
+                        }
+                    }
+                }
+
+                updateSelectedDisplay();
+            });
+
+            document.addEventListener('mouseover', (e) => {
+                const slot = e.target.closest('.ability-slot');
+                if (!slot || slot.classList.contains('empty')) return;
+
+                showTooltip(slot, e);
+
+                const id = slot.dataset.id;
+                if (id && mirrorAbilities[id]) {
+                    const mirrorSlot = document.querySelector(`[data-id="${mirrorAbilities[id]}"]`);
+                    if (mirrorSlot) {
+                        mirrorSlot.classList.add('mirror-highlight');
+                    }
+                }
+            });
+
+            document.addEventListener('mouseout', (e) => {
+                const slot = e.target.closest('.ability-slot');
+                if (!slot) return;
+
+                hideTooltip();
+                document.querySelectorAll('.mirror-highlight').forEach(el => {
+                    el.classList.remove('mirror-highlight');
+                });
+            });
+
+            document.addEventListener('mousemove', (e) => {
+                if (tooltip.style.display === 'block') {
+                    positionTooltip(e);
+                }
+            });
+
+            document.getElementById('reset-btn').addEventListener('click', () => {
+                selectedAbilities = {};
+                secondaryAbilities = {};
+                document.querySelectorAll('.ability-slot.selected').forEach(el => {
+                    el.classList.remove('selected');
+                });
+                document.querySelectorAll('.ability-slot.secondary').forEach(el => {
+                    el.classList.remove('secondary');
+                });
+                updateSelectedDisplay();
+                updateURL();
+            });
+
+            document.getElementById('copy-link-btn').addEventListener('click', () => {
+                const primaryIds = Object.keys(selectedAbilities).filter(id => {
+                    return document.querySelector(`#imperial-side [data-id="${id}"]`);
+                });
+                const secondaryIds = Object.keys(secondaryAbilities).filter(id => {
+                    return document.querySelector(`#imperial-side [data-id="${id}"]`);
+                });
+
+                let url = `${window.location.origin}${window.location.pathname}`;
+                const params = [];
+                if (primaryIds.length > 0) params.push(`build=${encodeURIComponent(primaryIds.join(','))}`);
+                if (secondaryIds.length > 0) params.push(`secondary=${encodeURIComponent(secondaryIds.join(','))}`);
+                if (params.length > 0) url += '?' + params.join('&');
+
+                navigator.clipboard.writeText(url).then(() => {
+                    alert('Build link copied to clipboard!');
+                });
+            });
+        }
+
+        function showTooltip(slot, e) {
+            const name = slot.dataset.name;
+            const type = slot.dataset.type;
+            const desc = slot.dataset.desc;
+
+            if (!name) return;
+
+            tooltip.innerHTML = `
+                <h3>${name}</h3>
+                <div class="type">${type || ''}</div>
+                <p>${desc || ''}</p>
+            `;
+            tooltip.style.display = 'block';
+            positionTooltip(e);
+        }
+
+        function positionTooltip(e) {
+            const tooltipRect = tooltip.getBoundingClientRect();
+            const padding = 15;
+
+            let x = e.clientX + padding;
+            let y = e.clientY + padding;
+
+            if (x + tooltipRect.width > window.innerWidth) {
+                x = e.clientX - tooltipRect.width - padding;
+            }
+
+            if (y + tooltipRect.height > window.innerHeight) {
+                y = e.clientY - tooltipRect.height - padding;
+            }
+
+            if (x < 0) x = padding;
+            if (y < 0) y = padding;
+
+            tooltip.style.left = x + 'px';
+            tooltip.style.top = y + 'px';
+        }
+
+        function hideTooltip() {
+            tooltip.style.display = 'none';
+        }
+
+        function updateDimmedAbilities() {
+            // Get all unique levels
+            const levels = new Set();
+            document.querySelectorAll('.ability-slot[data-level]').forEach(slot => {
+                if (!slot.classList.contains('passive') && !slot.classList.contains('empty')) {
+                    levels.add(slot.dataset.level);
+                }
+            });
+
+            levels.forEach(level => {
+                const slotsAtLevel = document.querySelectorAll(`.ability-slot[data-level="${level}"]:not(.passive):not(.empty)`);
+                const hasSelectionAtLevel = Array.from(slotsAtLevel).some(slot =>
+                    slot.classList.contains('selected') || slot.classList.contains('secondary')
+                );
+
+                slotsAtLevel.forEach(slot => {
+                    const isSelected = slot.classList.contains('selected') || slot.classList.contains('secondary');
+                    if (hasSelectionAtLevel && !isSelected) {
+                        slot.classList.add('dimmed');
+                    } else {
+                        slot.classList.remove('dimmed');
+                    }
+                });
+            });
+        }
+
+        function updateSelectedDisplay() {
+            const primaryAbilities = new Map();
+            const secondaryAbilitiesMap = new Map();
+
+            Object.entries(selectedAbilities).forEach(([id, data]) => {
+                const isImperial = document.querySelector(`#imperial-side [data-id="${id}"]`);
+                if (isImperial) {
+                    primaryAbilities.set(data.level + '-' + data.name, { ...data, isSecondary: false });
+                }
+            });
+
+            Object.entries(secondaryAbilities).forEach(([id, data]) => {
+                const isImperial = document.querySelector(`#imperial-side [data-id="${id}"]`);
+                if (isImperial) {
+                    const key = data.level + '-' + data.name;
+                    if (!primaryAbilities.has(key)) {
+                        secondaryAbilitiesMap.set(key, { ...data, isSecondary: true });
+                    }
+                }
+            });
+
+            const allAbilities = [...primaryAbilities.values(), ...secondaryAbilitiesMap.values()];
+
+            if (allAbilities.length === 0) {
+                selectedAbilitiesContainer.innerHTML = '<div class="no-selection">No abilities selected</div>';
+            } else {
+                const sorted = allAbilities.sort((a, b) => parseInt(b.level) - parseInt(a.level));
+                selectedAbilitiesContainer.innerHTML = sorted.map(data => `
+                    <div class="selected-item ${data.isSecondary ? 'secondary' : ''}">
+                        <span class="selected-item-name">${data.name}</span>
+                        <span class="selected-item-level">Lv ${data.level}</span>
+                    </div>
+                `).join('');
+            }
+
+            updateURL();
+            updateDimmedAbilities();
+        }
+
+        function updateURL() {
+            const primaryIds = Object.keys(selectedAbilities).filter(id => {
+                return document.querySelector(`#imperial-side [data-id="${id}"]`);
+            });
+            const secondaryIds = Object.keys(secondaryAbilities).filter(id => {
+                return document.querySelector(`#imperial-side [data-id="${id}"]`);
+            });
+
+            const params = [];
+            if (primaryIds.length > 0) params.push(`build=${encodeURIComponent(primaryIds.join(','))}`);
+            if (secondaryIds.length > 0) params.push(`secondary=${encodeURIComponent(secondaryIds.join(','))}`);
+
+            if (params.length > 0) {
+                const newUrl = `${window.location.pathname}?${params.join('&')}`;
+                window.history.replaceState({}, '', newUrl);
+            } else {
+                window.history.replaceState({}, '', window.location.pathname);
+            }
+        }
+
+        function loadFromURL() {
+            const params = new URLSearchParams(window.location.search);
+            const build = params.get('build');
+            const secondary = params.get('secondary');
+
+            if (build) {
+                const ids = build.split(',');
+                ids.forEach(id => {
+                    const slot = document.querySelector(`[data-id="${id}"]`);
+                    if (slot) {
+                        slot.classList.add('selected');
+                        selectedAbilities[id] = {
+                            name: slot.dataset.name,
+                            level: slot.dataset.level
+                        };
+
+                        if (mirrorAbilities[id]) {
+                            const mirrorSlot = document.querySelector(`[data-id="${mirrorAbilities[id]}"]`);
+                            if (mirrorSlot) {
+                                mirrorSlot.classList.add('selected');
+                                selectedAbilities[mirrorAbilities[id]] = {
+                                    name: mirrorSlot.dataset.name,
+                                    level: mirrorSlot.dataset.level
+                                };
+                            }
+                        }
+                    }
+                });
+            }
+
+            if (secondary) {
+                const ids = secondary.split(',');
+                ids.forEach(id => {
+                    const slot = document.querySelector(`[data-id="${id}"]`);
+                    if (slot) {
+                        slot.classList.add('secondary');
+                        secondaryAbilities[id] = {
+                            name: slot.dataset.name,
+                            level: slot.dataset.level
+                        };
+
+                        if (mirrorAbilities[id]) {
+                            const mirrorSlot = document.querySelector(`[data-id="${mirrorAbilities[id]}"]`);
+                            if (mirrorSlot) {
+                                mirrorSlot.classList.add('secondary');
+                                secondaryAbilities[mirrorAbilities[id]] = {
+                                    name: mirrorSlot.dataset.name,
+                                    level: mirrorSlot.dataset.level
+                                };
+                            }
+                        }
+                    }
+                });
+            }
+
+            updateSelectedDisplay();
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-credit">
+            <span class="footer-credit-label">Created by</span>
+            <img src="the_mentor_logo.png" alt="The Mentor" class="footer-logo">
+        </div>
+        <a href="https://discord.gg/UQ4EzPFVDa" target="_blank" class="footer-discord">
+            <img src="discord.png" alt="Discord" class="footer-discord-icon">
+            Join Discord
+        </a>
+    </footer>
+</body>
+</html>

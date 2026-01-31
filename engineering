@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="google-site-verification" content="J-x6_veFjgoAKPdI8HUvoUjsMP6PeRx_Bctlz0Po0hU" />
+        <meta name="description" content="Combat Log Viewer and Analyzer for Star Wars: The Old Republic" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Parsely.io" />
+                <meta id="open-graph-title" property="og:title" content="Parsely - Combat Styles - Engineering / Saboteur" />
+        <meta id="open-graph-description" property="og:description" content="Combat Log Viewer and Analyzer for Star Wars: The Old Republic" />
+        <meta id="open-graph-image" property="og:image" content="https://parsely.io/img/icons/blizz_dark.png" />
+                <meta id="open-graph-image-width" property="og:image:width" content="50" />
+        <meta id="open-graph-image-height" property="og:image:height" content="50" />
+        <title>Parsely - Combat Styles - Engineering / Saboteur</title>
+        <link rel="stylesheet" href="/css/light.css?v=1.18">
+        <link href="//cdnjs.cloudflare.com/ajax/libs/x-editable/1.5.0/bootstrap3-editable/css/bootstrap-editable.css" rel="stylesheet"/>
+        <link rel="stylesheet" href="/css/parser.css?v=1.50">
+        <link rel="stylesheet" href="/css/form.css">
+        <link rel="stylesheet" href="/css/fa-font.css">
+        <script src="https://www.gstatic.com/charts/loader.js"></script>
+        <script>
+            google.charts.load('current', {language: '', packages: ['corechart', 'timeline', 'line']});
+        </script>
+    </head>
+    <body class="light" data-language="en">
+        <div class="navbar navbar-default navbar-fixed-top">
+            <div class="container">
+                <div class="navbar-header">
+                    <a class="navbar-brand" href="/">Parsely</a>
+                </div>
+                <div class="nav-header collapse">
+                    <span class="dropdown-toggle fa fa-bars" data-toggle="collapse" data-target="#menu-toggle"></span>
+                    <div class="menu-toggle collapse" id="menu-toggle">
+                        <ul class="nav navbar-nav">
+                            <li class="leaderboard-dropdown">
+                                <a class="btn btn-secondary dropdown-toggle" href="#" role="button" id="leaderboard-dropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Leaderboards
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="leaderboard-dropdown">
+                                    <a href="/parser/leaderboard">DPS Parse Leaderboard</a>
+                                    <a href="/parser/guilds">Guild Leaderboard</a>
+                                    <a href="/parser/operations">Operations Leaderboard</a>
+                                    <a href="/parser/challenges">Challenges Leaderboard</a>
+                                    <a href="/parser/history">History</a>
+                                                                    </div>
+                            </li>
+                            <li class="leaderboard-list"><a href="/parser/leaderboard">DPS Parse Leaderboard</a></li>
+                            <li class="leaderboard-list"><a href="/parser/guilds">Guild Leaderboard</a></li>
+                            <li class="leaderboard-list"><a href="/parser/operations">Operations Leaderboard</a></li>
+                            <li class="leaderboard-list"><a href="/parser/challenges">Challenges Leaderboard</a></li>
+                            <li class="leaderboard-list"><a href="/parser/history">History</a></li>
+                                                        <li class="leaderboard-list"><a href="/parser/stats">Parse Statistics</a></li>
+                            <li class="leaderboard-list"><a href="/parser/operation-stats">Operations Statistics</a></li>
+                            <li class="leaderboard-list"><a href="/parser/challenge-stats">Challenges Statistics</a></li>
+                            <li class="leaderboard-list"><a href="/parser/abilities">Abilities</a></li>
+                            <li class="leaderboard-list"><a href="/parser/combat-styles">Combat Styles</a></li>
+                            <li class="leaderboard-list"><a href="/data/damaging-abilities">Damaging Abilities</a></li>
+                            <li class="leaderboard-list"><a href="/parser/reference">Ability Search</a></li>
+                            <li class="stats-dropdown">
+                                <a class="btn btn-secondary dropdown-toggle" href="#" role="button" id="stats-dropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Stats
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="stats-dropdown">
+                                    <a href="/parser/stats">Parse Statistics</a>
+                                    <a href="/parser/operation-stats">Operations Statistics</a>
+                                    <a href="/parser/challenge-stats">Challenges Statistics</a>
+                                </div>
+                            </li>
+                            <li class="abilities-dropdown">
+                                <a class="btn btn-secondary dropdown-toggle" href="#" role="button" id="abilities-dropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Abilities
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="abilities-dropdown">
+                                    <a href="/parser/abilities">Abilities</a>
+                                    <a href="/parser/combat-styles">Combat Styles</a>
+                                    <a href="/data/damaging-abilities">Damaging Abilities</a>
+                                    <a href="/parser/reference">Search</a>
+                                </div>
+                            </li>
+                            <li><a href="/calculator">Calculator</a></li>
+                            <li class="nav-search-btn"><a href="/parser/search">Search</a></li>
+                                                        <li><a href="https://legends.parsely.io" target="_new">Legends</a></li>
+                            <li><a href="https://pazaak.parsely.io" target="_new">Pazaak</a></li>
+                        </ul>
+                                                <ul class="nav navbar-nav navbar-right">
+                            <li class="nav-register-btn"><a href="/register">Register</a></li>
+                            <li class="nav-login-btn"><a href="/login">Login</a></li>
+                                                        <a class="btn btn-default btn-theme" id="change-theme" title="Dark Mode"><i class="far fa-moon"></i></a>
+                                                    </ul>
+                       <form class="navbar-form hidden login-form" role="search" method="post" action="/login">
+                            <div class="form-group">
+                                <input type="text" class="form-control" name="username" placeholder="Username">
+                            </div>
+                            <div class="form-group">
+                                <input type="password" class="form-control" name="password" placeholder="Password">
+                            </div>
+                            <button type="submit" class="btn btn-default">Login</button>
+                        </form>
+                                                <form class="navbar-form hidden search-form" role="search" method="post" action="/parser/search">
+                            <div class="form-group">
+                                <input type="text" class="form-control search-field" name="search" placeholder="Player Name">
+                            </div>
+                            <button type="submit" class="btn btn-default search-btn">Search</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+                        <div class="container register combat-style-container">
+    <div class="row center">
+        <div class="col-lg-12 col-sm-12 col-12">
+            <form method="get" action="/parser/abilities" class="form-inline" id="combat-style-form">
+                <div class="form-group">
+                    <select name="class" class="form-control" id="combat-style">
+                        <option value="advanced-prototype">Advanced Prototype / Tactics</option>
+                        <option value="annihilation">Annihilation / Watchman</option>
+                        <option value="arsenal">Arsenal / Gunnery</option>
+                        <option value="bodyguard">Bodyguard / Combat Medic</option>
+                        <option value="carnage">Carnage / Combat</option>
+                        <option value="concealment">Concealment / Scrapper</option>
+                        <option value="corruption">Corruption / Seer</option>
+                        <option value="darkness">Darkness / Kinetic Combat</option>
+                        <option value="deception">Deception / Infiltration</option>
+                        <option selected value="engineering">Engineering / Saboteur</option>
+                        <option value="fury">Fury / Concentration</option>
+                        <option value="hatred">Hatred / Serenity</option>
+                        <option value="immortal">Immortal / Defense</option>
+                        <option value="innovative-ordnance">Innovative Ordnance / Assault Specialist</option>
+                        <option value="lethality">Lethality / Ruffian</option>
+                        <option value="lightning">Lightning / Telekinetics</option>
+                        <option value="madness">Madness / Balance</option>
+                        <option value="marksmanship">Marksmanship / Sharpshooter</option>
+                        <option value="medicine">Medicine / Sawbones</option>
+                        <option value="pyrotech">Pyrotech / Plasmatech</option>
+                        <option value="rage">Rage / Focus</option>
+                        <option value="shield-tech">Shield Tech / Shield Specialist</option>
+                        <option value="vengeance">Vengeance / Vigilance</option>
+                        <option value="virulence">Virulence / Dirty Fighting</option>
+                    </select>
+                </div>               
+                <div class="form-group">
+                    <button id="update-combat-style" class="btn btn-default">Show</button>
+                </div>
+                <div class="form-group">
+                    <button type="button" class="btn btn-default" id="combat-style-button"><span class="glyphicon glyphicon-link" aria-hidden="true"></span></button>&nbsp;
+                    <span class="language" data-lang="de">DE</span>&nbsp;<span class="language active" data-lang="en">EN</span>&nbsp;<span class="language" data-lang="fr">FR</span>                </div>
+            </form>
+                        <div class="combat-style imperial">
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">78</div>
+                                                    <div class="combat-style-name">
+                                ENGINEERING                            </div>
+                                                                        <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Electrified Conduit</strong><br>Passive<p>When EMP Discharge damages a target, Electrified Conduit deals X additional energy damage per stack of Electrified Railgun on the target. Additionally, EMP Discharge harms up to 7 other enemy targets within 5 meters if the primary target is affected by your Electrified Railgun.</p>" style='background-image: url("/img/icons/abl_ag_sn_conductive_conduit.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">73</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141043206727960883" data-level="73" data-html="true" title="<strong>Augmented Shields</strong><br>Passive<p>Increases the amount of damage absorbed by Shield Probe by 30%. In addition, when taking damage while Entrench is active the cooldown on Meticulous Preparation is reduced by 2 seconds. This effect can only occur once every 3 seconds.</p>" style='background-image: url("/img/icons/poweredshieldprobe.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141045164743388417" data-level="73" data-html="true" title="<strong>Calculated Pursuit</strong><br>Passive<p>You gain 4 charges of Calculated Pursuit upon exiting cover, which allow Snipe and Lethal Shot to be activated while moving. This effect lasts for 15 seconds or until all 4 charges are consumed, but reentering cover removes the effect prematurely. Calculated Pursuit cannot be gained more than once every 20 seconds.</p>" style='background-image: url("/img/icons/swwarhardenednoble.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141109956018357833" data-level="73" data-html="true" title="<strong>Seek Cover</strong><br>Passive<p>When Entrench ends or you leave cover while Entrench is active, you gain Seek Cover, which increases your movement speed by 50% and grants immunity to movement impairing effects. Lasts 6 seconds.</p>" style='background-image: url("/img/icons/hustle.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Energy Overrides</strong><br>Passive<p>After activating EMP Discharge, the next Fragmentation Grenade costs no energy.</p>" style='background-image: url("/img/icons/ionclip.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">68</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3908961405239296" data-level="68" data-html="true" title="<strong>Maim</strong><p>Hurl a vibroknife with debilitating precision, dealing Y energy damage and stunning the target for X seconds. When the effect wears off the target's movement speed is slowed by 75% for 3 seconds.</p>" style='background-image: url("/img/icons/abl_ag_sn_maim.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4311283876757504" data-level="68" data-html="true" title="<strong>Hololocate</strong><p>Activating this ability marks your current location for 10 minutes. When this ability is activated again, if you are within 60 meters of the marked location, you instantly return to the marked location. Hololocate goes on cooldown for 120 seconds when used to return to the marked location.</p>" style='background-image: url("/img/icons/energycollectormodule.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="2305791847563264" data-level="68" data-html="true" title="<strong>Ballistic Shield</strong><p>Deploys a ballistic shield that spans 10 meters around you, reducing the damage taken by all allies that remain inside by 20%. Lasts X seconds.</p>" style='background-image: url("/img/icons/ballisticshield.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Scatter Bombs</strong><br>Passive<p>Reduces the energy cost of Fragmentation Grenade by 5. In addition, when rolling with Covered Escape, you drop 5 Scatter Bombs in a trail behind you. These bombs explode soon after, dealing X kinetic damage and immobilizing any nearby targets for Y seconds.</p>" style='background-image: url("/img/icons/scatterbombs.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">64</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3394883884679168" data-level="64" data-html="true" title="<strong>Vital Regulators</strong><br>Passive<p>While in cover, you heal for 3% of your total health every 2 seconds.</p>" style='background-image: url("/img/icons/rapidscan.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16140937839825709402" data-level="64" data-html="true" title="<strong>Ruthless Efficiency</strong><br>Passive<p>Increases the damage dealt by Suppressive Fire by 25%.</p>" style='background-image: url("/img/icons/abl_ag_sn_imp_efficiency.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141137256899023541" data-level="64" data-html="true" title="<strong>Over-prepared</strong><br>Passive<p>Reduces the cooldown of Meticulous Preparation by 45 seconds and increases your damage reduction by 15% for 15 seconds after activating Meticulous Preparation.</p>" style='background-image: url("/img/icons/snipe_uti_overprepared.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">60</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>EMP Discharge</strong><p>Deals X energy damage to the enemy affected by your Interrogation Probe and stuns the enemy for 2 seconds if it is also affected by your Plasma Probe.</p>" style='background-image: url("/img/icons/abl_ag_sn_EMPDischarge.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Sector Ranger</strong><br>Passive<p>Reduces the activation time of Orbital Strike by 1 second and its cooldown by 15 seconds. In addition, Plasma Probe overwhelms the targets it damages for 45 seconds. Overwhelmed targets take 10% more damage from area attacks.</p>" style='background-image: url("/img/icons/iamilitaryofficer.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">51</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3394016301285376" data-level="51" data-html="true" title="<strong>Snap Shot</strong><br>Passive<p>Entering cover makes the next Snipe or Lethal Shot activate instantly. This effect cannot occur more than once every 6 seconds.</p>" style='background-image: url("/img/icons/rifles.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3394012006318080" data-level="51" data-html="true" title="<strong>Ballistic Dampers</strong><br>Passive<p>Entering cover grants 3 charges of Ballistic Dampers. Each charge absorbs 30% of the damage dealt by an incoming attack. This effect cannot occur more than once every 1.5 seconds. Ballistic Dampers can only be gained once every 6 seconds.</p>" style='background-image: url("/img/icons/durablearmors.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141074316996506604" data-level="51" data-html="true" title="<strong>Pillbox Sniper</strong><br>Passive<p>Reduces the cooldown of Entrench by 15 seconds. In addition, Cover Pulse knocks targets back an additional 5 meters and the final shot of Series of Shots and Penetrating Blast knocks targets back if they are within 10 meters.</p>" style='background-image: url("/img/icons/childoftheempire.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Electrified Railgun</strong><br>Passive<p>When Series of Shots deals damage, it electrifies the target, dealing X elemental damage over Y seconds. Stacks up to 3 times. Snipe, Takedown, and Fragmentation Grenade apply 1 stack of Electrified Railgun's effect to the primary target.</p>" style='background-image: url("/img/icons/electrostaves.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">47</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Plasma Probe</strong><p>Deploys a probe that attacks the target area, dealing X elemental damage over Y seconds to up to 8 targets within 8 meters and slowing all affected targets by 50% while they remain in the target area. Only one plasma probe can be active at a time.</p>" style='background-image: url("/img/icons/plasmaprobe.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">43</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4476764671705088" data-level="43" data-html="true" title="<strong>Efficient Systems</strong><br>Passive<p>While Systems Upgrade is active, Explosive Probe, Interrogation Probe, and Plasma Probe deal 10% more damage and generate 1 energy whenever they deal damage. The energy generation effect cannot occur more than once per second.</p>" style='background-image: url("/img/icons/agessmu_eff_systems_imp.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4476768966672384" data-level="43" data-html="true" title="<strong>Targeting Beam</strong><br>Passive<p>Critical hit damage is increased by 20%. Killing an enemy while Systems Upgrade is active resets the cooldown of Targeting Systems.</p>" style='background-image: url("/img/icons/agesmu_lazer_targeting_imp.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="988198960365568" data-level="43" data-html="true" title="<strong>Target Acquired</strong><p>Increases ranged and tech accuracy by 30% and armor penetration by 15% for X seconds and immediately restores 15 energy. In addition, Target Acquired resets the cooldown of Targeting Systems.</p>" style='background-image: url("/img/icons/assassinate.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Custom Auto Loader</strong><br>Passive<p>Reduces the cooldown of Series of Shots by 6 seconds, reduces the energy cost of Series of Shots by 1 per second, and reduces the energy cost of Snipe by 5. In addition, Snipe deals bonus elemental damage to targets with Interrogation Probe applied to them.</p>" style='background-image: url("/img/icons/bombardmentsniper.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">39</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4476794736476160" data-level="39" data-html="true" title="<strong>Critical Interrogation</strong><br>Passive<p>Your critical hit chance is increased by 10% against targets affected by your Interrogation Probe.</p>" style='background-image: url("/img/icons/upgrade_critChance.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4476790441508864" data-level="39" data-html="true" title="<strong>Calculated Measures</strong><br>Passive<p>Whenever you deal weapon damage to a target affected by your Interrogation Probe, the duration of your Systems Upgrade is extended by 1 second.</p>" style='background-image: url("/img/icons/upgrade_build_energy.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4476799031443456" data-level="39" data-html="true" title="<strong>Shocking Blast</strong><br>Passive<p>Fragmentation Grenade and EMP Discharge deal 20% more damage to targets affected by Interrogation Probe.</p>" style='background-image: url("/img/icons/upgrade_damageSustained.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">35</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Interrogation Probe</strong><p>Summons an interrogation probe that clings to the target and deals X energy damage over Y seconds and reduces their movement speed by 30%. Only one interrogation probe can be active at a time.</p>" style='background-image: url("/img/icons/sonicprobe.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Explosive Engineering</strong><br>Passive<p>Increases the damage dealt by Explosive Probe, Cluster Bombs, Fragmentation Grenade, Plasma Probe, and Orbital Strike by 10% and increases the critical damage dealt by Explosive Probe, Interrogation Probe, EMP Discharge, and all area effects by 10%.</p>" style='background-image: url("/img/icons/explosiveprobe.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">27</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4476429664256000" data-level="27" data-html="true" title="<strong>Shatter Snipe</strong><br>Passive<p>The critical hit damage of Snipe is increased by 20%. Dealing damage to a target with Snipe inflicts trauma for X seconds, reducing all healing the target receives by 20%.</p>" style='background-image: url("/img/icons/snipe.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="987683564290048" data-level="27" data-html="true" title="<strong>Takedown</strong><p>Attempts to take the target down with a single powerful shot that deals X weapon damage. Only usable on targets at or below 30% max health.</p>" style='background-image: url("/img/icons/imperialagent.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4476773261639680" data-level="27" data-html="true" title="<strong>Evasive Maneuvers</strong><br>Passive<p>Countermeasures grants Evasive Maneuvers, increasing your chance to dodge melee and ranged attacks by 200% and reducing the damage you take from Force and Tech attacks by 75% for X seconds. Additionally, activating Countermeasures resets the cooldown of Covered Escape.</p>" style='background-image: url("/img/icons/abl_ag_sn_countermeasures.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">23</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4476786146541568" data-level="23" data-html="true" title="<strong>Lazer Targeting</strong><br>Passive<p>Increases the critical hit damage of Explosive Probe by 20%.</p>" style='background-image: url("/img/icons/upgrade_damageDirect_tech.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4476781851574272" data-level="23" data-html="true" title="<strong>System Kick</strong><br>Passive<p>When Explosive Probe deals damage it extends your Systems Upgrade by 5 seconds if active and reduces the target's ranged and tech accuracy by 20% for X seconds. Operation bosses do not have their accuracy reduced.</p>" style='background-image: url("/img/icons/upgrade_debuff.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4476777556606976" data-level="23" data-html="true" title="<strong>Explosive Reset</strong><br>Passive<p>Killing an enemy resets Explosive Probe's cooldown.</p>" style='background-image: url("/img/icons/upgrade_cooldown.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Cluster Bombs</strong><br>Passive<p>After Explosive Probe detonates, it drops 3 cluster bombs on the target. A cluster bomb explodes when damaged by blaster fire, dealing Y kinetic damage to the target and generating 6 energy. Cluster bombs cannot be detonated more than once every half second.</p>" style='background-image: url("/img/icons/democharge.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">15</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Targeting Systems</strong><p>Increases the critical hit chance of your next Explosive Probe by 100%. When Targeting Systems is utilized it applies a Systems Upgrade to you for 20 seconds, increasing the damage done by your combat probes by 10%.</p>" style='background-image: url("/img/icons/lazetarget.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Explosive Probe</strong><p>Puts an explosive probe on the target that detonates when the target takes damage, dealing X kinetic damage to the target. Standard and weak targets are additionally knocked down and set on fire, dealing Y additional elemental damage over Z seconds.</p>" style='background-image: url("/img/icons/abl_sm_gs_extra_shrapnel.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Engineer's Tool Belt</strong><br>Passive<p>Increases the critical hit chance of Fragmentation Grenade and your area attacks by 10% and when Fragmentation Grenade deals damage to its primary target, it restores 5 energy.</p>" style='background-image: url("/img/icons/utilitybeltwithmanyslots.png")'></div>
+                        </div>
+                                            </div>
+                            </div>
+            <div class="combat-style republic">
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">78</div>
+                                                    <div class="combat-style-name">
+                                SABOTEUR                            </div>
+                                                                        <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Sow Chaos</strong><br>Passive<p>When Sabotage damages a target, Sow Chaos deals X additional energy damage per stack of Blazing Speed on the target. Additionally, Sabotage harms up to 7 other enemy targets within 5 meters if the primary target is affected by your Blazing Speed.</p>" style="background-image: url('/img/icons/abl_sm_gu_sow_chaos.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">73</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16140911721984152296" data-level="73" data-html="true" title="<strong>Hotwired Defenses</strong><br>Passive<p>Increases the amount of damage absorbed by Defense Screen by 30%. In addition, when taking damage while Hunker Down is active the cooldown for Bag of Tricks is reduced by 2 seconds. This effect can only occur once every 3 seconds.</p>" style='background-image: url("/img/icons/poweredshieldprobe.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16140915176498140701" data-level="73" data-html="true" title="<strong>Hot Pursuit</strong><br>Passive<p>You gain 4 charges of Hot Pursuit upon exiting cover, which allow Charged Burst and Dirty Blast to be activated while moving. This effect lasts for 15 seconds or until all 4 charges are consumed, but reentering cover removes the effect prematurely. Hot Pursuit cannot be gained more than once every 20 seconds.</p>" style='background-image: url("/img/icons/desperatecommand.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16140927850275300785" data-level="73" data-html="true" title="<strong>Heads Up</strong><br>Passive<p>When Hunker Down ends or you leave cover while Hunker Down is active, you gain Heads Up, which increases your movement speed by 50% and grants immunity to movement impairing effects. Lasts 6 seconds.</p>" style='background-image: url("/img/icons/forcecharge.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Seize the Moment</strong><br>Passive<p>After activating Sabotage, the next Thermal Grenade costs no energy.</p>" style="background-image: url('/img/icons/cc_attack.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">68</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4327372824248320" data-level="68" data-html="true" title="<strong>Hideout</strong><p>Activating this ability marks your current location for 10 minutes. When this ability is activated again, if you are within 60 meters of the marked location, you instantly return to the marked location. Hideout goes on cooldown for 120 seconds when used to return to the marked location.</p>" style='background-image: url("/img/icons/energycollectormodule.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3912766746263552" data-level="68" data-html="true" title="<strong>Below the Belt</strong><p>Aim your sights low, dealing X energy damage and stunning the target for Y. Requires dual blasters.</p>" style='background-image: url("/img/icons/abl_sm_gu_below_the_belt.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="2305916401614848" data-level="68" data-html="true" title="<strong>Scrambling Field</strong><p>Deploys an acquired scrambling field that disrupts the energy signatures of conventional weapons. The field spans 10 meters around you, reducing the damage taken by all allies that remain inside by 20%. Lasts X seconds.</p>" style='background-image: url("/img/icons/ballisticshield.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Scatter Bombs</strong><br>Passive<p>Reduces the energy cost of Thermal Grenade by 5. In addition, when rolling with Hightail It, you drop 5 Scatter Bombs in a trail behind you. These bombs explode soon after, dealing X kinetic damage and immobilizing any nearby targets for Y seconds.</p>" style="background-image: url('/img/icons/scatterbombs.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">64</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3404315632861184" data-level="64" data-html="true" title="<strong>Cool Under Pressure</strong><br>Passive<p>While in cover, you heal for 3% of your total health every 2 seconds.</p>" style='background-image: url("/img/icons/rapidscan.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141078252605735706" data-level="64" data-html="true" title="<strong>Perfect Scheme</strong><br>Passive<p>Reduces the cooldown of Bag of Tricks by 45 seconds and increases your damage reduction by 15% for 15 seconds after activating Bag of Tricks.</p>" style='background-image: url("/img/icons/gun_uti_perfect_shame.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141107911329412902" data-level="64" data-html="true" title="<strong>Efficient Ammo</strong><br>Passive<p>Increases the damage dealt by Sweeping Gunfire by 25%.</p>" style='background-image: url("/img/icons/abl_sm_gs_efficient_ammo.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">60</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Sabotage</strong><p>Deals X energy damage to the enemy affected by your Shock Charge and stuns the enemy for 2 seconds if it is also affected by your Incendiary Grenade.</p>" style='background-image: url("/img/icons/detonateprobe.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Spacer</strong><br>Passive<p>Reduces the activation time of Bombing Run by 1 second and its cooldown by 15 seconds. In addition, Incendiary Grenade overwhelms the targets it damages for 45 seconds. Overwhelmed targets take 10% more damage from area attacks.</p>" style="background-image: url('/img/icons/smuggler.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">51</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3404302747959296" data-level="51" data-html="true" title="<strong>Snap Shot</strong><br>Passive<p>Entering cover makes the next Charged Burst or Dirty Blast activate instantly. This effect cannot occur more than once every 6 seconds.</p>" style='background-image: url("/img/icons/blasters.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3404298452992000" data-level="51" data-html="true" title="<strong>Ballistic Dampers</strong><br>Passive<p>Entering cover grants 3 charges of Ballistic Dampers. Each charge absorbs 30% of the damage dealt by incoming attacks. This effect cannot occur more than once every 1.5 seconds. Ballistic Dampers can only be gained once every 6 seconds.</p>" style='background-image: url("/img/icons/durablearmors.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16140955629472605868" data-level="51" data-html="true" title="<strong>Lay Low</strong><br>Passive<p>Reduces the cooldown of Hunker Down by 15 seconds. In addition, Pulse Detonator knocks targets back an additional 5 meters and the final shot of Speed Shot and Penetrating Rounds knocks targets back if they are within 10 meters.</p>" style='background-image: url("/img/icons/entrench.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Blazing Speed</strong><br>Passive<p>Speed Shot burns the target, dealing X elemental damage over Y seconds. Stacks up to 3 times. Charged Burst, Quickdraw, and Thermal Grenade apply 1 stack of Blazing Speed's effect to the primary target.</p>" style="background-image: url('/img/icons/terminate.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">47</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Incendiary Grenade</strong><p>Throws an incendiary device that sets the target area on fire, dealing X elemental damage over Y seconds to up to 8 targets within 8 meters and slowing all affected targets by 50% while they remain in the target area. Only one incendiary grenade can be active at a time.</p>" style='background-image: url("/img/icons/firebomb.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">43</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4527307846844416" data-level="43" data-html="true" title="<strong>Kill Streak</strong><br>Passive<p>Critical hit damage is increased by 20%. Killing an enemy while Sequence Break is active resets the cooldown of Target Hack.</p>" style='background-image: url("/img/icons/agesmu_lazer_focus_rep.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="760484089298944" data-level="43" data-html="true" title="<strong>Illegal Mods</strong><p>Increases ranged and tech accuracy by 30% and armor penetration by 15% for X seconds and immediately restores 15 energy. In addition, Illegal Mods generates one charge of Smuggler's Luck.</p>" style='background-image: url("/img/icons/assaultcannongrenadeattatchment.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4527299256909824" data-level="43" data-html="true" title="<strong>Hothead</strong><br>Passive<p>While Sequence Break is active, Explosive Charge, Shock Charge, and Incedniary Grenade deal 10% more damage and generate 1 energy whenever they deal damage. The energy generation effect cannot occur more than once per second.</p>" style='background-image: url("/img/icons/warknight_burning_zen_7_0_imp.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Jury-Rigged Mods</strong><br>Passive<p>Reduces the cooldown of Speed Shot by 6 seconds, reduces the energy cost of Speed Shot by 1 per second, and reduces the energy cost of Charged Burst by 5. In addition, Charged Burst deals bonus elemental damage to targets with Shock Charge applied to them.</p>" style="background-image: url('/img/icons/armament2.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">39</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4527363681419264" data-level="39" data-html="true" title="<strong>Shocking Blast</strong><br>Passive<p>Thermal Grenade and Sabotage deal 20% more damage to targets affected by Shock Charge.</p>" style='background-image: url("/img/icons/upgrade_damageSustained.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4527367976386560" data-level="39" data-html="true" title="<strong>Aim Assist</strong><br>Passive<p>Your critical hit chance is increased by 10% against targets affected by your Shock Charge.</p>" style='background-image: url("/img/icons/upgrade_critChance.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4527355091484672" data-level="39" data-html="true" title="<strong>Calculated Measures</strong><br>Passive<p>Whenever you deal weapon damage to a target affected by your Shock Charge, the duration of your Sequence Break is extended by 1 second.</p>" style='background-image: url("/img/icons/upgrade_build_energy.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">35</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Shock Charge</strong><p>Hurls an electric shock device that latches on to the target, dealing X energy damage over Y seconds and reduces their movement speed by 30%. Only one shock charge can be active at a time.</p>" style='background-image: url("/img/icons/abl_sm_gu_ShockCharge.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Independent Anarchy</strong><br>Passive<p>Increases the damage dealt by Explosive Charge, Contingency Charges, Thermal Grenade, Incendiary Grenade, and Bombing Run by 10% and increases the critical damage dealt by Explosive Charge, Shock Charge, Sabotage, and all area effects by 10%.</p>" style="background-image: url('/img/icons/explosive.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">27</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="807243398250496" data-level="27" data-html="true" title="<strong>Quickdraw</strong><p>Fires off a round of lightning-quick shots that deals X weapon damage. Only usable on targets at or below 30% max health. Requires dual blasters.</p>" style='background-image: url("/img/icons/quickDraw.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4525018629275648" data-level="27" data-html="true" title="<strong>Flourish Burst</strong><br>Passive<p>The critical hit damage of Charged Burst is increased by 20%. Dealing damage to a target with Charged Burst inflicts trauma for X seconds, reducing all healing the target receives by 20%.</p>" style='background-image: url("/img/icons/snipe.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4527312141811712" data-level="27" data-html="true" title="<strong>Dodge Stance</strong><br>Passive<p>Surrender grants Dodge Stance, increasing your chance to dodge melee and ranged attacks by 200% and reducing the damage you take from Force and Tech attacks by 75% for X seconds. Additionally, activating Surrender resets the cooldown of Hightail It.</p>" style='background-image: url("/img/icons/abl_ag_sn_countermeasures.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">23</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4527342206582784" data-level="23" data-html="true" title="<strong>Sequential Targeting</strong><br>Passive<p>Increases the critical hit damage of Explosive Charge by 20%.</p>" style='background-image: url("/img/icons/upgrade_damageDirect_tech.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4527346501550080" data-level="23" data-html="true" title="<strong>Hard Reset</strong><br>Passive<p>Killing an enemy resets Explosive Charge's cooldown.</p>" style='background-image: url("/img/icons/upgrade_cooldown.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4527333616648192" data-level="23" data-html="true" title="<strong>Trick Skip</strong><br>Passive<p>When Explosive Charge deals damage it extends your Sequence Break by 5 seconds if active and reduces the target's ranged and tech accuracy by 20% for X seconds. Operation bosses do not have their accuracy reduced.</p>" style='background-image: url("/img/icons/upgrade_debuff.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Contingency Charges</strong><br>Passive<p>After Explosive Charge detonates, it drops 3 contingency charges on the target. A Contingency Charge explodes when damaged by blaster fire, dealing Y kinetic damage to the target and generating 6 energy. Contingency Charges cannot be detonated more than once every half second.</p>" style="background-image: url('/img/icons/democharge.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">15</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Target Hack</strong><p>Increases the critical hit chance of your next Explosive Charge by 100%. When Target Hack is utilized it applies Sequence Break to you for 20 seconds, increasing the damage done by your charges and Incendiary Grenade by 10%.</p>" style='background-image: url("/img/icons/smuggler'sluck.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Explosive Charge</strong><p>Attaches an explosive charge to the target that detonates when the target takes damage, dealing X kinetic damage. Standard and weak targets are additionally knocked down and set on fire, dealing Y additional elemental damage over Z seconds.</p>" style='background-image: url("/img/icons/abl_sm_gs_extra_shrapnel.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Saboteur's Utility Belt</strong><br>Passive<p>Increases the critical hit chance of Thermal Grenade and your area attacks by 10% and when Thermal Grenade deals damage to its primary target, it restores 5 energy.</p>" style="background-image: url('/img/icons/utilitybeltwithmanyslots.png')"></div>
+                        </div>
+                                            </div>
+                            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+const mirrorAbilities = {"814836900429824":"962811408678912","3394789395398656":"3921184882163712","2302609276796928":"2303214867185664","1794136688558080":"2303348011171840","4476786146541568":"4527342206582784","4476781851574272":"4527333616648192","4476777556606976":"4527346501550080","4476429664256000":"4525018629275648","987683564290048":"807243398250496","4476773261639680":"4527312141811712","879630777057280":"1957100632670208","16141032833688904562":"16141008020342465771","4476794736476160":"4527367976386560","4476790441508864":"4527355091484672","4476799031443456":"4527363681419264","4476764671705088":"4527299256909824","4476768966672384":"4527307846844416","988198960365568":"760484089298944","16141051308209856220":"16141048362491283116","993073748246528":"1159319047372800","3394016301285376":"3404302747959296","2302776780521472":"2303240636989440","3394012006318080":"3404298452992000","16141074316996506604":"16140955629472605868","3394870999777280":"1957027618226176","16141075988788360003":"16140977154939477464","3394883884679168":"3404315632861184","16140937839825709402":"16141107911329412902","16141137256899023541":"16141078252605735706","3908961405239296":"3912766746263552","3199136455196672":"3205518776598528","4311283876757504":"4327372824248320","2305791847563264":"2305916401614848","2302746715750400":"2303412435681280","16141043206727960883":"16140911721984152296","16141045164743388417":"16140915176498140701","16141109956018357833":"16140927850275300785","4085488856072192":"3913973632073728","2303214867185664":"2302609276796928","3921184882163712":"3394789395398656","962811408678912":"814836900429824","4527342206582784":"4476786146541568","4527346501550080":"4476777556606976","2303348011171840":"1794136688558080","4527333616648192":"4476781851574272","807243398250496":"987683564290048","4525018629275648":"4476429664256000","4527312141811712":"4476773261639680","1957100632670208":"879630777057280","16141008020342465771":"16141032833688904562","4527363681419264":"4476799031443456","4527367976386560":"4476794736476160","4527355091484672":"4476790441508864","4527307846844416":"4476768966672384","760484089298944":"988198960365568","4527299256909824":"4476764671705088","16141048362491283116":"16141051308209856220","1159319047372800":"993073748246528","3404302747959296":"3394016301285376","2303240636989440":"2302776780521472","3404298452992000":"3394012006318080","16140955629472605868":"16141074316996506604","1957027618226176":"3394870999777280","16140977154939477464":"16141075988788360003","3404315632861184":"3394883884679168","16141078252605735706":"16141137256899023541","16141107911329412902":"16140937839825709402","4327372824248320":"4311283876757504","3205518776598528":"3199136455196672","3912766746263552":"3908961405239296","2305916401614848":"2305791847563264","2303412435681280":"2302746715750400","16140911721984152296":"16141043206727960883","16140915176498140701":"16141045164743388417","16140927850275300785":"16141109956018357833","3913973632073728":"4085488856072192"};
+</script>        <script src="https://code.jquery.com/jquery-2.2.4.min.js" integrity="sha256-BbhdlvQf/xTY9gja0Dq3HiwQF8LaCRTXxZKRutelT44=" crossorigin="anonymous"></script>
+        <script type="text/javascript" src="/js/swtor.js?v=1.65"></script>
+        <script type="text/javascript" src="/js/jquery.tablesorter.min.js"></script>
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js" integrity="sha384-0mSbJDEHialfmuBBQP6A4Qrprq5OVfW37PRR3j5ELqxss1yVqOtnepnHVP9aJ7xS" crossorigin="anonymous"></script>
+        <script src="//cdnjs.cloudflare.com/ajax/libs/x-editable/1.5.0/bootstrap3-editable/js/bootstrap-editable.min.js"></script>
+        <script async src="https://www.googletagmanager.com/gtag/js?id=UA-59749785-1"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+
+            gtag('config', 'UA-59749785-1');
+        </script>
+            </body>
+</html>

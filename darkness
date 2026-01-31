@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="google-site-verification" content="J-x6_veFjgoAKPdI8HUvoUjsMP6PeRx_Bctlz0Po0hU" />
+        <meta name="description" content="Combat Log Viewer and Analyzer for Star Wars: The Old Republic" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Parsely.io" />
+                <meta id="open-graph-title" property="og:title" content="Parsely - Combat Styles - Darkness / Kinetic Combat" />
+        <meta id="open-graph-description" property="og:description" content="Combat Log Viewer and Analyzer for Star Wars: The Old Republic" />
+        <meta id="open-graph-image" property="og:image" content="https://parsely.io/img/icons/blizz_dark.png" />
+                <meta id="open-graph-image-width" property="og:image:width" content="50" />
+        <meta id="open-graph-image-height" property="og:image:height" content="50" />
+        <title>Parsely - Combat Styles - Darkness / Kinetic Combat</title>
+        <link rel="stylesheet" href="/css/light.css?v=1.18">
+        <link href="//cdnjs.cloudflare.com/ajax/libs/x-editable/1.5.0/bootstrap3-editable/css/bootstrap-editable.css" rel="stylesheet"/>
+        <link rel="stylesheet" href="/css/parser.css?v=1.50">
+        <link rel="stylesheet" href="/css/form.css">
+        <link rel="stylesheet" href="/css/fa-font.css">
+        <script src="https://www.gstatic.com/charts/loader.js"></script>
+        <script>
+            google.charts.load('current', {language: '', packages: ['corechart', 'timeline', 'line']});
+        </script>
+    </head>
+    <body class="light" data-language="en">
+        <div class="navbar navbar-default navbar-fixed-top">
+            <div class="container">
+                <div class="navbar-header">
+                    <a class="navbar-brand" href="/">Parsely</a>
+                </div>
+                <div class="nav-header collapse">
+                    <span class="dropdown-toggle fa fa-bars" data-toggle="collapse" data-target="#menu-toggle"></span>
+                    <div class="menu-toggle collapse" id="menu-toggle">
+                        <ul class="nav navbar-nav">
+                            <li class="leaderboard-dropdown">
+                                <a class="btn btn-secondary dropdown-toggle" href="#" role="button" id="leaderboard-dropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Leaderboards
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="leaderboard-dropdown">
+                                    <a href="/parser/leaderboard">DPS Parse Leaderboard</a>
+                                    <a href="/parser/guilds">Guild Leaderboard</a>
+                                    <a href="/parser/operations">Operations Leaderboard</a>
+                                    <a href="/parser/challenges">Challenges Leaderboard</a>
+                                    <a href="/parser/history">History</a>
+                                                                    </div>
+                            </li>
+                            <li class="leaderboard-list"><a href="/parser/leaderboard">DPS Parse Leaderboard</a></li>
+                            <li class="leaderboard-list"><a href="/parser/guilds">Guild Leaderboard</a></li>
+                            <li class="leaderboard-list"><a href="/parser/operations">Operations Leaderboard</a></li>
+                            <li class="leaderboard-list"><a href="/parser/challenges">Challenges Leaderboard</a></li>
+                            <li class="leaderboard-list"><a href="/parser/history">History</a></li>
+                                                        <li class="leaderboard-list"><a href="/parser/stats">Parse Statistics</a></li>
+                            <li class="leaderboard-list"><a href="/parser/operation-stats">Operations Statistics</a></li>
+                            <li class="leaderboard-list"><a href="/parser/challenge-stats">Challenges Statistics</a></li>
+                            <li class="leaderboard-list"><a href="/parser/abilities">Abilities</a></li>
+                            <li class="leaderboard-list"><a href="/parser/combat-styles">Combat Styles</a></li>
+                            <li class="leaderboard-list"><a href="/data/damaging-abilities">Damaging Abilities</a></li>
+                            <li class="leaderboard-list"><a href="/parser/reference">Ability Search</a></li>
+                            <li class="stats-dropdown">
+                                <a class="btn btn-secondary dropdown-toggle" href="#" role="button" id="stats-dropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Stats
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="stats-dropdown">
+                                    <a href="/parser/stats">Parse Statistics</a>
+                                    <a href="/parser/operation-stats">Operations Statistics</a>
+                                    <a href="/parser/challenge-stats">Challenges Statistics</a>
+                                </div>
+                            </li>
+                            <li class="abilities-dropdown">
+                                <a class="btn btn-secondary dropdown-toggle" href="#" role="button" id="abilities-dropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Abilities
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="abilities-dropdown">
+                                    <a href="/parser/abilities">Abilities</a>
+                                    <a href="/parser/combat-styles">Combat Styles</a>
+                                    <a href="/data/damaging-abilities">Damaging Abilities</a>
+                                    <a href="/parser/reference">Search</a>
+                                </div>
+                            </li>
+                            <li><a href="/calculator">Calculator</a></li>
+                            <li class="nav-search-btn"><a href="/parser/search">Search</a></li>
+                                                        <li><a href="https://legends.parsely.io" target="_new">Legends</a></li>
+                            <li><a href="https://pazaak.parsely.io" target="_new">Pazaak</a></li>
+                        </ul>
+                                                <ul class="nav navbar-nav navbar-right">
+                            <li class="nav-register-btn"><a href="/register">Register</a></li>
+                            <li class="nav-login-btn"><a href="/login">Login</a></li>
+                                                        <a class="btn btn-default btn-theme" id="change-theme" title="Dark Mode"><i class="far fa-moon"></i></a>
+                                                    </ul>
+                       <form class="navbar-form hidden login-form" role="search" method="post" action="/login">
+                            <div class="form-group">
+                                <input type="text" class="form-control" name="username" placeholder="Username">
+                            </div>
+                            <div class="form-group">
+                                <input type="password" class="form-control" name="password" placeholder="Password">
+                            </div>
+                            <button type="submit" class="btn btn-default">Login</button>
+                        </form>
+                                                <form class="navbar-form hidden search-form" role="search" method="post" action="/parser/search">
+                            <div class="form-group">
+                                <input type="text" class="form-control search-field" name="search" placeholder="Player Name">
+                            </div>
+                            <button type="submit" class="btn btn-default search-btn">Search</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+                        <div class="container register combat-style-container">
+    <div class="row center">
+        <div class="col-lg-12 col-sm-12 col-12">
+            <form method="get" action="/parser/abilities" class="form-inline" id="combat-style-form">
+                <div class="form-group">
+                    <select name="class" class="form-control" id="combat-style">
+                        <option value="advanced-prototype">Advanced Prototype / Tactics</option>
+                        <option value="annihilation">Annihilation / Watchman</option>
+                        <option value="arsenal">Arsenal / Gunnery</option>
+                        <option value="bodyguard">Bodyguard / Combat Medic</option>
+                        <option value="carnage">Carnage / Combat</option>
+                        <option value="concealment">Concealment / Scrapper</option>
+                        <option value="corruption">Corruption / Seer</option>
+                        <option selected value="darkness">Darkness / Kinetic Combat</option>
+                        <option value="deception">Deception / Infiltration</option>
+                        <option value="engineering">Engineering / Saboteur</option>
+                        <option value="fury">Fury / Concentration</option>
+                        <option value="hatred">Hatred / Serenity</option>
+                        <option value="immortal">Immortal / Defense</option>
+                        <option value="innovative-ordnance">Innovative Ordnance / Assault Specialist</option>
+                        <option value="lethality">Lethality / Ruffian</option>
+                        <option value="lightning">Lightning / Telekinetics</option>
+                        <option value="madness">Madness / Balance</option>
+                        <option value="marksmanship">Marksmanship / Sharpshooter</option>
+                        <option value="medicine">Medicine / Sawbones</option>
+                        <option value="pyrotech">Pyrotech / Plasmatech</option>
+                        <option value="rage">Rage / Focus</option>
+                        <option value="shield-tech">Shield Tech / Shield Specialist</option>
+                        <option value="vengeance">Vengeance / Vigilance</option>
+                        <option value="virulence">Virulence / Dirty Fighting</option>
+                    </select>
+                </div>               
+                <div class="form-group">
+                    <button id="update-combat-style" class="btn btn-default">Show</button>
+                </div>
+                <div class="form-group">
+                    <button type="button" class="btn btn-default" id="combat-style-button"><span class="glyphicon glyphicon-link" aria-hidden="true"></span></button>&nbsp;
+                    <span class="language" data-lang="de">DE</span>&nbsp;<span class="language active" data-lang="en">EN</span>&nbsp;<span class="language" data-lang="fr">FR</span>                </div>
+            </form>
+                        <div class="combat-style imperial">
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">78</div>
+                                                    <div class="combat-style-name">
+                                DARKNESS                            </div>
+                                                                        <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Conspirator's Cloak</strong><br>Passive<p>Exiting stealth instantly grants 4 stacks of Dark Protection. In addition, Thrash, Lacerate, Assassinate, and Phantom Stride grant Conspirator's Cloak, which makes your next Maul consume 50% less Force and deal damage as if you are behind the target regardless of your actual positioning. This effect cannot occur more than once every 10 seconds.</p>" style='background-image: url("/img/icons/stealthbackstab.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">73</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3977981529686016" data-level="73" data-html="true" title="<strong>Reaper's Rush</strong><br>Passive<p>Phantom Stride grants Reaper's Rush, allowing your next Assassinate to be used on any target, regardless of remaining health. Reaper's Rush lasts for 10 seconds. Additionally, if the target of your Phantom Stride is killed within 10 seconds of using Phantom Stride, Phantom Stride's cooldown is reset.</p>" style='background-image: url("/img/icons/abl_si_as_reapers_rush.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16140972961540091255" data-level="73" data-html="true" title="<strong>Avoidance</strong><br>Passive<p>Reduces the cooldown of Jolt by 3 seconds, Unbreakable Will by 45 seconds, and Force Speed by 7 seconds.</p>" style='background-image: url("/img/icons/siupstartslave.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141153816849019549" data-level="73" data-html="true" title="<strong>Shroud of Madness</strong><br>Passive<p>Activating Force Cloak grants 2 seconds of Force Shroud.</p>" style='background-image: url("/img/icons/abl_si_as_shroud_madness.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Harnessed Darkness</strong><br>Passive<p>Shock and Wither grant Harnessed Darkness, which makes the next Depredating Volts used uninterruptible and immune to pushback. In addition, each stack increases the damage dealt by your next Depredating Volts by 15%. Stacks up to 3 times. At 3 stacks, each tick of Depredating Volts grants Dark Protection, which increases damage reduction by 1%. Dark Protection stacks up to 4 times and lasts Y seconds.</p>" style='background-image: url("/img/icons/cloakofpain.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">68</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="808282780336128" data-level="68" data-html="true" title="<strong>Overload</strong><p>Deals X energy damage and knocks back up to 8 enemies within a 15-meter cone in front of you, binding them in electricity and immobilizing them for 5 seconds. Standard and weak enemies are additionally knocked down for 3 seconds. Direct damage dealt after 2 seconds ends the immobilize effect prematurely.</p>" style='background-image: url("/img/icons/overload.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4258507318624256" data-level="68" data-html="true" title="<strong>Severing Slash</strong><p>Strikes targets in a cone, dealing X weapon damage, immobilizing targets for Z seconds, then slowing them for an additional I seconds once the immobilize effect wears off.</p>" style='background-image: url("/img/icons/Severing_Slash_6_0.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="808334319943680" data-level="68" data-html="true" title="<strong>Whirlwind</strong><p>Traps the target in a whirlwind for X seconds. Non-player, non-standard, and non-weak targets heal rapidly while trapped. Damage causes this effect to end prematurely.</p>" style='background-image: url("/img/icons/whirlwind.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Mounting Darkness</strong><br>Passive<p>Deflection grants Mounting Darkness, causing all enemies within 8 meters to deal 15% less Force and tech damage. This effect lasts for the duration of Deflection. Additionally, damage dealt by Discharge and Wither is increased by 30%.</p>" style='background-image: url("/img/icons/abl_si_sa_MountingDarkness.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">64</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4490409782804480" data-level="64" data-html="true" title="<strong>Obfuscating Speed</strong><br>Passive<p>Increases your movement speed by 15% and your effective stealth level by 10. Activating Shock, Ball Lightning, or Eradicate increases your movement speed by 50% for X. This effect cannot occur more than once every 18 seconds.</p>" style='background-image: url("/img/icons/ass_uti_speed_surge.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4484590102118400" data-level="64" data-html="true" title="<strong>Force Phase</strong><br>Passive<p>Force Speed and Phantom Stride grants Force Phase, removing all movement-impairing effects and granting immunity to them for 2 seconds.</p>" style='background-image: url("/img/icons/fade.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16140948552096318181" data-level="64" data-html="true" title="<strong>Lambaste</strong><br>Passive<p>Increases the damage dealt by Lacerate by 25%.</p>" style='background-image: url("/img/icons/whirlingassault.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">60</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Force Pull</strong><p>Uses the Force to draw the target in, instantly pulling it to your location and generating a high amount of threat. Does not work against targets in cover.</p>" style='background-image: url("/img/icons/forcePull.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Lightning Reflexes</strong><br>Passive<p>Increases your melee and ranged defense by 4%. Additionally, whenever you successfully shield, parry, or deflect an attack, you recover 4% of your total Force and increase the damage dealt by your next Discharge by 75%. This effect cannot occur more than once a second and does not stack. In addition, when you shield, parry, or deflect an attack, the active cooldown of Force Shroud is reduced by 1 second. This effect cannot occur more than once a second.</p>" style='background-image: url("/img/icons/abl_si_sa_LightningReflexes.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">51</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4150686459625472" data-level="51" data-html="true" title="<strong>Formless Phantom</strong><br>Passive<p>Reduces all damage taken while stunned by 30%.</p>" style='background-image: url("/img/icons/spiritarmor.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16140966747132187342" data-level="51" data-html="true" title="<strong>Fade</strong><br>Passive<p>Reduces the cooldown of Force Cloak by 30 seconds and extends its duration by 5 seconds.</p>" style='background-image: url("/img/icons/force.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141055941809848895" data-level="51" data-html="true" title="<strong>Dark Stability</strong><br>Passive<p>Activating Deflection grants 6 seconds of immunity to stun, sleep, lift, and incapacitating effects.</p>" style='background-image: url("/img/icons/abl_si_as_dark_stability.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Energize</strong><br>Passive<p>Damage dealt by Thrash, Maul, and Lacerate have a 30% chance and Assassinate has a 100% chance to finish the cooldown on Shock and make your next Shock cost 15 less Force and automatically critically hit. Energized Shocks that consume a charge of Recklessness deal an additional 50% critical damage.</p>" style='background-image: url("/img/icons/backlash.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">47</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Wither</strong><p>Withers up to 8 targets to under the weight of the Force, dealing X kinetic damage, slowing the movement speed of all affected targets by 30% for Z seconds, and weakening them for Y seconds. Weakened targets deal 5% less melee and ranged damage. Does not damage sleeping, lifted, or incapacitated enemies. Generates a high amount of threat.</p>" style='background-image: url("/img/icons/crushingdarkness.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">43</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4483593669705728" data-level="43" data-html="true" title="<strong>Dark Forces</strong><br>Passive<p>Each time you deal damage to a target you have mind controlled you restore 2 Force and heal for 2% of your maximum health.</p>" style='background-image: url("/img/icons/sinshad_dark_forces_imp.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4484405418524672" data-level="43" data-html="true" title="<strong>Reckless Defense</strong><br>Passive<p>Consuming a charge of Recklessness grants you and nearby allies Reckless Defense, increasing damage reduction by 5% per stack. Reckless Defense stacks up to 3 times and lasts X seconds.</p>" style='background-image: url("/img/icons/sinshad_purging_defense_imp.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="975430022594560" data-level="43" data-html="true" title="<strong>Overcharge Saber</strong><p>Overcharges your lightsaber charge for X seconds, immediately restoring 15% of your max health and increasing damage reduction by 25%. While active, Overcharge Saber increases the damage of Dark Charge by 50%, the chance to trigger Dark Charge by 25%, and heals you for Y whenever it is triggered. The triggered healing cannot occur more than once per second.</p>" style='background-image: url("/img/icons/sithwarrior.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Dark Bulwark</strong><br>Passive<p>Consuming a charge of Dark Ward increases shield absorption by 1%. Stacks up to 10 times. This effect lasts for 20 seconds or until Dark Ward is reactivated. In addition, shielding an attack while Dark Ward is active has a 20% chance to restore a charge and increase its active duration by 1 second.</p>" style='background-image: url("/img/icons/handdeflect.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">39</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4483572194869248" data-level="39" data-html="true" title="<strong>Dusk Ward</strong><br>Passive<p>Each time you consume a charge of Dark Ward the cooldown of Force Cloak is reduced by 2 seconds. If Dark Ward is broken by damage it reduces the accuracy of all nearby enemies by 20% for 6 seconds.</p>" style='background-image: url("/img/icons/upgrade_increaseThreat.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4483576489836544" data-level="39" data-html="true" title="<strong>Twilight Ward</strong><br>Passive<p>Each time you consume a charge of Dark Ward the cooldown of Recklessness is decreased by 2 seconds. If Dark Ward is broken by damage it grants 1 charge of Recklessness to you.</p>" style='background-image: url("/img/icons/upgrade_damageDirect_force.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4483585079771136" data-level="39" data-html="true" title="<strong>Gloom Ward</strong><br>Passive<p>Each time you consume a charge of Dark Ward the cooldown of Mass Mind Control is reduced by 2 seconds. If Dark Ward is broken by damage it deals Y damage to nearby targets, generates a high amount of threat and finishes the cooldowns of Discharge and Wither.</p>" style='background-image: url("/img/icons/upgrade_addAOE.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">35</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Dark Ward</strong><p>Surrounds you in a dark ward with 15 charges that increases your shield chance by 18% for X seconds. Each time you successfully shield, Dark Ward loses 1 charge. Does not break Stealth.</p>" style='background-image: url("/img/icons/swchildoftheempire.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Tainted Blood</strong><br>Passive<p>Increases the rate at which your Force regenerates by 30% and increases internal and elemental damage reduction by 10%.</p>" style='background-image: url("/img/icons/swsithpureblood.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">27</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="808312845107200" data-level="27" data-html="true" title="<strong>Spike</strong><p>Spikes the target upon an overloaded double-bladed lightsaber, dealing X  energy damage and stunning the target for Y seconds. Standard and weak enemies are additionally knocked down. Dealing damage with Spike applies Steely Spike to you, increasing your damage reduction by 10% for 6 seconds.</p>" style='background-image: url("/img/icons/spike.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4483559309967360" data-level="27" data-html="true" title="<strong>Energized Shock</strong><br>Passive<p>Shock's critical hit damage is increased by 50% and dealing damage with Shock extends the duration of mind control by 3 seconds to targets already affected by your mind control.</p>" style='background-image: url("/img/icons/sorcsage_overloaded_strike_imp.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4483357446504448" data-level="27" data-html="true" title="<strong>Force Magnetism</strong><br>Passive<p>Force Cloak increases movement speed by 50%. Force Speed lasts 1 second longer and slows all enemies within 5 meters by 75% for 2.5 seconds when activated.</p>" style='background-image: url("/img/icons/forceslam.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">23</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4483537835130880" data-level="23" data-html="true" title="<strong>Antagonizing Volts</strong><br>Passive<p>Increases the damage, critical hit chance, and threat generated by Depredating Volts by 10%.</p>" style='background-image: url("/img/icons/upgrade_damageAdd_energy.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4483563604934656" data-level="23" data-html="true" title="<strong>Energized Volts</strong><br>Passive<p>Depredating Volts deals 20% more damage to targets you have mind controlled and restores 5 Force whenever it deals damage to them.</p>" style='background-image: url("/img/icons/upgrade_damageDirect_force.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4483542130098176" data-level="23" data-html="true" title="<strong>Chained Volts</strong><br>Passive<p>Depredating Volts arcs to nearby targets each time it deals damage.</p>" style='background-image: url("/img/icons/upgrade_increaseTargets.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Torment</strong><br>Passive<p>The effects of your Discharge ability are modified, and Discharge causes its targets to become unsteady for 45 seconds. Unsteady targets have their melee and ranged accuracy reduced by 5%. In addition, Lacerate deals 15% more damage to Unsteady targets.</p>" style='background-image: url("/img/icons/abl_si_as_torment.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">15</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Recklessness</strong><p>Grants 2 charges of Recklessness, which increases the Force critical chance of your direct attacks and heals by 60%. Each time a direct Force ability critically hits or each time a channeled Force ability is activated, 1 charge is consumed. Lasts X seconds. Activating Recklessness grants 30% shield absorption for 20 seconds.</p>" style='background-image: url("/img/icons/chargedgauntlets.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Depredating Volts</strong><p>Deals X energy damage to the target and consumes 40 Force over the duration of the channel. Slows the movement speed of the target by 50% and stuns weak or standard enemies while channeled. This ability can be channeled while moving.</p>" style='background-image: url("/img/icons/abl_si_as_depredating_volts.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Dark Charge</strong><br>Passive<p>Dark energy courses through your weapon, giving your melee attacks a 50% chance to deal X internal damage and generate additional threat. Reduces all damage dealt by 10%, but increases armor rating by 150%, shield chance by 15%, threat generation by 200%, accuracy by 10%, and damage reduction by 5%.&lt;br /&gt;
+&lt;br /&gt;
+Replaces Lightning Charge.</p>" style='background-image: url("/img/icons/darkSaber.png")'></div>
+                        </div>
+                                            </div>
+                            </div>
+            <div class="combat-style republic">
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">78</div>
+                                                    <div class="combat-style-name">
+                                KINETIC COMBAT                            </div>
+                                                                        <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Shadow Wrap</strong><br>Passive<p>Exiting stealth instantly grants 4 stacks of Shadow Protection. In addition, Double Strike, Whirling Blow, Spinning Strike, and Shadow Stride grant Shadow Wrap, which makes your next Shadow Strike consume 50% less Force and deal damage as if you are behind the target regardless of your actual positioning. This effect cannot occur more than once every 10 seconds.</p>" style="background-image: url('/img/icons/stealthbackstab.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">73</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3980923582283776" data-level="73" data-html="true" title="<strong>Stalker's Swiftness</strong><br>Passive<p>Shadow Stride grants Stalker's Swiftness, allowing your next Spinning Strike to be used on any target, regardless of remaining health.  Stalker's Swiftness lasts for 10 seconds. Additionally, if the target of your Shadow Stride is killed within 10 seconds of using Shadow Stride, Shadow Stride's cooldown is reset.</p>" style='background-image: url("/img/icons/abl_jc_sh_stalkers_swiftness.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16140925745888063021" data-level="73" data-html="true" title="<strong>Celerity</strong><br>Passive<p>Reduces the cooldown of Mind Snap by 3 seconds, Force of Will by 45 seconds, and Force Speed by 7 seconds.</p>" style='background-image: url("/img/icons/mentalblock.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16140945262016783532" data-level="73" data-html="true" title="<strong>Cloak of Resilience</strong><br>Passive<p>Activating Force Cloak grants 2 seconds of Resilience.</p>" style='background-image: url("/img/icons/abl_jc_sh_cloak_resilience.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Harnessed Shadows</strong><br>Passive<p>Project and Slow Time grant Harnessed Shadows, which makes the next Cascading Debris used uninterruptible and immune to pushback. In addition, each stack increases the damage dealt by your next Cascading Debris by 15%. Stacks up to 3 times. At 3 stacks, each tick of Cascading Debris grants Shadow Protection, which increases damage reduction by 1%. Shadow Protection stacks up to 4 times and lasts Y seconds.</p>" style="background-image: url('/img/icons/sonicboom.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">68</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4323357029826560" data-level="68" data-html="true" title="<strong>Cleaving Cut</strong><p>Strikes targets in a cone, dealing X weapon damage and slowing their movement speed by 50% for 3 seconds.</p>" style='background-image: url("/img/icons/Severing_Slash_6_0_shadow.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3414095273394176" data-level="68" data-html="true" title="<strong>Force Wave</strong><p>Deals X kinetic damage and knocks back up to 8 enemies within a 15-meter cone in front of you, unbalancing them and immobilizing them for 5 seconds. Standard and weak enemies are additionally knocked down for 3 seconds. Direct damage dealt after 2 seconds ends the immobilize effect prematurely.</p>" style='background-image: url("/img/icons/shockwave.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3488187754217472" data-level="68" data-html="true" title="<strong>Force Lift</strong><p>Lifts the target helplessly into the air, preventing all action for up to X seconds. Non-player, non-standard and non-weak targets heal rapidly while lifted out of harm's way. Damage will break the effect prematurely.</p>" style='background-image: url("/img/icons/skydrop.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Pulsating Force</strong><br>Passive<p>Deflection grants Pulsating Force, causing all enemies within 8 meters to deal 15% less Force and tech damage. This effect lasts for the duration of Deflection. Additionally, damage dealt by Force Breach and Slow Time is increased by 30%.</p>" style="background-image: url('/img/icons/abl_jc_sh_PulsatingForce.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">64</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4574320558866432" data-level="64" data-html="true" title="<strong>Kinetic Surge</strong><br>Passive<p>Increases your movement speed by 15% and your effective stealth level by 10. Activating Project, Psychokinetic Blast, or Squelch increases your movement speed by 50% for X. This effect cannot occur more than once every 18 seconds.</p>" style='background-image: url("/img/icons/shad_uti_kinetic_acceleration.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4563256723111936" data-level="64" data-html="true" title="<strong>Force Phase</strong><br>Passive<p>Force Speed and Shadow Stride grants Force Phase, removing all movement-impairing effects and granting immunity to them for 2 seconds.</p>" style='background-image: url("/img/icons/fade.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16140984299759697903" data-level="64" data-html="true" title="<strong>Lambaste</strong><br>Passive<p>Increases the damage done by Whirling Blow by 25%.</p>" style='background-image: url("/img/icons/bladedance.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">60</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Force Pull</strong><p>Uses the Force to draw the target in, instantly pulling it to your location and generating a high amount of threat. Does not work against targets in cover.</p>" style='background-image: url("/img/icons/forcePull.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Double-bladed Saber Tactics</strong><br>Passive<p>Increases your melee and ranged defense by 4%. Additionally, whenever you successfully shield, parry, or deflect an attack, you recover 4% of your total Force and increase the damage dealt by your next Force Breach by 75%. This effect cannot occur more than once a second and does not stack. In addition, when you shield, parry, or deflect an attack, the active cooldown of Resilience is reduced by 1 second. This effect cannot occur more than once a second.</p>" style="background-image: url('/img/icons/powerswing.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">51</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4150703639494656" data-level="51" data-html="true" title="<strong>Intangible Spirit</strong><br>Passive<p>As Kinetic Combat reduces all damage taken while stunned by 30%. As Infiltration and Serenity, reduces the damage taken from area attacks by 30%</p>" style='background-image: url("/img/icons/spiritarmor.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141061610132722471" data-level="51" data-html="true" title="<strong>Sturdiness</strong><br>Passive<p>Activating Deflection grants 6 seconds of immunity to stun, sleep, lift, and incapacitating effects.</p>" style='background-image: url("/img/icons/abl_jc_sh_sturdiness.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141107450019796400" data-level="51" data-html="true" title="<strong>Fade</strong><br>Passive<p>Reduces the cooldown of Force Cloak by 30 seconds and extends its duration by 5 seconds.</p>" style='background-image: url("/img/icons/healing.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Particle Acceleration</strong><br>Passive<p>Damage dealt by Double Strike, Shadow Strike, and Whirling Blow have a 30% chance and Spinning Strike has a 100% chance to finish the cooldown on Project and make your next Project cost 15 less Force and automatically critically hit. Accelerated Projects that consume a charge of Force Potency deal an additional 50% critical damage.</p>" style="background-image: url('/img/icons/chaffflare.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">47</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Slow Time</strong><p>Slows the passage of time for up to 8 targets, dealing X kinetic damage, slowing the movement speed of all affected targets by 30% for Z seconds, and weakening them for Y seconds. Weakened targets deal 5% less melee and ranged damage. Does not damage sleeping, lifted, or incapacitated enemies. Generates a high amount of threat.</p>" style='background-image: url("/img/icons/attackslowed.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">43</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4543920780345344" data-level="43" data-html="true" title="<strong>Potent Defense</strong><br>Passive<p>Consuming a charge of Force Potency grants you and nearby allies Potent Defense, increasing damage reduction by 5% per stack. Potent Defense stacks up to 3 times and lasts X seconds.</p>" style='background-image: url("/img/icons/sinshad_purging_defense_rep.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="979849543942144" data-level="43" data-html="true" title="<strong>Battle Readiness</strong><p>Ready yourself with the Force, immediately restoring 15% of your max health, increasing the damage of all Techniques by 50%, increasing the chance to trigger their effects by 25%, and healing you for Y when their effects are triggered. Lasts X seconds. The triggered healing cannot occur more than once per second.</p>" style='background-image: url("/img/icons/jumping_strike.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4543912190410752" data-level="43" data-html="true" title="<strong>Light Forces</strong><br>Passive<p>Each time you deal damage to a target you have mind controlled you restore 2 Force and heal for 2% of your maximum health.</p>" style='background-image: url("/img/icons/sinshad_dark_forces_rep.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Kinetic Bulwark</strong><br>Passive<p>Consuming a charge of Kinetic Ward increases shield absorption by 1%. Stacks up to 10 times. This effect lasts for 20 seconds or until Kinetic Ward is reactivated. In addition, shielding an attack while Kinetic Ward is active has a 20% chance to restore a charge and increase its active duration by 1 second.</p>" style="background-image: url('/img/icons/handdeflect.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">39</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4543955140083712" data-level="39" data-html="true" title="<strong>Gloom Ward</strong><br>Passive<p>Each time you consume a charge of Kinetic Ward the cooldown of Mass Mind Control is reduced by 2 seconds. If Kinetic Ward is broken by damage it deals Y damage to nearby targets, generates a high amount of threat and finishes the cooldowns of Force Breach and Slow Time.</p>" style='background-image: url("/img/icons/upgrade_addAOE.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4543950845116416" data-level="39" data-html="true" title="<strong>Dusk Ward</strong><br>Passive<p>Each time you consume a charge of Kinetic Ward the cooldown of Force Cloak is reduced by 2 seconds. If Kinetic Ward is broken by damage it reduces the accuracy of all nearby enemies by 20% for 6 seconds.</p>" style='background-image: url("/img/icons/upgrade_increaseThreat.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4543959435051008" data-level="39" data-html="true" title="<strong>Twilight Ward</strong><br>Passive<p>Each time you consume a charge of Kinetic Ward the cooldown of Force Potency is decreased by 2 seconds. If Kinetic Ward is broken by damage it grants 1 charge of Force Potency to you.</p>" style='background-image: url("/img/icons/upgrade_damageDirect_force.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">35</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Kinetic Ward</strong><p>Erects a kinetic ward with 15 charges that increases your shield chance by 18% for X seconds. Each time you successfully shield, Kinetic Ward loses 1 charge. Does not break Stealth.</p>" style='background-image: url("/img/icons/abl_jc_sh_KineticWard.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>One with the Force</strong><br>Passive<p>Increases the rate at which your Force regenerates by 30% and increases internal and elemental damage reduction by 10%.</p>" style="background-image: url('/img/icons/energydrain.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">27</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4543925075312640" data-level="27" data-html="true" title="<strong>Energized Project</strong><br>Passive<p>Project's critical hit damage is increased by 50% and dealing damage with Project extends the duration of mind control by 3 seconds to targets already affected by your mind control.</p>" style='background-image: url("/img/icons/sorcsage_overloaded_strike_rep.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="966818613166080" data-level="27" data-html="true" title="<strong>Spinning Kick</strong><p>Performs a spin kick that deals X kinetic damage and stuns the target for Y seconds. Standard and weak enemies are additionally knocked down. Only usable in stealth mode.</p>" style='background-image: url("/img/icons/spinningKick.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4543779046424576" data-level="27" data-html="true" title="<strong>Force Magnetism</strong><br>Passive<p>Force Cloak increases movement speed by 50%. Force Speed lasts 1 second longer and slows all enemies within 5 meters by 75% for 2.5 seconds when activated.</p>" style='background-image: url("/img/icons/abl_sijc_assh_gaitmanip_motioncontrol.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">23</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4543937960214528" data-level="23" data-html="true" title="<strong>Chained Cascade</strong><br>Passive<p>Cascading Debris pummels nearby targets each time it deals damage.</p>" style='background-image: url("/img/icons/upgrade_increaseTargets.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4543929370279936" data-level="23" data-html="true" title="<strong>Antagonizing Debris</strong><br>Passive<p>Increases the damage, critical hit chance, and threat generated by Cascading Debris by 10%.</p>" style='background-image: url("/img/icons/upgrade_damageAdd_kinetic.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4543946550149120" data-level="23" data-html="true" title="<strong>Kinetic Cascade</strong><br>Passive<p>Cascading Debris deals 20% more damage to targets you have mind controlled and restores 5 Force whenever it deals damage to them.</p>" style='background-image: url("/img/icons/upgrade_damageDirect_force.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Psychokinesis</strong><br>Passive<p>The effects of your Force Breach ability are modified, and Force Breach causes its targets to become unsteady for 45 seconds. Unsteady targets have their melee and ranged accuracy reduced by 5%. In addition, Whirling Blow deals 15% more damage to Unsteady targets.</p>" style="background-image: url('/img/icons/abl_jc_sh_psychokinesis.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">15</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Force Potency</strong><p>Grants 2 charges of Force Potency, which increases the Force critical chance of your direct attacks and heals by 60%. Each time a direct Force ability critically hits or each time a channeled Force ability is activated, 1 charge is consumed. Lasts X seconds.</p>" style='background-image: url("/img/icons/agonizingsaber.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Cascading Debris</strong><p>Deals X kinetic damage to the target and consumes 40 Force over the duration of the channel. Slows the movement speed of the target by 50% and stuns weak or standard enemies while channeled. This ability can be channeled while moving.</p>" style='background-image: url("/img/icons/abl_jc_sh_cascading_debris.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Combat Technique</strong><br>Passive<p>Utilize a combat technique, giving your melee attacks a 50% chance to deal X internal damage and generate additional threat. Reduces all damage dealt by 10%, but increases armor rating by 150%, shield chance by 15%, threat generation by 200%, accuracy by 10%, and damage reduction by 5%.&lt;br /&gt;
+&lt;br /&gt;
+Replaces Force Technique.</p>" style="background-image: url('/img/icons/callontheforce.png')"></div>
+                        </div>
+                                            </div>
+                            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+const mirrorAbilities = {"975399957823488":"3428015262400512","3408949902573568":"3414228417380352","3421302228516864":"979806594269184","4483537835130880":"4543929370279936","4483563604934656":"4543946550149120","4483542130098176":"4543937960214528","16141080548548974241":"16141048237176391307","808312845107200":"966818613166080","4483559309967360":"4543925075312640","4483357446504448":"4543779046424576","975760735076352":"980828796485632","16141136299090984594":"16141038005685897328","4483572194869248":"4543950845116416","4483576489836544":"4543959435051008","4483585079771136":"4543955140083712","4483593669705728":"4543912190410752","4484405418524672":"4543920780345344","975430022594560":"979849543942144","16141147048668662127":"16141123256036530751","975687720632320":"981503106351104","3428663802462208":"981172393869312","4150686459625472":"4150703639494656","16140966747132187342":"16141107450019796400","16141055941809848895":"16141061610132722471","975047770505216":"3536793899106304","2453744880975872":"2453757765877760","4490409782804480":"4574320558866432","4484590102118400":"4563256723111936","16140948552096318181":"16140984299759697903","1507748269260800":"3974549850816512","808282780336128":"3414095273394176","4258507318624256":"4323357029826560","808334319943680":"3488187754217472","2312741104648192":"2312839888896000","3977981529686016":"3980923582283776","16140972961540091255":"16140925745888063021","16141153816849019549":"16140945262016783532","3213455876161536":"3220744435662848","3428015262400512":"975399957823488","979806594269184":"3421302228516864","3414228417380352":"3408949902573568","4543937960214528":"4483542130098176","4543929370279936":"4483537835130880","4543946550149120":"4483563604934656","16141048237176391307":"16141080548548974241","4543925075312640":"4483559309967360","966818613166080":"808312845107200","4543779046424576":"4483357446504448","980828796485632":"975760735076352","16141038005685897328":"16141136299090984594","4543955140083712":"4483585079771136","4543950845116416":"4483572194869248","4543959435051008":"4483576489836544","4543920780345344":"4484405418524672","979849543942144":"975430022594560","4543912190410752":"4483593669705728","16141123256036530751":"16141147048668662127","981503106351104":"975687720632320","4150703639494656":"4150686459625472","981172393869312":"3428663802462208","16141061610132722471":"16141055941809848895","16141107450019796400":"16140966747132187342","2453757765877760":"2453744880975872","3536793899106304":"975047770505216","4574320558866432":"4490409782804480","4563256723111936":"4484590102118400","16140984299759697903":"16140948552096318181","3974549850816512":"1507748269260800","4323357029826560":"4258507318624256","3414095273394176":"808282780336128","3488187754217472":"808334319943680","3980923582283776":"3977981529686016","2312839888896000":"2312741104648192","16140925745888063021":"16140972961540091255","16140945262016783532":"16141153816849019549","3220744435662848":"3213455876161536"};
+</script>        <script src="https://code.jquery.com/jquery-2.2.4.min.js" integrity="sha256-BbhdlvQf/xTY9gja0Dq3HiwQF8LaCRTXxZKRutelT44=" crossorigin="anonymous"></script>
+        <script type="text/javascript" src="/js/swtor.js?v=1.65"></script>
+        <script type="text/javascript" src="/js/jquery.tablesorter.min.js"></script>
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js" integrity="sha384-0mSbJDEHialfmuBBQP6A4Qrprq5OVfW37PRR3j5ELqxss1yVqOtnepnHVP9aJ7xS" crossorigin="anonymous"></script>
+        <script src="//cdnjs.cloudflare.com/ajax/libs/x-editable/1.5.0/bootstrap3-editable/js/bootstrap-editable.min.js"></script>
+        <script async src="https://www.googletagmanager.com/gtag/js?id=UA-59749785-1"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+
+            gtag('config', 'UA-59749785-1');
+        </script>
+            </body>
+</html>

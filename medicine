@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="google-site-verification" content="J-x6_veFjgoAKPdI8HUvoUjsMP6PeRx_Bctlz0Po0hU" />
+        <meta name="description" content="Combat Log Viewer and Analyzer for Star Wars: The Old Republic" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Parsely.io" />
+                <meta id="open-graph-title" property="og:title" content="Parsely - Combat Styles - Medicine / Sawbones" />
+        <meta id="open-graph-description" property="og:description" content="Combat Log Viewer and Analyzer for Star Wars: The Old Republic" />
+        <meta id="open-graph-image" property="og:image" content="https://parsely.io/img/icons/blizz_dark.png" />
+                <meta id="open-graph-image-width" property="og:image:width" content="50" />
+        <meta id="open-graph-image-height" property="og:image:height" content="50" />
+        <title>Parsely - Combat Styles - Medicine / Sawbones</title>
+        <link rel="stylesheet" href="/css/light.css?v=1.18">
+        <link href="//cdnjs.cloudflare.com/ajax/libs/x-editable/1.5.0/bootstrap3-editable/css/bootstrap-editable.css" rel="stylesheet"/>
+        <link rel="stylesheet" href="/css/parser.css?v=1.50">
+        <link rel="stylesheet" href="/css/form.css">
+        <link rel="stylesheet" href="/css/fa-font.css">
+        <script src="https://www.gstatic.com/charts/loader.js"></script>
+        <script>
+            google.charts.load('current', {language: '', packages: ['corechart', 'timeline', 'line']});
+        </script>
+    </head>
+    <body class="light" data-language="en">
+        <div class="navbar navbar-default navbar-fixed-top">
+            <div class="container">
+                <div class="navbar-header">
+                    <a class="navbar-brand" href="/">Parsely</a>
+                </div>
+                <div class="nav-header collapse">
+                    <span class="dropdown-toggle fa fa-bars" data-toggle="collapse" data-target="#menu-toggle"></span>
+                    <div class="menu-toggle collapse" id="menu-toggle">
+                        <ul class="nav navbar-nav">
+                            <li class="leaderboard-dropdown">
+                                <a class="btn btn-secondary dropdown-toggle" href="#" role="button" id="leaderboard-dropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Leaderboards
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="leaderboard-dropdown">
+                                    <a href="/parser/leaderboard">DPS Parse Leaderboard</a>
+                                    <a href="/parser/guilds">Guild Leaderboard</a>
+                                    <a href="/parser/operations">Operations Leaderboard</a>
+                                    <a href="/parser/challenges">Challenges Leaderboard</a>
+                                    <a href="/parser/history">History</a>
+                                                                    </div>
+                            </li>
+                            <li class="leaderboard-list"><a href="/parser/leaderboard">DPS Parse Leaderboard</a></li>
+                            <li class="leaderboard-list"><a href="/parser/guilds">Guild Leaderboard</a></li>
+                            <li class="leaderboard-list"><a href="/parser/operations">Operations Leaderboard</a></li>
+                            <li class="leaderboard-list"><a href="/parser/challenges">Challenges Leaderboard</a></li>
+                            <li class="leaderboard-list"><a href="/parser/history">History</a></li>
+                                                        <li class="leaderboard-list"><a href="/parser/stats">Parse Statistics</a></li>
+                            <li class="leaderboard-list"><a href="/parser/operation-stats">Operations Statistics</a></li>
+                            <li class="leaderboard-list"><a href="/parser/challenge-stats">Challenges Statistics</a></li>
+                            <li class="leaderboard-list"><a href="/parser/abilities">Abilities</a></li>
+                            <li class="leaderboard-list"><a href="/parser/combat-styles">Combat Styles</a></li>
+                            <li class="leaderboard-list"><a href="/data/damaging-abilities">Damaging Abilities</a></li>
+                            <li class="leaderboard-list"><a href="/parser/reference">Ability Search</a></li>
+                            <li class="stats-dropdown">
+                                <a class="btn btn-secondary dropdown-toggle" href="#" role="button" id="stats-dropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Stats
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="stats-dropdown">
+                                    <a href="/parser/stats">Parse Statistics</a>
+                                    <a href="/parser/operation-stats">Operations Statistics</a>
+                                    <a href="/parser/challenge-stats">Challenges Statistics</a>
+                                </div>
+                            </li>
+                            <li class="abilities-dropdown">
+                                <a class="btn btn-secondary dropdown-toggle" href="#" role="button" id="abilities-dropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Abilities
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="abilities-dropdown">
+                                    <a href="/parser/abilities">Abilities</a>
+                                    <a href="/parser/combat-styles">Combat Styles</a>
+                                    <a href="/data/damaging-abilities">Damaging Abilities</a>
+                                    <a href="/parser/reference">Search</a>
+                                </div>
+                            </li>
+                            <li><a href="/calculator">Calculator</a></li>
+                            <li class="nav-search-btn"><a href="/parser/search">Search</a></li>
+                                                        <li><a href="https://legends.parsely.io" target="_new">Legends</a></li>
+                            <li><a href="https://pazaak.parsely.io" target="_new">Pazaak</a></li>
+                        </ul>
+                                                <ul class="nav navbar-nav navbar-right">
+                            <li class="nav-register-btn"><a href="/register">Register</a></li>
+                            <li class="nav-login-btn"><a href="/login">Login</a></li>
+                                                        <a class="btn btn-default btn-theme" id="change-theme" title="Dark Mode"><i class="far fa-moon"></i></a>
+                                                    </ul>
+                       <form class="navbar-form hidden login-form" role="search" method="post" action="/login">
+                            <div class="form-group">
+                                <input type="text" class="form-control" name="username" placeholder="Username">
+                            </div>
+                            <div class="form-group">
+                                <input type="password" class="form-control" name="password" placeholder="Password">
+                            </div>
+                            <button type="submit" class="btn btn-default">Login</button>
+                        </form>
+                                                <form class="navbar-form hidden search-form" role="search" method="post" action="/parser/search">
+                            <div class="form-group">
+                                <input type="text" class="form-control search-field" name="search" placeholder="Player Name">
+                            </div>
+                            <button type="submit" class="btn btn-default search-btn">Search</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+                        <div class="container register combat-style-container">
+    <div class="row center">
+        <div class="col-lg-12 col-sm-12 col-12">
+            <form method="get" action="/parser/abilities" class="form-inline" id="combat-style-form">
+                <div class="form-group">
+                    <select name="class" class="form-control" id="combat-style">
+                        <option value="advanced-prototype">Advanced Prototype / Tactics</option>
+                        <option value="annihilation">Annihilation / Watchman</option>
+                        <option value="arsenal">Arsenal / Gunnery</option>
+                        <option value="bodyguard">Bodyguard / Combat Medic</option>
+                        <option value="carnage">Carnage / Combat</option>
+                        <option value="concealment">Concealment / Scrapper</option>
+                        <option value="corruption">Corruption / Seer</option>
+                        <option value="darkness">Darkness / Kinetic Combat</option>
+                        <option value="deception">Deception / Infiltration</option>
+                        <option value="engineering">Engineering / Saboteur</option>
+                        <option value="fury">Fury / Concentration</option>
+                        <option value="hatred">Hatred / Serenity</option>
+                        <option value="immortal">Immortal / Defense</option>
+                        <option value="innovative-ordnance">Innovative Ordnance / Assault Specialist</option>
+                        <option value="lethality">Lethality / Ruffian</option>
+                        <option value="lightning">Lightning / Telekinetics</option>
+                        <option value="madness">Madness / Balance</option>
+                        <option value="marksmanship">Marksmanship / Sharpshooter</option>
+                        <option selected value="medicine">Medicine / Sawbones</option>
+                        <option value="pyrotech">Pyrotech / Plasmatech</option>
+                        <option value="rage">Rage / Focus</option>
+                        <option value="shield-tech">Shield Tech / Shield Specialist</option>
+                        <option value="vengeance">Vengeance / Vigilance</option>
+                        <option value="virulence">Virulence / Dirty Fighting</option>
+                    </select>
+                </div>               
+                <div class="form-group">
+                    <button id="update-combat-style" class="btn btn-default">Show</button>
+                </div>
+                <div class="form-group">
+                    <button type="button" class="btn btn-default" id="combat-style-button"><span class="glyphicon glyphicon-link" aria-hidden="true"></span></button>&nbsp;
+                    <span class="language" data-lang="de">DE</span>&nbsp;<span class="language active" data-lang="en">EN</span>&nbsp;<span class="language" data-lang="fr">FR</span>                </div>
+            </form>
+                        <div class="combat-style imperial">
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">78</div>
+                                                    <div class="combat-style-name">
+                                MEDICINE                            </div>
+                                                                        <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Curative Jolt</strong><br>Passive<p>Kolto Infusion grants Curative Jolt, increasing the critical chance of your next Surgical Probe by 100%. This effect can only occur once every 18 seconds.</p>" style='background-image: url("/img/icons/abl_ag_op_curative_swell.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">73</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3402120904572928" data-level="73" data-html="true" title="<strong>Evasive Imperative</strong><br>Passive<p>Every time you get attacked, the active cooldown of your Evasion is reduced by 3 seconds. This effect cannot occur more than once every 1.5 seconds.</p>" style='background-image: url("/img/icons/sprint.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16140915185555798034" data-level="73" data-html="true" title="<strong>Jarring Strike</strong><br>Passive<p>When used from stealth, Backstab and Lethal Strike interrupt and knock down the target for 3 seconds. Player targets are immobilized for 3 seconds, rather than being knocked down.</p>" style='background-image: url("/img/icons/damagevulnerability.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141035539650347742" data-level="73" data-html="true" title="<strong>Blow for Blow</strong><br>Passive<p>Activating Evasion grants Blow for Blow, returning 150% of direct single target tech and Force damage taken back to the attacker while Evasion is active.</p>" style='background-image: url("/img/icons/abl_ag_op_eye_for_an_eye.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Tactical Medicine</strong><br>Passive<p>Executing a Tactical Advantage with a healing ability increases all healing done by 3% for 6 seconds. In addition, the range of Toxic Haze is increased by 30 meters.</p>" style='background-image: url("/img/icons/abl_ag_op_tactical_med.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">68</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="2144558775271424" data-level="68" data-html="true" title="<strong>Infiltrate</strong><p>Cloaks all group members within 10 meters of you in a temporary stealth field that lasts X seconds. Cannot be used in combat. Only usable while in stealth mode.</p>" style='background-image: url("/img/icons/abl_ag_op_infiltrate.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="814819720560640" data-level="68" data-html="true" title="<strong>Flash Bang</strong><p>Detonates a flash bang that blinds the target for X seconds. Damage causes this effect to end prematurely. When Flash Bang ends it leaves behind Flash Powder that reduces the target's accuracy by 20% for 8 seconds.</p>" style='background-image: url("/img/icons/flashbang.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3704525256916992" data-level="68" data-html="true" title="<strong>Holotraverse</strong><p>Supercharge your stealth generator, generating a Tactical Advantage and quickly moving you to a friendly or enemy target and increasing your movement speed by 75% for X. Can be used while immobilized and purges any movement impairing effects. Does not break stealth. Cannot be used against enemy targets in cover.</p>" style='background-image: url("/img/icons/op_teleport.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Medical Consult</strong><br>Passive<p>Increases the critical chance of Kolto Probe by 3%. Additionally, Kolto Infusion makes its target resistant for 45 seconds. Resistant targets have their elemental and internal damage reduction increased by 3%.</p>" style='background-image: url("/img/icons/diagnosticscan.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">64</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3402112314638336" data-level="64" data-html="true" title="<strong>Med Shield</strong><br>Passive<p>Your Shield Probe heals you for 5% of your maximum health when it collapses.</p>" style='background-image: url("/img/icons/medshield.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3402125199540224" data-level="64" data-html="true" title="<strong>Endorphin Rush</strong><br>Passive<p>Adrenaline Probe now immediately restores 15 additional energy.</p>" style='background-image: url("/img/icons/antitoxinprobe.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141159329606000054" data-level="64" data-html="true" title="<strong>Evasive Screen</strong><br>Passive<p>When activated, Cloaking Screen grants 2 seconds of Evasion.</p>" style='background-image: url("/img/icons/abl_ag_op_evasive_screen.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">60</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Kolto Waves</strong><p>Heals up to 8 allies that remain within 8 meters of the targeted area for X health over the channel duration. Depletes 28 energy over the duration of the channel.</p>" style='background-image: url("/img/icons/abl_ag_op_kolto_waves.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Accomplished Doctor</strong><br>Passive<p>Increases the critical healing bonus of Kolto Injection and Kolto Infusion by 10%. In addition, healing a target with Surgical Probe or Kolto Infusion will refresh the duration of your Kolto Probe on that target, if that target has 2 stacks of your Kolto Probe.</p>" style='background-image: url("/img/icons/accomplishedsawbones.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">51</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3403499589074944" data-level="51" data-html="true" title="<strong>Infiltrator</strong><br>Passive<p>Increases movement speed by 15% and effective stealth level by 3.</p>" style='background-image: url("/img/icons/stealth.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3403551128682496" data-level="51" data-html="true" title="<strong>Advanced Cloaking</strong><br>Passive<p>Reduces the cooldown of Cloaking Screen by 30 seconds and activating Cloaking Screen increases movement speed by 50% for X seconds.</p>" style='background-image: url("/img/icons/coveredescape.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16140911614445856699" data-level="51" data-html="true" title="<strong>Chem-resistant Inlays</strong><br>Passive<p>Increases damage reduction by 5%.</p>" style='background-image: url("/img/icons/armorunderlay3.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Surgical Precision</strong><br>Passive<p>Increases the max stack limit of Tactical Advantage by 1. In addition, Surgical Probe immediately re-grants Tactical Advantage once every 10 seconds.</p>" style='background-image: url("/img/icons/surveyorskit.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">47</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Surgical Probe</strong><p>Executes your Tactical Advantage to summon a probe that instantly heals the target for X. Requires and consumes Tactical Advantage.</p>" style='background-image: url("/img/icons/advancedmedicalprobe.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">43</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4474995145179136" data-level="43" data-html="true" title="<strong>Stim Burst</strong><br>Passive<p>Activating Stim Boost increases your healing done by 15% for 15 seconds.</p>" style='background-image: url("/img/icons/agesmu_stim_burst_7_0_imp.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4309969616764928" data-level="43" data-html="true" title="<strong>Tactical Overdrive</strong><p>Resets the cooldown of Stim Boost, Recuperative Nanotech, Toxin Scan, and Shield Probe and increases your Mastery by 20% for X seconds. While Tactical Overdrive is active, you are immune to pushback and interrupts.</p>" style='background-image: url("/img/icons/Unstable_Stimpack_6_0.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4474999440146432" data-level="43" data-html="true" title="<strong>Tactical Effectiveness</strong><br>Passive<p>Having a Tactical Advantage increases all damage and healing dealt by 5%.</p>" style='background-image: url("/img/icons/agesmu_tac_stims_imp.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Patient Studies</strong><br>Passive<p>Increases the speed at which Diagnostic Scan channels by 30%. In addition, critical Diagnostic Scan heals restore 2 energy.</p>" style='background-image: url("/img/icons/imperialdatapad.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">39</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4474986555244544" data-level="39" data-html="true" title="<strong>Nanotech Stim</strong><br>Passive<p>For each target affected by Recuperative Nanotech, the cooldown of Stim Boost is reduced by 2 seconds.</p>" style='background-image: url("/img/icons/upgrade_cooldown.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4474982260277248" data-level="39" data-html="true" title="<strong>Nano Mark</strong><br>Passive<p>Initial target of Recuperative Nanotech receives 10% increased healing from you for the duration of Recuperative Nanotech.</p>" style='background-image: url("/img/icons/upgrade_damageSustained.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4474990850211840" data-level="39" data-html="true" title="<strong>Critical Nanotech</strong><br>Passive<p>For each subsequent target affected by Recuperative Nanotech, the critical hit chance of Recuperative Nanotech is increased by 10%.</p>" style='background-image: url("/img/icons/upgrade_critChance.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">35</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Recuperative Nanotech</strong><p>Heals the target and up to 3 allies within 10 meters for X over Y seconds and Invigorates them for 45 seconds. Invigorated targets receive 3% more healing from all sources.</p>" style='background-image: url("/img/icons/recuperativenanotech.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Medical Engineering</strong><br>Passive<p>Each tick of Kolto Waves, Kolto Probe, and Recuperative Nanotech has a 10% chance to grant Tactical Advantage. This effect cannot occur more than once every 6 seconds.</p>" style='background-image: url("/img/icons/luminescentcells1.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">27</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4474810461585408" data-level="27" data-html="true" title="<strong>Curbing Strategies</strong><br>Passive<p>Overload Shot and Noxious Knives reduce the movement speed of targets they damage by 40% for X. In addition, Noxious Knives deals 25% more damage.</p>" style='background-image: url("/img/icons/abl_ag_op_noxious_knives.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4474965080408064" data-level="27" data-html="true" title="<strong>Clever Countermeasures</strong><br>Passive<p>Increases the duration of Evasion by 2 seconds. In addition, activating Evasion grants a Tactical Advantage.</p>" style='background-image: url("/img/icons/evasion.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="814802540691456" data-level="27" data-html="true" title="<strong>Debilitate</strong><p>Deals Y energy damage and stuns the target for X seconds.</p>" style='background-image: url("/img/icons/hamstring.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">23</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4474973670342656" data-level="23" data-html="true" title="<strong>Kolto Stim</strong><br>Passive<p>Kolto Injection heals for 10% more and when used on yourself grants an additional Tactical Advantage.</p>" style='background-image: url("/img/icons/upgrade_lessCost_AP.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4474969375375360" data-level="23" data-html="true" title="<strong>Kolto Burst</strong><br>Passive<p>Kolto Injection heals up to 8 allies within 8 meters of you for X when used on yourself.</p>" style='background-image: url("/img/icons/upgrade_increaseTargets.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4474977965309952" data-level="23" data-html="true" title="<strong>Reactive Substance</strong><br>Passive<p>Kolto Injection applies a reactive substance to the target for X seconds. If the target is dealt damage during this time, they heal for Y and the effect is removed. Stacks up to 2 times.</p>" style='background-image: url("/img/icons/upgrade_buff.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Surprise Surgery</strong><br>Passive<p>Exiting Stealth mode grants 2 stacks of Tactical Advantage. Additionally, Diagnostic Scan can now be channeled while moving.</p>" style='background-image: url("/img/icons/supriseadvantage.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">15</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Stim Boost</strong><p>Inject yourself with a specially-engineered Imperial stim, immediately gaining Tactical Advantage and boosting alacrity by 10% for X seconds. Stim Boost grants Enduring Kolto when activated, making your next Kolto Infusion or Kolto Injection activate instantly. Does not break stealth.</p>" style='background-image: url("/img/icons/stimulants.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Kolto Injection</strong><p>Heals a friendly target for X and grants a Tactical Advantage.</p>" style='background-image: url("/img/icons/koltoinfusion.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Surgical Steadiness</strong><br>Passive<p>Reduces the pushback suffered while activating healing abilities by 70%, and reduces the threat generated by heals by 10%. In addition, expending all charges of Exfiltrate grants Unshakable for 4 seconds.</p>" style='background-image: url("/img/icons/firstaid.png")'></div>
+                        </div>
+                                            </div>
+                            </div>
+            <div class="combat-style republic">
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">78</div>
+                                                    <div class="combat-style-name">
+                                SAWBONES                            </div>
+                                                                        <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Bootlegged Remedy</strong><br>Passive<p>Kolto Pack grants Bootlegged Remedy, increasing the critical chance of your next Emergency Medpac by 100%. This effect can only occur once every 18 seconds.</p>" style="background-image: url('/img/icons/abl_sm_sc_panacean_punch.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">73</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3405891885858816" data-level="73" data-html="true" title="<strong>Scramble</strong><br>Passive<p>Every time you get attacked, the active cooldown of your Dodge is reduced by 3 seconds. This effect cannot occur more than once every 1.5 seconds.</p>" style='background-image: url("/img/icons/sprint.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141008637672618727" data-level="73" data-html="true" title="<strong>Back At Ya</strong><br>Passive<p>Activating Dodge grants Back At Ya, returning 150% of direct single target tech and Force damage taken back to the attacker while Dodge is active.</p>" style='background-image: url("/img/icons/abl_sm_sc_had_it_coming.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141137683461757393" data-level="73" data-html="true" title="<strong>K.O.</strong><br>Passive<p>When used from stealth, Back Blast and Point Blank Shot interrupt and knock down the target for 3 seconds. Player targets are immobilized for 3 seconds, rather than being knocked down.</p>" style='background-image: url("/img/icons/damagevulnerability.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Bedside Manner</strong><br>Passive<p>Exploiting an Upper Hand with a healing ability increases all healing done by 3% for 6 seconds. In addition, the range of Bushwhack is increased by 30 meters.</p>" style="background-image: url('/img/icons/abl_sm_sc_bedside_manner.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">68</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="2145168660627456" data-level="68" data-html="true" title="<strong>Smuggle</strong><p>Cloaks all group members within 10 meters of you in a temporary stealth field that lasts X seconds. Cannot be used in combat. Only usable while in stealth mode.</p>" style='background-image: url("/img/icons/abl_sm_sc_Smuggle.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="807200448577536" data-level="68" data-html="true" title="<strong>Flash Grenade</strong><p>Lobs a flash grenade that blinds the target for X seconds. Damage causes this effect to end prematurely. When Flash Grenade ends it leaves behind Flash Powder that reduces the target's accuracy by 20% for 8 seconds.</p>" style='background-image: url("/img/icons/flashGrenade.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3675615832047616" data-level="68" data-html="true" title="<strong>Trick Move</strong><p>Override your stealth generator, generating an Upper Hand and quickly moving you to a friendly or enemy target and increasing your movement speed by 75% for X. Can be used while immobilized and purges any movement impairing effects. Does not break stealth. Cannot be used against enemy targets in cover.</p>" style='background-image: url("/img/icons/scound_trick_move.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Healing Hand</strong><br>Passive<p>Increases the critical chance of Slow-release Medpac by 3%. Additionally, Kolto Pack makes its target resistant for 45 seconds. Resistant targets have their elemental and internal damage reduction increased by 3%.</p>" style="background-image: url('/img/icons/firstaid.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">64</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3405844641218560" data-level="64" data-html="true" title="<strong>Med Screen</strong><br>Passive<p>Your Defense Screen heals you for 5% of your maximum health when it collapses.</p>" style='background-image: url("/img/icons/medshield.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3405861821087744" data-level="64" data-html="true" title="<strong>Keep Cool</strong><br>Passive<p>Cool Head now immediately restores 15 additional energy.</p>" style='background-image: url("/img/icons/coolhead.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141084787199278405" data-level="64" data-html="true" title="<strong>Skedaddle</strong><br>Passive<p>When activated, Disappearing Act grants 2 seconds of Dodge.</p>" style='background-image: url("/img/icons/abl_sm_sc_skedaddle.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">60</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Kolto Waves</strong><p>Heals up to 8 allies that remain within 8 meters of the targeted area for X health over the channel duration. Depletes 28 energy over the duration of the channel.</p>" style='background-image: url("/img/icons/abl_sm_sc_kolto_waves.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Accomplished Sawbones</strong><br>Passive<p>Increases the critical healing bonus of Underworld Medicine and Kolto Pack by 10%. In addition, healing a target with Emergency Medpac or Kolto Pack will refresh the duration of your Slow-release Medpac on that target, if that target has 2 stacks of your Slow-release Medpac.</p>" style="background-image: url('/img/icons/accomplishedsawbones.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">51</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3405848936185856" data-level="51" data-html="true" title="<strong>Flee the Scene</strong><br>Passive<p>Reduces the cooldown of Disappearing Act by 30 seconds and activating Disappearing Act increases movement speed by 50% for X seconds.</p>" style='background-image: url("/img/icons/coveredescape.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3405831756316672" data-level="51" data-html="true" title="<strong>Sneaky</strong><br>Passive<p>Increases movement speed by 15% and effective stealth level by 3.</p>" style='background-image: url("/img/icons/stealth.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16140997159477688003" data-level="51" data-html="true" title="<strong>Scar Tissue</strong><br>Passive<p>Increases damage reduction by 5%.</p>" style='background-image: url("/img/icons/cyberneticexperiement.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Emergent Emergencies</strong><br>Passive<p>Increases the max stack limit of Upper Hand by 1. In addition, Emergency Medpac immediately regrants Upper Hand once every 10 seconds.</p>" style="background-image: url('/img/icons/mirilanyouthleader.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">47</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Emergency Medpac</strong><p>Exploits Upper Hand to instantly heal the target for X. Requires and consumes Upper Hand.</p>" style='background-image: url("/img/icons/koltoinfusion.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">43</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4525233377640448" data-level="43" data-html="true" title="<strong>Healer's Edge</strong><br>Passive<p>Having an Upper Hand increases all damage and healing dealt by 5%.</p>" style='background-image: url("/img/icons/agesmu_tac_stims_rep.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4525241967575040" data-level="43" data-html="true" title="<strong>In the Zone</strong><br>Passive<p>Activating Pugnacity increases your healing done by 15% for 15 seconds.</p>" style='background-image: url("/img/icons/agesmu_taccrit_7_0_rep.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4327347054444544" data-level="43" data-html="true" title="<strong>Hot Streak</strong><p>Resets the cooldown of Pugnacity, Kolto Cloud, Blood Boiler, Point Blank Shot, and Defense Screen and increases your Mastery by 20% for X seconds.</p>" style='background-image: url("/img/icons/Spinning_Blaster_6_0.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Patient Studies</strong><br>Passive<p>Increases the speed at which Diagnostic Scan channels by 30%. In addition, critical Diagnostic Scan heals restore 2 energy.</p>" style="background-image: url('/img/icons/republicdatapad.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">39</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4525491075678208" data-level="39" data-html="true" title="<strong>Critical Cloud</strong><br>Passive<p>For each subsequent target affected by Kolto Cloud, the critical hit chance of Kolto Cloud is increased by 10%.</p>" style='background-image: url("/img/icons/upgrade_critChance.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4525508255547392" data-level="39" data-html="true" title="<strong>Nutrient Rich Technologies</strong><br>Passive<p>For each target affected by Kolto Cloud, the cooldown of Pugnacity is reduced by 2 seconds.</p>" style='background-image: url("/img/icons/upgrade_cooldown.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4525503960580096" data-level="39" data-html="true" title="<strong>Kolto Mark</strong><br>Passive<p>The initial target of Kolto Cloud receives 10% increased healing from you for the duration of Kolto Cloud.</p>" style='background-image: url("/img/icons/upgrade_damageSustained.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">35</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Kolto Cloud</strong><p>Heals the target and up to 3 allies within 10 meters for X over Y seconds and Invigorates them for 45 seconds. Invigorated targets receive 3% more healing from all sources.</p>" style='background-image: url("/img/icons/recuperativenanotech.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Medpac Mastery</strong><br>Passive<p>Each tick of Slow-release Medpac, Kolto Cloud, and Kolto Waves has a 10% chance to grant Upper Hand. This effect cannot occur more than once every 6 seconds.</p>" style="background-image: url('/img/icons/medkit.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">27</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4525010039341056" data-level="27" data-html="true" title="<strong>Curbing Strategies</strong><br>Passive<p>Quick Shot and Lacerating Blast reduce the movement speed of targets they damage by 40% for X. In addition, Lacerating Blast deals 25% more damage.</p>" style='background-image: url("/img/icons/abl_ag_op_noxious_knives.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4525246262542336" data-level="27" data-html="true" title="<strong>Clever Surrender</strong><br>Passive<p>Increases the duration of Dodge by 2 seconds. In addition, activating Dodge grants an Upper Hand.</p>" style='background-image: url("/img/icons/evasion.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="807178973741056" data-level="27" data-html="true" title="<strong>Dirty Kick</strong><p>Stuns the target for X seconds and deals Y kinetic damage.</p>" style='background-image: url("/img/icons/dirtyKick.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">23</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4525263442411520" data-level="23" data-html="true" title="<strong>Underworld Tactics</strong><br>Passive<p>Underworld Medicine heals for 10% more and when used on yourself grants an additional Upper Hand.</p>" style='background-image: url("/img/icons/upgrade_lessCost_AP.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4525254852476928" data-level="23" data-html="true" title="<strong>Medical Burst</strong><br>Passive<p>Underworld Medicine heals up to 8 allies within 8 meters of you for X when used on yourself.</p>" style='background-image: url("/img/icons/upgrade_increaseTargets.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4525250557509632" data-level="23" data-html="true" title="<strong>Reactive Substance</strong><br>Passive<p>Underworld Medicine applies a reactive substance to the target for X seconds. If the target is dealt damage during this time, they heal for Y and the effect is removed. Stacks up to 2 times.</p>" style='background-image: url("/img/icons/upgrade_buff.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Smuggled Med Delivery</strong><br>Passive<p>Exiting Stealth grants 2 stacks of Upper Hand. Additionally, Diagnostic Scan can now be channeled while moving.</p>" style="background-image: url('/img/icons/assaulttech.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">15</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Pugnacity</strong><p>Psych yourself up, immediately gaining Upper Hand and boosting alacrity by 10% for X seconds. Pugnacity grants Prolonged Prescription when activated, making your next Kolto Pack or Underworld Medicine activate instantly. Does not break stealth.</p>" style='background-image: url("/img/icons/combattechnique.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Underworld Medicine</strong><p>Heals a friendly target for X and grants Upper Hand.</p>" style='background-image: url("/img/icons/underworldmedicine.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Smuggled Technology</strong><br>Passive<p>Reduces the pushback suffered while activating healing abilities by 70%, and reduces the threat generated by heals by 10%. In addition, expending all charges of Scamper grants Unshakable for 4 seconds.</p>" style="background-image: url('/img/icons/medicalcrate.png')"></div>
+                        </div>
+                                            </div>
+                            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+const mirrorAbilities = {"3401961990782976":"3406424461803520","2278046358831104":"2276199522893824","16141010590740544403":"16140969268826580684","4474973670342656":"4525263442411520","4474969375375360":"4525254852476928","4474977965309952":"4525250557509632","16141111700969235905":"16141087399382317263","4474810461585408":"4525010039341056","4474965080408064":"4525246262542336","814802540691456":"807178973741056","2280052108558336":"807544045961216","815232037421056":"1147159994957824","4474986555244544":"4525508255547392","4474982260277248":"4525503960580096","4474990850211840":"4525491075678208","4474995145179136":"4525241967575040","2279936144441344":"2281701376000000","4309969616764928":"4327347054444544","4474999440146432":"4525233377640448","815240627355648":"807518276157440","3403499589074944":"3405831756316672","2280533144895488":"2281714260901888","3403551128682496":"3405848936185856","16140911614445856699":"16140997159477688003","3402082249867264":"3406411576901632","16141143445059586156":"16140968825288973282","3402112314638336":"3405844641218560","3402125199540224":"3405861821087744","16141159329606000054":"16141084787199278405","2144558775271424":"2145168660627456","814819720560640":"807200448577536","3704525256916992":"3675615832047616","16141170155659789171":"16141016054186607526","3402120904572928":"3405891885858816","16141043224987161177":"16140979641860218222","16140915185555798034":"16141137683461757393","16141035539650347742":"16141008637672618727","4085828158488576":"4085003524767744","3406424461803520":"3401961990782976","2276199522893824":"2278046358831104","16140969268826580684":"16141010590740544403","4525263442411520":"4474973670342656","4525254852476928":"4474969375375360","4525250557509632":"4474977965309952","16141087399382317263":"16141111700969235905","4525010039341056":"4474810461585408","4525246262542336":"4474965080408064","807178973741056":"814802540691456","1147159994957824":"815232037421056","807544045961216":"2280052108558336","4525491075678208":"4474990850211840","4525508255547392":"4474986555244544","4525503960580096":"4474982260277248","4525233377640448":"4474999440146432","2281701376000000":"2279936144441344","4525241967575040":"4474995145179136","4327347054444544":"4309969616764928","807518276157440":"815240627355648","2281714260901888":"2280533144895488","3405848936185856":"3403551128682496","3405831756316672":"3403499589074944","16140997159477688003":"16140911614445856699","3406411576901632":"3402082249867264","16140968825288973282":"16141143445059586156","3405844641218560":"3402112314638336","3405861821087744":"3402125199540224","16141084787199278405":"16141159329606000054","2145168660627456":"2144558775271424","807200448577536":"814819720560640","16141016054186607526":"16141170155659789171","3675615832047616":"3704525256916992","3405891885858816":"3402120904572928","16140979641860218222":"16141043224987161177","16141008637672618727":"16141035539650347742","16141137683461757393":"16140915185555798034","4085003524767744":"4085828158488576"};
+</script>        <script src="https://code.jquery.com/jquery-2.2.4.min.js" integrity="sha256-BbhdlvQf/xTY9gja0Dq3HiwQF8LaCRTXxZKRutelT44=" crossorigin="anonymous"></script>
+        <script type="text/javascript" src="/js/swtor.js?v=1.65"></script>
+        <script type="text/javascript" src="/js/jquery.tablesorter.min.js"></script>
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js" integrity="sha384-0mSbJDEHialfmuBBQP6A4Qrprq5OVfW37PRR3j5ELqxss1yVqOtnepnHVP9aJ7xS" crossorigin="anonymous"></script>
+        <script src="//cdnjs.cloudflare.com/ajax/libs/x-editable/1.5.0/bootstrap3-editable/js/bootstrap-editable.min.js"></script>
+        <script async src="https://www.googletagmanager.com/gtag/js?id=UA-59749785-1"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+
+            gtag('config', 'UA-59749785-1');
+        </script>
+            </body>
+</html>

@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="google-site-verification" content="J-x6_veFjgoAKPdI8HUvoUjsMP6PeRx_Bctlz0Po0hU" />
+        <meta name="description" content="Combat Log Viewer and Analyzer for Star Wars: The Old Republic" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Parsely.io" />
+                <meta id="open-graph-title" property="og:title" content="Parsely - Combat Styles - Madness / Balance" />
+        <meta id="open-graph-description" property="og:description" content="Combat Log Viewer and Analyzer for Star Wars: The Old Republic" />
+        <meta id="open-graph-image" property="og:image" content="https://parsely.io/img/icons/blizz_dark.png" />
+                <meta id="open-graph-image-width" property="og:image:width" content="50" />
+        <meta id="open-graph-image-height" property="og:image:height" content="50" />
+        <title>Parsely - Combat Styles - Madness / Balance</title>
+        <link rel="stylesheet" href="/css/light.css?v=1.18">
+        <link href="//cdnjs.cloudflare.com/ajax/libs/x-editable/1.5.0/bootstrap3-editable/css/bootstrap-editable.css" rel="stylesheet"/>
+        <link rel="stylesheet" href="/css/parser.css?v=1.50">
+        <link rel="stylesheet" href="/css/form.css">
+        <link rel="stylesheet" href="/css/fa-font.css">
+        <script src="https://www.gstatic.com/charts/loader.js"></script>
+        <script>
+            google.charts.load('current', {language: '', packages: ['corechart', 'timeline', 'line']});
+        </script>
+    </head>
+    <body class="light" data-language="en">
+        <div class="navbar navbar-default navbar-fixed-top">
+            <div class="container">
+                <div class="navbar-header">
+                    <a class="navbar-brand" href="/">Parsely</a>
+                </div>
+                <div class="nav-header collapse">
+                    <span class="dropdown-toggle fa fa-bars" data-toggle="collapse" data-target="#menu-toggle"></span>
+                    <div class="menu-toggle collapse" id="menu-toggle">
+                        <ul class="nav navbar-nav">
+                            <li class="leaderboard-dropdown">
+                                <a class="btn btn-secondary dropdown-toggle" href="#" role="button" id="leaderboard-dropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Leaderboards
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="leaderboard-dropdown">
+                                    <a href="/parser/leaderboard">DPS Parse Leaderboard</a>
+                                    <a href="/parser/guilds">Guild Leaderboard</a>
+                                    <a href="/parser/operations">Operations Leaderboard</a>
+                                    <a href="/parser/challenges">Challenges Leaderboard</a>
+                                    <a href="/parser/history">History</a>
+                                                                    </div>
+                            </li>
+                            <li class="leaderboard-list"><a href="/parser/leaderboard">DPS Parse Leaderboard</a></li>
+                            <li class="leaderboard-list"><a href="/parser/guilds">Guild Leaderboard</a></li>
+                            <li class="leaderboard-list"><a href="/parser/operations">Operations Leaderboard</a></li>
+                            <li class="leaderboard-list"><a href="/parser/challenges">Challenges Leaderboard</a></li>
+                            <li class="leaderboard-list"><a href="/parser/history">History</a></li>
+                                                        <li class="leaderboard-list"><a href="/parser/stats">Parse Statistics</a></li>
+                            <li class="leaderboard-list"><a href="/parser/operation-stats">Operations Statistics</a></li>
+                            <li class="leaderboard-list"><a href="/parser/challenge-stats">Challenges Statistics</a></li>
+                            <li class="leaderboard-list"><a href="/parser/abilities">Abilities</a></li>
+                            <li class="leaderboard-list"><a href="/parser/combat-styles">Combat Styles</a></li>
+                            <li class="leaderboard-list"><a href="/data/damaging-abilities">Damaging Abilities</a></li>
+                            <li class="leaderboard-list"><a href="/parser/reference">Ability Search</a></li>
+                            <li class="stats-dropdown">
+                                <a class="btn btn-secondary dropdown-toggle" href="#" role="button" id="stats-dropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Stats
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="stats-dropdown">
+                                    <a href="/parser/stats">Parse Statistics</a>
+                                    <a href="/parser/operation-stats">Operations Statistics</a>
+                                    <a href="/parser/challenge-stats">Challenges Statistics</a>
+                                </div>
+                            </li>
+                            <li class="abilities-dropdown">
+                                <a class="btn btn-secondary dropdown-toggle" href="#" role="button" id="abilities-dropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Abilities
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="abilities-dropdown">
+                                    <a href="/parser/abilities">Abilities</a>
+                                    <a href="/parser/combat-styles">Combat Styles</a>
+                                    <a href="/data/damaging-abilities">Damaging Abilities</a>
+                                    <a href="/parser/reference">Search</a>
+                                </div>
+                            </li>
+                            <li><a href="/calculator">Calculator</a></li>
+                            <li class="nav-search-btn"><a href="/parser/search">Search</a></li>
+                                                        <li><a href="https://legends.parsely.io" target="_new">Legends</a></li>
+                            <li><a href="https://pazaak.parsely.io" target="_new">Pazaak</a></li>
+                        </ul>
+                                                <ul class="nav navbar-nav navbar-right">
+                            <li class="nav-register-btn"><a href="/register">Register</a></li>
+                            <li class="nav-login-btn"><a href="/login">Login</a></li>
+                                                        <a class="btn btn-default btn-theme" id="change-theme" title="Dark Mode"><i class="far fa-moon"></i></a>
+                                                    </ul>
+                       <form class="navbar-form hidden login-form" role="search" method="post" action="/login">
+                            <div class="form-group">
+                                <input type="text" class="form-control" name="username" placeholder="Username">
+                            </div>
+                            <div class="form-group">
+                                <input type="password" class="form-control" name="password" placeholder="Password">
+                            </div>
+                            <button type="submit" class="btn btn-default">Login</button>
+                        </form>
+                                                <form class="navbar-form hidden search-form" role="search" method="post" action="/parser/search">
+                            <div class="form-group">
+                                <input type="text" class="form-control search-field" name="search" placeholder="Player Name">
+                            </div>
+                            <button type="submit" class="btn btn-default search-btn">Search</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+                        <div class="container register combat-style-container">
+    <div class="row center">
+        <div class="col-lg-12 col-sm-12 col-12">
+            <form method="get" action="/parser/abilities" class="form-inline" id="combat-style-form">
+                <div class="form-group">
+                    <select name="class" class="form-control" id="combat-style">
+                        <option value="advanced-prototype">Advanced Prototype / Tactics</option>
+                        <option value="annihilation">Annihilation / Watchman</option>
+                        <option value="arsenal">Arsenal / Gunnery</option>
+                        <option value="bodyguard">Bodyguard / Combat Medic</option>
+                        <option value="carnage">Carnage / Combat</option>
+                        <option value="concealment">Concealment / Scrapper</option>
+                        <option value="corruption">Corruption / Seer</option>
+                        <option value="darkness">Darkness / Kinetic Combat</option>
+                        <option value="deception">Deception / Infiltration</option>
+                        <option value="engineering">Engineering / Saboteur</option>
+                        <option value="fury">Fury / Concentration</option>
+                        <option value="hatred">Hatred / Serenity</option>
+                        <option value="immortal">Immortal / Defense</option>
+                        <option value="innovative-ordnance">Innovative Ordnance / Assault Specialist</option>
+                        <option value="lethality">Lethality / Ruffian</option>
+                        <option value="lightning">Lightning / Telekinetics</option>
+                        <option selected value="madness">Madness / Balance</option>
+                        <option value="marksmanship">Marksmanship / Sharpshooter</option>
+                        <option value="medicine">Medicine / Sawbones</option>
+                        <option value="pyrotech">Pyrotech / Plasmatech</option>
+                        <option value="rage">Rage / Focus</option>
+                        <option value="shield-tech">Shield Tech / Shield Specialist</option>
+                        <option value="vengeance">Vengeance / Vigilance</option>
+                        <option value="virulence">Virulence / Dirty Fighting</option>
+                    </select>
+                </div>               
+                <div class="form-group">
+                    <button id="update-combat-style" class="btn btn-default">Show</button>
+                </div>
+                <div class="form-group">
+                    <button type="button" class="btn btn-default" id="combat-style-button"><span class="glyphicon glyphicon-link" aria-hidden="true"></span></button>&nbsp;
+                    <span class="language" data-lang="de">DE</span>&nbsp;<span class="language active" data-lang="en">EN</span>&nbsp;<span class="language" data-lang="fr">FR</span>                </div>
+            </form>
+                        <div class="combat-style imperial">
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">78</div>
+                                                    <div class="combat-style-name">
+                                MADNESS                            </div>
+                                                                        <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Fulminating Current</strong><br>Passive<p>Dealing damage with Force Lightning increases the critical chance of your damaging periodic effects by 3% for X. Stacks up to 4 times.</p>" style='background-image: url("/img/icons/sorc_pass_fulminating_current.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">73</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3424175561637888" data-level="73" data-html="true" title="<strong>Emersion</strong><br>Passive<p>Force Speed grants Emersion, removing all movement-impairing effects and granting immunity to them for the duration.</p>" style='background-image: url("/img/icons/fade.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141004451322060603" data-level="73" data-html="true" title="<strong>Corrupted Flesh</strong><br>Passive<p>Reduces the damage taken from all periodic effects by 15%.</p>" style='background-image: url("/img/icons/lightningstorm.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141123573058461247" data-level="73" data-html="true" title="<strong>Conspiring Force</strong><br>Passive<p>Targets affected by your Affliction are slowed by 30% for its duration.</p>" style='background-image: url("/img/icons/doom_aura.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Parasitism</strong><br>Passive<p>Increases the life stolen by Death Field, Death Brand, and Force Leech by 100% and causes Affliction and Creeping Terror to steal life from enemy targets, healing you for 10% of the damage they deal.</p>" style='background-image: url("/img/icons/animalinsectmouthpart.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">68</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="808334319943680" data-level="68" data-html="true" title="<strong>Whirlwind</strong><p>Traps the target in a whirlwind for X seconds. Non-player, non-standard, and non-weak targets heal rapidly while trapped. Damage causes this effect to end prematurely.</p>" style='background-image: url("/img/icons/whirlwind.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3200459305123840" data-level="68" data-html="true" title="<strong>Phase Walk</strong><p>Activating this ability marks your current location for 10 minutes. When this ability is activated again, if you are within 60 meters of the marked location, you instantly return to the marked location. Phase Walk goes on cooldown for 60 seconds when used to return to the marked location.</p>" style='background-image: url("/img/icons/phasewalkassassin.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4251807169642496" data-level="68" data-html="true" title="<strong>Volt Rush</strong><p>Deals X energy damage to your target and leaves you feeling Energized for up to 5 seconds. Energized can stack three times, with each stack increasing Volt Rush damage by 30%. The ability has 3 charges and recharges every 10 seconds.</p>" style='background-image: url("/img/icons/Volt_Rush_6_0.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Creeping Death</strong><br>Passive<p>Increases the damage dealt by periodic effects by 15% on targets below 30% of max health. In addition, Force Leech restores 15 force when used on a target affected by your Deathmark.</p>" style='background-image: url("/img/icons/forcecrush.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">64</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4075558891683840" data-level="64" data-html="true" title="<strong>Unnatural Vigor</strong><br>Passive<p>Unnatural Preservation increases your damage reduction by 15% for 6 seconds. Additionally, reduces the cooldown of Unnatural Preservation by 5 seconds.</p>" style='background-image: url("/img/icons/abl_si_so_wicked_vivacity.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3411325019488256" data-level="64" data-html="true" title="<strong>Surging Speed</strong><br>Passive<p>Reduces the cooldowns of Force Speed by 5 seconds and Force Barrier by 30 seconds. In addition, Force Speed lasts 0.5 seconds longer, Polarity Shift increases your movement speed by 100% while active, and the active cooldown of Force Speed is finished when Force Barrier ends.</p>" style='background-image: url("/img/icons/cc_follow.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16140983913065095758" data-level="64" data-html="true" title="<strong>Backlash</strong><br>Passive<p>Static Barriers you place on yourself erupt in a flash of light when they end, blinding up to 8 nearby enemies for 3 seconds. This effect breaks from direct damage.</p>" style='background-image: url("/img/icons/backlash.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">60</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Demolish</strong><p>Crushes the target with devastating force, dealing X kinetic damage initially, plus an additional Y kinetic damage over Z seconds. The target also becomes Vulnerable for I seconds, increasing the damage taken from Force attacks by 5%.&lt;br /&gt;
+&lt;br /&gt;
+Replaces Crushing Darkness.</p>" style='background-image: url("/img/icons/abl_si_as_demolish.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Lightning Burns</strong><br>Passive<p>Damage dealt by Force Lightning has a 20% chance and damage dealt by Force Leech has a 60% chance to restore 2 Force and deal X energy damage to the target. Increases the duration of Crushing Darkness and Demolish by 3 seconds.</p>" style='background-image: url("/img/icons/crushed.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">51</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3968412342550528" data-level="51" data-html="true" title="<strong>Lightning Barrier</strong><br>Passive<p>Your Static Barrier crackles with electricity, shocking attackers for X energy damage when it absorbs direct damage to you. This effect does not affect Static Barriers placed on allies and cannot occur more than once each second.</p>" style='background-image: url("/img/icons/barriercleanse.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16140940047342947591" data-level="51" data-html="true" title="<strong>Defiance</strong><br>Passive<p>Increases damage reduction by 3%.</p>" style='background-image: url("/img/icons/smash.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141043865815437488" data-level="51" data-html="true" title="<strong>Torturous Tactics</strong><br>Passive<p>Lowers the cooldown of Electrocute by 10 seconds. In addition, targets stunned by your Electrocute deal 25% less damage for 10 seconds when Electrocute wears off.</p>" style='background-image: url("/img/icons/carbonize.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Disintegration</strong><br>Passive<p>Increases the critical chance of Force Leech and Lightning Strike by 15%. Increases all periodic damage dealt by 20%. In addition, Death Field and Death Brand grant Vitiate's Malice, causing your Force Lightning to heal you for 15% of the damage dealt for 12 seconds.</p>" style='background-image: url("/img/icons/crushingdarkness.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">47</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Force Leech</strong><p>Steals life from an enemy, dealing X internal damage to the target and healing you for 35% of the damage dealt. Force Leech deals 30% more damage when used on a target affected by your Affliction.</p>" style='background-image: url("/img/icons/abl_si_so_force_leech.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">43</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="808209765892096" data-level="43" data-html="true" title="<strong>Cloud Mind</strong><p>Wipes your enemies' thoughts, instantly lowering your threat by a moderate amount and increases your damage reduction by 25% for 6 seconds.</p>" style='background-image: url("/img/icons/cloudmind.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4484263684603904" data-level="43" data-html="true" title="<strong>Corrupted Defense</strong><br>Passive<p>Dealing critical damage with your damage over time abilites increases your damage reduction by 5%  for X seconds. Stacks up to 3 times.</p>" style='background-image: url("/img/icons/abl_sw_ju_consuming_power.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3415495432732672" data-level="43" data-html="true" title="<strong>Unlimited Power</strong><p>Increases mastery, endurance, and presence for you and your Operation group members within 40 meters by 10%. Lasts X seconds. Those affected by Unlimited Power become Drained and cannot regain Unlimited Power for 5 minutes.</p>" style='background-image: url("/img/icons/uti_imp_rep_power_raid_buff.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Pestilence</strong><br>Passive<p>Damaging targets affected by Affliction and Creeping Terror with Death Field spreads them to unaffected targets in the area of effect. Death Field applies Overwhelmed to targets it hits, increasing area attack damage they take by 10%.&lt;br /&gt;
+&lt;br /&gt;
+Death Brand applies Assailable to its target, increasing internal and elemental damage it takes by 7%.</p>" style='background-image: url("/img/icons/abl_si_so_pestilence.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">39</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4484207850029056" data-level="39" data-html="true" title="<strong>Creeping End</strong><br>Passive<p>Dealing damage with Creeping Terror reduces the cooldown of Recklessness by 2 seconds. This effect can only occur once every 3 seconds.</p>" style='background-image: url("/img/icons/chargedgauntlets.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4504999786708992" data-level="39" data-html="true" title="<strong>Eternal Torment</strong><br>Passive<p>Creeping Terror has a 30% chance to deal damage up to 4 targets within 10 meters of the intial target.</p>" style='background-image: url("/img/icons/abl_si_as_profuse_horror.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4484233619832832" data-level="39" data-html="true" title="<strong>Downfall</strong><br>Passive<p>Dealing damage with Creeping Terror consumes two Deathmarks increasing the damage of Creeping Terror.</p>" style='background-image: url("/img/icons/drainingforce.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">35</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Creeping Terror</strong><p>Paralyzes the target in fear, dealing Y internal damage over Z seconds and immobilizing it for X seconds. The immobilizing effect cannot occur more than once every I seconds.</p>" style='background-image: url("/img/icons/creepingTerror.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Dark Echo</strong><br>Passive<p>Targets hit by Death Field have a 50% chance to emit a Dark Echo, damaging itself and up to 7 targets within 5 meters for X internal damage. &lt;br /&gt;
+&lt;br /&gt;
+Death Brand slows targets by 50% for 6 seconds. Targets affected by this have a 30% chance to have the slow reapplied and suffer internal damage.</p>" style='background-image: url("/img/icons/abl_si_so_death_ripple.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">27</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4484229324865536" data-level="27" data-html="true" title="<strong>Critical Movement</strong><br>Passive<p>Periodic damage reduces the cooldown of Force Speed by 3 seconds. This effect can only occur once every 5 seconds.</p>" style='background-image: url("/img/icons/forceSpeed.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4484126245650432" data-level="27" data-html="true" title="<strong>Overloaded Strike</strong><p>Overloaded Strike hits up to two additional targets within 10 meters dealing X damage to both targets. &lt;br /&gt;
+&lt;br /&gt;
+Replaces Lightning Strike.</p>" style='background-image: url("/img/icons/sorcsage_overloaded_strike_imp.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4484104770813952" data-level="27" data-html="true" title="<strong>Plague Master</strong><br>Passive<p>Shock finishes off all your directly applied damage over time effects at once, dealing their remaining damage. The cooldown for Shock is increased by 12 seconds.</p>" style='background-image: url("/img/icons/abl_si_so_pestilence.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">23</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4484061821140992" data-level="23" data-html="true" title="<strong>Unrelenting Affliction</strong><br>Passive<p>When a Deathmark is consumed there is a 50% chance for a Deathmark to not be consumed.</p>" style='background-image: url("/img/icons/forcehorrors.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4484066116108288" data-level="23" data-html="true" title="<strong>Death Brand</strong><p>Deals X single target internal damage and applies Deathmarks. Death Brand heals you for 50% of the damage it deals.&lt;br /&gt;
+&lt;br /&gt;
+Replaces Death Field.</p>" style='background-image: url("/img/icons/sorcsage_death_brand_imp.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4484057526173696" data-level="23" data-html="true" title="<strong>Sustained Corruption</strong><br>Passive<p>When a Deathmark is consumed you are healed for 1% of your maximum health.</p>" style='background-image: url("/img/icons/suffocate.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Deathmark</strong><br>Passive<p>Death Field places a Deathmark on affected targets, increasing the amount of damage the targets suffer from your next 15 periodic damaging abilities by 15%. Lasts X seconds.</p>" style='background-image: url("/img/icons/alienskull.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">15</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Static Barrier</strong><p>Surrounds the target in a lightning shield that lasts up to X seconds and absorbs Z damage. The target becomes deionized and cannot benefit from Static Barrier again for Y seconds. Your Static Barrier heals you for 1% of your total health every second for as long as it lasts.</p>" style='background-image: url("/img/icons/electricshield.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Death Field</strong><p>Creates a death field at the target location, dealing X internal damage and stealing life from affected targets to heal you for 10% of the damage dealt. Strikes up to 8 targets within a 5-meter radius.</p>" style='background-image: url("/img/icons/deathfield.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Madness</strong><br>Passive<p>Force Lightning no longer has a cooldown, Force Lightning channels and ticks 33% faster but deals 20% less damage. In addition, your Resurgence increases your armor rating by 30% while it heals you.</p>" style='background-image: url("/img/icons/instantdeathdevice.png")'></div>
+                        </div>
+                                            </div>
+                            </div>
+            <div class="combat-style republic">
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">78</div>
+                                                    <div class="combat-style-name">
+                                BALANCE                            </div>
+                                                                        <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Psychokinetic Torrent</strong><br>Passive<p>Dealing damage with Telekinetic Throw increases the critical chance of your damaging periodic effects by 3% for X. Stacks up to 4 times.</p>" style="background-image: url('/img/icons/sage_pass_psychokinetic_torrent.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">73</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3413970719342592" data-level="73" data-html="true" title="<strong>Egress</strong><br>Passive<p>Force Speed grants Egress, removing all movement-impairing effects and granting immunity to them for the duration.</p>" style='background-image: url("/img/icons/fade.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16140948759470778127" data-level="73" data-html="true" title="<strong>Confound</strong><br>Passive<p>Targets affected by your Weaken Mind are slowed by 30% for its duration.</p>" style='background-image: url("/img/icons/damagevulnerability.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16140981675979069211" data-level="73" data-html="true" title="<strong>Mind Ward</strong><br>Passive<p>Reduces the damage taken by all periodic effects by 15%.</p>" style='background-image: url("/img/icons/introspection.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Focused Insight</strong><br>Passive<p>Increases the life stolen by Force in Balance, Shifted Balance, and Force Serenity by 100% and causes Weaken Mind and Sever Force to reclaim life from enemy targets, healing you for 10% of the damage they deal.</p>" style="background-image: url('/img/icons/salvation.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">68</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4274488891932672" data-level="68" data-html="true" title="<strong>Telekinetic Blitz</strong><p>Deals X kinetic damage to your target and leaves you feeling Empowered for 5 seconds. Empowered can stack three times, with each stack increasing Telekinetic Blitz damage by 30%. The ability has 3 charges and recharges every 10 seconds.</p>" style='background-image: url("/img/icons/Telekinetic_Blitz_6_0.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3488187754217472" data-level="68" data-html="true" title="<strong>Force Lift</strong><p>Lifts the target helplessly into the air, preventing all action for up to X seconds. Non-player, non-standard and non-weak targets heal rapidly while lifted out of harm's way. Damage will break the effect prematurely.</p>" style='background-image: url("/img/icons/skydrop.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3200416355450880" data-level="68" data-html="true" title="<strong>Phase Walk</strong><p>Activating this ability marks your current location for 10 minutes. When this ability is activated again, if you are within 60 meters of the marked location, you instantly return to the marked location. Phase Walk goes on cooldown for 60 seconds when used to return to the marked location.</p>" style='background-image: url("/img/icons/phasewalkshadow.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Mental Scarring</strong><br>Passive<p>Increases the damage dealt by periodic effects by 15% on targets below 30% of max health. In addition, Force Serenity restores 15 Force when used on a target affected by your Force Suppression.</p>" style="background-image: url('/img/icons/soothe.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">64</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3413992194179072" data-level="64" data-html="true" title="<strong>Metaphysical Alacrity</strong><br>Passive<p>Reduces the cooldowns of Force Speed by 5 seconds and Force Barrier by 30 seconds. In addition, Force Speed lasts 0.5 seconds longer, Mental Alacrity increases your movement speed by 100% while active, and the active cooldown of Force Speed is finished when Force Barrier ends.</p>" style='background-image: url("/img/icons/stealthspeed.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4075588956454912" data-level="64" data-html="true" title="<strong>Valorous Spirit</strong><br>Passive<p>Force Mend increases your damage reduction by 15% for 6 seconds. Additionally, reduces the cooldown of Force Mend by 5 seconds.</p>" style='background-image: url("/img/icons/abl_jc_sa_unfettered_spirit.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16140912886682836054" data-level="64" data-html="true" title="<strong>Kinetic Collapse</strong><br>Passive<p>Force Armors you place on yourself erupt in a flash of light when they end, blinding up to 8 nearby enemies for 3 seconds. This effect breaks from direct damage.</p>" style='background-image: url("/img/icons/interceptorshield.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">60</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Vanquish</strong><p>Vanquishes the target with mighty force, dealing X kinetic damage initially, plus an additional Y kinetic damage over Z seconds. The target also becomes Vulnerable for I seconds, increasing the damage taken from Force attacks by 5%.&lt;br /&gt;
+&lt;br /&gt;
+Replaces Mind Crush.</p>" style='background-image: url("/img/icons/abl_jc_sh_vanquish.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Rippling Force</strong><br>Passive<p>Damage dealt by Telekinetic Throw has a 20% chance and damage dealt by Force Serenity has a 60% chance to restore 2 Force and deal X kinetic damage to the target. Increases the duration of Mind Crush and Vanquish by 3 seconds.</p>" style="background-image: url('/img/icons/crushed.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">51</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3968609911046144" data-level="51" data-html="true" title="<strong>Telekinetic Defense</strong><br>Passive<p>Your Force Armor reverberates with Force energy, blasting attackers for X energy damage when it absorbs direct damage to you. This effect does not affect Force Armors placed on allies and cannot occur more than once each second.</p>" style='background-image: url("/img/icons/unleash.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141043131419017809" data-level="51" data-html="true" title="<strong>Staggering Stratagem</strong><br>Passive<p>Reduces the cooldown of Force Stun by 10 seconds. In addition, targets stunned by your Force Stun deal 25% less damage for 10 seconds when Force Stun wears off.</p>" style='background-image: url("/img/icons/groundswell.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141071248076449355" data-level="51" data-html="true" title="<strong>Resistance</strong><br>Passive<p>Increases damage reduction by 3%.</p>" style='background-image: url("/img/icons/jedigeneral.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Critical Kinesis</strong><br>Passive<p>Increases the critical chance of Force Serenity and Disturbance by 15%. Increases all periodic damage dealt by 20%. In addition, Force in Balance and Shifted Balance grant Warden's Vigor, causing your Telekinetic Throw to heal you for 15% of the damage dealt for the next 12 seconds.</p>" style="background-image: url('/img/icons/railshot.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">47</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Force Serenity</strong><p>Redistributes life from an enemy, dealing X internal damage to the target and healing you for 35% of the damage dealt. Force Serenity deals 30% more damage when used on a target affected by your Weaken Mind.</p>" style='background-image: url("/img/icons/abl_jc_sa_force_serenity.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">43</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3429037464616960" data-level="43" data-html="true" title="<strong>Cloud Mind</strong><p>Clouds the minds of your enemies, instantly lowering your threat by a moderate amount. Activating Cloud Mind grants Blockout, which increases damage reduction by 25% for 6 seconds.</p>" style='background-image: url("/img/icons/cloudmind.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4527273487106048" data-level="43" data-html="true" title="<strong>Warden of the Force</strong><br>Passive<p>Dealing critical damage with your damage over time abilites increases your damage reduction by 5%  for X seconds. Stacks up to 3 times.</p>" style='background-image: url("/img/icons/jkmiralukansurvivor.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3429041759584256" data-level="43" data-html="true" title="<strong>Force Empowerment</strong><p>Increases mastery, endurance, and presence for you and your Operation group members within 40 meters by 10%. Lasts X seconds. Those affected by Force Empowerment become Drained and cannot regain Force Empowerment for 5 minutes.</p>" style='background-image: url("/img/icons/uti_imp_rep_power_raid_buff.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Abundant Justice</strong><br>Passive<p>Damaging targets affected by Weaken Mind and Sever Force with Force in Balance spreads them to unaffected targets in the area of effect. Force in Balance applies Overwhelmed to targets it hits, increasing area attack damage they take by 10%.&lt;br /&gt;
+&lt;br /&gt;
+Shifted Balance applies Assailable to its target, increasing internal and elemental damage it takes by 7%.</p>" style="background-image: url('/img/icons/abl_jc_sa_abundant_justice.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">39</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4527252012269568" data-level="39" data-html="true" title="<strong>Center Point</strong><br>Passive<p>Sever Force has a 30% chance to deal damage up to 4 targets within 10 meters of the intial target.</p>" style='background-image: url("/img/icons/mindcrush.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4527209062596608" data-level="39" data-html="true" title="<strong>Shatter Connection</strong><br>Passive<p>Dealing damage with Sever Force shatters the connection to the Force of the target, consuming two stacks of Force Suppression and dealing increased damage.</p>" style='background-image: url("/img/icons/abl_jc_sa_resonant_pulse.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4527247717302272" data-level="39" data-html="true" title="<strong>Returning Light</strong><br>Passive<p>Dealing damage with Sever Force reduces the cooldown of Force Potency by 2 seconds. This effect can only occur once every 3 seconds.</p>" style='background-image: url("/img/icons/replenish.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">35</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Sever Force</strong><p>Weakens the target, freezing it in place for X seconds and dealing Y internal damage over Z seconds. The immobilizing effect cannot occur more than once every I seconds.</p>" style='background-image: url("/img/icons/sacrifice.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Resonant Pulse</strong><br>Passive<p>Targets hit by Force in Balance have a 50% chance to emit a Resonant Pulse, damaging itself and up to 7 targets within 5 meters for X internal damage.&lt;br /&gt;
+&lt;br /&gt;
+Shifted Balance slows targets by 50% for 6 seconds. Targets affected by this have a 30% chance to have the slow reapplied and suffer internal damage.</p>" style="background-image: url('/img/icons/abl_jc_sa_resonant_pulse.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">27</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4526715141357568" data-level="27" data-html="true" title="<strong>Teachings of Rajivari</strong><br>Passive<p>Project finishes off all your directly applied damage over time effects at once, dealing their remaining damage. The cooldown for Project is increased by 12 seconds.</p>" style='background-image: url("/img/icons/drainingforce.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4527264897171456" data-level="27" data-html="true" title="<strong>Enhanced Force Speed</strong><br>Passive<p>Periodic damage reduces the cooldown of Force Speed by 3 seconds. This effect can only occur once every 5 seconds.</p>" style='background-image: url("/img/icons/forcespeed.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4527239127367680" data-level="27" data-html="true" title="<strong>Destructive Wave</strong><p>Fires a blast of telekinetic energy at the target, dealing X kinetic damage up to 3 enemies within 10 meters.&lt;br /&gt;
+&lt;br /&gt;
+Replaces Disturbance</p>" style='background-image: url("/img/icons/sonicboom.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">23</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4526702256455680" data-level="23" data-html="true" title="<strong>Consuming Light</strong><br>Passive<p>When a charge of Force Suppression would be consumed there is a 50% chance for a Force Suppression charge to not be consumed.</p>" style='background-image: url("/img/icons/forcesuppression.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4526466033254400" data-level="23" data-html="true" title="<strong>Shifted Balance</strong><p>Deals X single target internal damage and applies Force Suppression. Shifted Balance heals you for 50% of the damage dealt.&lt;br /&gt;
+&lt;br /&gt;
+Replaces Force in Balance.</p>" style='background-image: url("/img/icons/abl_jc_sh_prolific_justice.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4526599177240576" data-level="23" data-html="true" title="<strong>One with the Force</strong><br>Passive<p>Charges of Force Suppression heal the caster for 1% of their health when they are consumed. This effect can occur once every 3 seconds.</p>" style='background-image: url("/img/icons/scound_pass_prolonged_prescription.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Force Suppression</strong><br>Passive<p>Force in Balance now suppresses resistance to the Force, increasing the amount of damage the targets suffer from your next 15 periodic damaging abilities by 15%. Lasts X seconds.</p>" style="background-image: url('/img/icons/forcesuppression.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">15</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Mending Force Armor</strong><p>Surrounds the target in a Force shield that absorbs Z damage and lasts up to X seconds. The target becomes Force-imbalanced and cannot benefit from Force Armor again for Y seconds. Your Force Armor, Force Barrier, and Enduring Bastion heal you for 1% of your total health every second for as long as they last. This healing scales up to 4% with the charges for Enduring Bastion.</p>" style='background-image: url("/img/icons/forcearmor.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Force in Balance</strong><p>Deals X internal damage and redistributes life from affected targets to heal you for 10% of the damage dealt. Strikes up to 8 targets within a 5-meter radius.</p>" style='background-image: url("/img/icons/twindisciplines.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Telekinetic Balance</strong><br>Passive<p>Telekinetic Throw no longer has a cooldown and Telekinetic Throw channels and ticks 33% faster but deals 20% less damage. In addition, your Rejuvenate increases your armor rating by 30% while it heals you.</p>" style="background-image: url('/img/icons/cc_stay.png')"></div>
+                        </div>
+                                            </div>
+                            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+const mirrorAbilities = {"808433104191488":"2157001295527936","3411286364782592":"812736661422080","16140966563803326674":"16141078260927308945","4484061821140992":"4526702256455680","4484066116108288":"4526466033254400","4484057526173696":"4526599177240576","808428809224192":"813170453118976","4484229324865536":"4527264897171456","4484126245650432":"4527239127367680","4484104770813952":"4526715141357568","4075528826912768":"3967042247983104","808424514256896":"813226287693824","4484207850029056":"4527247717302272","4504999786708992":"4527252012269568","4484233619832832":"4527209062596608","4484079001010176":"4526521867829248","808209765892096":"3429037464616960","4484263684603904":"4527273487106048","3415495432732672":"3429041759584256","3400587601248256":"3347338596712448","16140903462009070489":"16141101478553401947","3968412342550528":"3968609911046144","16140940047342947591":"16141071248076449355","16141043865815437488":"16141043131419017809","3400617666019328":"3347334301745152","3210655557484544":"3218403678486528","4075558891683840":"4075588956454912","3411325019488256":"3413992194179072","16140983913065095758":"16140912886682836054","808334319943680":"3488187754217472","3200459305123840":"3200416355450880","4251807169642496":"4274488891932672","16141168021538130355":"16141032957797992099","3424175561637888":"3413970719342592","16141004451322060603":"16140981675979069211","16141064544085270961":"16141147763739737549","16141123573058461247":"16140948759470778127","3599964278095872":"3600277810708480","2157001295527936":"808433104191488","812736661422080":"3411286364782592","16141078260927308945":"16140966563803326674","4526702256455680":"4484061821140992","813170453118976":"808428809224192","4526466033254400":"4484066116108288","4526599177240576":"4484057526173696","4526715141357568":"4484104770813952","4527264897171456":"4484229324865536","4527239127367680":"4484126245650432","813226287693824":"808424514256896","3967042247983104":"4075528826912768","4527252012269568":"4504999786708992","4527209062596608":"4484233619832832","4527247717302272":"4484207850029056","3429037464616960":"808209765892096","4526521867829248":"4484079001010176","4527273487106048":"4484263684603904","3429041759584256":"3415495432732672","3347338596712448":"3400587601248256","3968609911046144":"3968412342550528","16141101478553401947":"16140903462009070489","16141043131419017809":"16141043865815437488","16141071248076449355":"16140940047342947591","3347334301745152":"3400617666019328","3218403678486528":"3210655557484544","3413992194179072":"3411325019488256","4075588956454912":"4075558891683840","16140912886682836054":"16140983913065095758","4274488891932672":"4251807169642496","3488187754217472":"808334319943680","16141032957797992099":"16141168021538130355","3200416355450880":"3200459305123840","3413970719342592":"3424175561637888","16140948759470778127":"16141123573058461247","16140981675979069211":"16141004451322060603","16141147763739737549":"16141064544085270961","3600277810708480":"3599964278095872"};
+</script>        <script src="https://code.jquery.com/jquery-2.2.4.min.js" integrity="sha256-BbhdlvQf/xTY9gja0Dq3HiwQF8LaCRTXxZKRutelT44=" crossorigin="anonymous"></script>
+        <script type="text/javascript" src="/js/swtor.js?v=1.65"></script>
+        <script type="text/javascript" src="/js/jquery.tablesorter.min.js"></script>
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js" integrity="sha384-0mSbJDEHialfmuBBQP6A4Qrprq5OVfW37PRR3j5ELqxss1yVqOtnepnHVP9aJ7xS" crossorigin="anonymous"></script>
+        <script src="//cdnjs.cloudflare.com/ajax/libs/x-editable/1.5.0/bootstrap3-editable/js/bootstrap-editable.min.js"></script>
+        <script async src="https://www.googletagmanager.com/gtag/js?id=UA-59749785-1"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+
+            gtag('config', 'UA-59749785-1');
+        </script>
+            </body>
+</html>

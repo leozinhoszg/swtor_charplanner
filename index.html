@@ -563,10 +563,136 @@
             box-shadow: 0 0 10px rgba(0, 191, 255, 0.4);
         }
 
+        /* Import/Export Buttons */
+        .import-export-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .import-export-btn {
+            flex: 1;
+            padding: 8px 12px;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .export-btn {
+            background: linear-gradient(180deg, #1a5a3a 0%, #0a2a1a 100%);
+            border: 1px solid #00ff7f;
+            color: #00ff7f;
+        }
+
+        .export-btn:hover {
+            background: linear-gradient(180deg, #2a6a4a 0%, #1a3a2a 100%);
+            box-shadow: 0 0 8px rgba(0, 255, 127, 0.3);
+        }
+
+        .import-btn {
+            background: linear-gradient(180deg, #5a3a1a 0%, #2a1a0a 100%);
+            border: 1px solid #ffa500;
+            color: #ffa500;
+        }
+
+        .import-btn:hover {
+            background: linear-gradient(180deg, #6a4a2a 0%, #3a2a1a 100%);
+            box-shadow: 0 0 8px rgba(255, 165, 0, 0.3);
+        }
+
+        /* Import/Export Modal specific styles */
+        .import-export-modal .modal-content {
+            width: 500px;
+        }
+
+        .modal-textarea {
+            width: 100%;
+            height: 120px;
+            padding: 10px;
+            background: #0a1929;
+            border: 1px solid #1a4a6a;
+            color: #96D6F1;
+            border-radius: 4px;
+            font-size: 12px;
+            font-family: monospace;
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .modal-textarea:focus {
+            outline: none;
+            border-color: #00bfff;
+        }
+
+        .modal-textarea::placeholder {
+            color: #4a6a8a;
+        }
+
+        .modal-info {
+            font-size: 11px;
+            color: #6AB6D2;
+            margin-top: 8px;
+            line-height: 1.4;
+        }
+
+        .modal-success {
+            color: #00ff7f;
+            font-size: 12px;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .modal-error {
+            color: #ff4444;
+            font-size: 12px;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .copy-feedback {
+            position: absolute;
+            background: #00ff7f;
+            color: #000;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .copy-feedback.show {
+            opacity: 1;
+        }
+
+        .modal-btn-copy {
+            background: linear-gradient(180deg, #1a5a3a 0%, #0a2a1a 100%);
+            border: 1px solid #00ff7f;
+            color: #00ff7f;
+        }
+
+        .modal-btn-copy:hover {
+            background: linear-gradient(180deg, #2a6a4a 0%, #1a3a2a 100%);
+        }
+
+        .modal-btn-import {
+            background: linear-gradient(180deg, #5a3a1a 0%, #2a1a0a 100%);
+            border: 1px solid #ffa500;
+            color: #ffa500;
+        }
+
+        .modal-btn-import:hover {
+            background: linear-gradient(180deg, #6a4a2a 0%, #3a2a1a 100%);
+        }
+
         /* Main Content */
         .main-content {
             flex: 1;
             padding: 20px;
+            padding-bottom: 50px; /* Space for fixed footer */
             overflow-y: auto;
             height: 100vh;
         }
@@ -576,19 +702,17 @@
             margin: 0 auto;
         }
 
-        /* Main Layout - 3 columns like the game */
+        /* Main Layout - 2 columns */
         .main-layout {
             display: grid;
-            grid-template-columns: 200px 1fr 280px;
+            grid-template-columns: 1fr 300px;
             gap: 20px;
             align-items: start;
         }
 
-        /* Left Panel - Character Info & Config */
+        /* Left Panel - Hidden (content moved to header) */
         .left-panel {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
+            display: none;
         }
 
         .character-info {
@@ -662,8 +786,8 @@
         .stat-row.critical .stat-name { color: #f44336; }
         .stat-row.alacrity .stat-name { color: #4caf50; }
         .stat-row.accuracy .stat-name { color: #ffd700; }
-        .stat-row.shield .stat-name { color: #5dade2; }
-        .stat-row.absorb .stat-name { color: #2874a6; }
+        .stat-row.shield .stat-name { color: #00a2ff; }
+        .stat-row.absorb .stat-name { color: #0800FF; }
 
         /* Config Panel */
         .config-panel {
@@ -758,6 +882,344 @@
             color: #4caf50;
         }
 
+        /* Charplanner Mode Styles */
+        .charplanner-toggle-container {
+            background: rgba(0, 30, 60, 0.5);
+            border: 1px solid #ffc107;
+            border-radius: 5px;
+            padding: 10px 12px;
+            margin-bottom: 10px;
+        }
+
+        .charplanner-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .charplanner-toggle .checkbox-label {
+            color: #ffc107 !important;
+            font-weight: bold;
+        }
+
+        .charplanner-mode-indicator {
+            background: linear-gradient(90deg, rgba(255, 193, 7, 0.2), transparent);
+            border-left: 3px solid #ffc107;
+            padding: 5px 10px;
+            margin-top: 5px;
+            font-size: 10px;
+            color: #ffc107;
+        }
+
+        .charplanner-mode-indicator .indicator-text {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .charplanner-mode-indicator .indicator-text::before {
+            content: '⚙';
+        }
+
+        /* Charplanner Side Panel */
+        .charplanner-panel {
+            position: fixed;
+            right: -400px;
+            top: 0;
+            width: 380px;
+            height: 100vh;
+            background: linear-gradient(180deg, #0a1929 0%, #0d2137 100%);
+            border-left: 2px solid #ffc107;
+            z-index: 1000;
+            transition: right 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            box-shadow: -5px 0 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .charplanner-panel.open {
+            right: 0;
+        }
+
+        .charplanner-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: rgba(255, 193, 7, 0.1);
+            border-bottom: 1px solid #ffc107;
+        }
+
+        .charplanner-header h3 {
+            margin: 0;
+            color: #ffc107;
+            font-size: 14px;
+        }
+
+        .charplanner-header .close-btn {
+            background: none;
+            border: none;
+            color: #ffc107;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 0;
+            line-height: 1;
+        }
+
+        .charplanner-header .close-btn:hover {
+            color: #fff;
+        }
+
+        .charplanner-filters {
+            padding: 10px 15px;
+            background: rgba(0, 20, 40, 0.5);
+            border-bottom: 1px solid #1a4a6a;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .charplanner-filters .filter-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .charplanner-filters label {
+            color: #96D6F1;
+            font-size: 10px;
+            min-width: 60px;
+        }
+
+        .charplanner-filters select {
+            flex: 1;
+            padding: 5px;
+            background: #0a1929;
+            border: 1px solid #1a4a6a;
+            color: #96D6F1;
+            border-radius: 3px;
+            font-size: 11px;
+        }
+
+        .charplanner-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px;
+        }
+
+        .charplanner-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 10px;
+            margin-bottom: 5px;
+            background: rgba(0, 30, 60, 0.5);
+            border: 1px solid #1a4a6a;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .charplanner-item:hover {
+            background: rgba(0, 50, 100, 0.5);
+            border-color: #3a7a9c;
+        }
+
+        .charplanner-item.selected {
+            background: rgba(255, 193, 7, 0.15);
+            border-color: #ffc107;
+        }
+
+        .charplanner-item .item-icon {
+            width: 40px;
+            height: 40px;
+            background: #0a1929;
+            border: 1px solid #1a4a6a;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .charplanner-item .item-info {
+            flex: 1;
+        }
+
+        .charplanner-item .item-name {
+            font-size: 11px;
+            margin-bottom: 2px;
+        }
+
+        .charplanner-item .item-name.rarity-premium { color: #1eff00; }
+        .charplanner-item .item-name.rarity-prototype { color: #0070dd; }
+        .charplanner-item .item-name.rarity-artifact { color: #a335ee; }
+        .charplanner-item .item-name.rarity-legendary { color: #ff8000; }
+
+        .charplanner-item .item-details {
+            font-size: 9px;
+            color: #888;
+        }
+
+        .charplanner-item .item-stats {
+            font-size: 9px;
+            color: #96D6F1;
+            margin-top: 2px;
+        }
+
+        .charplanner-preview {
+            padding: 15px;
+            background: rgba(0, 20, 40, 0.8);
+            border-top: 1px solid #1a4a6a;
+        }
+
+        .charplanner-preview .preview-title {
+            color: #ffc107;
+            font-size: 11px;
+            margin-bottom: 8px;
+        }
+
+        .charplanner-preview .preview-content {
+            background: rgba(0, 30, 60, 0.5);
+            border: 1px solid #1a4a6a;
+            border-radius: 4px;
+            padding: 10px;
+            min-height: 80px;
+        }
+
+        .charplanner-preview .preview-empty {
+            color: #666;
+            font-size: 10px;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .charplanner-preview .equip-btn {
+            width: 100%;
+            margin-top: 10px;
+            padding: 10px;
+            background: linear-gradient(180deg, #ffc107 0%, #e6a800 100%);
+            border: none;
+            border-radius: 4px;
+            color: #000;
+            font-weight: bold;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .charplanner-preview .equip-btn:hover {
+            background: linear-gradient(180deg, #ffcd38 0%, #ffc107 100%);
+        }
+
+        .charplanner-preview .equip-btn:disabled {
+            background: #333;
+            color: #666;
+            cursor: not-allowed;
+        }
+
+        /* Charplanner mode slot styling */
+        body.charplanner-active .gear-slot {
+            cursor: pointer;
+        }
+
+        body.charplanner-active .gear-slot:hover {
+            border-color: #ffc107;
+            box-shadow: 0 0 10px rgba(255, 193, 7, 0.3);
+        }
+
+        body.charplanner-active .gear-slot.slot-selected {
+            border-color: #ffc107;
+            box-shadow: 0 0 15px rgba(255, 193, 7, 0.5);
+        }
+
+        /* Buff Section Styles */
+        .buffs-section {
+            background: rgba(0, 20, 40, 0.3);
+            border-radius: 5px;
+            padding: 8px;
+        }
+
+        .buff-group {
+            background: rgba(0, 30, 60, 0.3);
+            border-radius: 4px;
+            padding: 5px 8px;
+        }
+
+        .buff-group-header {
+            cursor: pointer;
+        }
+
+        .buff-group-header:hover label {
+            text-decoration: underline;
+        }
+
+        .buff-list {
+            padding: 5px 0;
+        }
+
+        .buff-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 2px 0;
+            color: #aaa;
+        }
+
+        .buff-item:hover {
+            color: #fff;
+        }
+
+        .buff-item input[type="checkbox"] {
+            width: 12px;
+            height: 12px;
+            cursor: pointer;
+        }
+
+        .buff-item label {
+            cursor: pointer;
+            flex: 1;
+        }
+
+        /* Calculated Stats Panel */
+        .calculated-stats-panel {
+            background: rgba(0, 30, 60, 0.5);
+            border: 1px solid #3a5a7c;
+        }
+
+        .calc-stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            padding: 5px;
+        }
+
+        .calc-stats-column {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .calc-stat-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 10px;
+            padding: 2px 4px;
+            background: rgba(0, 20, 40, 0.4);
+            border-radius: 3px;
+        }
+
+        .calc-stat-label {
+            color: #8ab4d4;
+        }
+
+        .calc-stat-value {
+            color: #fff;
+            font-weight: bold;
+            font-family: monospace;
+        }
+
         /* Center Panel - Character View */
         .center-panel {
             display: flex;
@@ -838,8 +1300,8 @@
         .augment-item.critical .augment-count { color: #f44336; }
         .augment-item.accuracy .augment-count { color: #ffd700; }
         .augment-item.alacrity .augment-count { color: #4caf50; }
-        .augment-item.shield .augment-count { color: #5dade2; }
-        .augment-item.absorb .augment-count { color: #2874a6; }
+        .augment-item.shield .augment-count { color: #00a2ff; }
+        .augment-item.absorb .augment-count { color: #0800FF; }
 
         .total-augments {
             text-align: center;
@@ -865,8 +1327,8 @@
         .aug-sum.critical { color: #f44336; }
         .aug-sum.accuracy { color: #ffd700; }
         .aug-sum.alacrity { color: #4caf50; }
-        .aug-sum.shield { color: #5dade2; }
-        .aug-sum.absorb { color: #2874a6; }
+        .aug-sum.shield { color: #00a2ff; }
+        .aug-sum.absorb { color: #0800FF; }
 
         .augment-slots {
             display: grid;
@@ -890,8 +1352,8 @@
         .aug-slot.critical { border-color: #f44336; background: rgba(244, 67, 54, 0.2); }
         .aug-slot.accuracy { border-color: #ffd700; background: rgba(255, 215, 0, 0.2); }
         .aug-slot.alacrity { border-color: #4caf50; background: rgba(76, 175, 80, 0.2); }
-        .aug-slot.shield { border-color: #5dade2; background: rgba(93, 173, 226, 0.2); }
-        .aug-slot.absorb { border-color: #2874a6; background: rgba(40, 116, 166, 0.2); }
+        .aug-slot.shield { border-color: #00a2ff; background: rgba(0, 162, 255, 0.2); }
+        .aug-slot.absorb { border-color: #0800FF; background: rgba(8, 0, 255, 0.2); }
 
         /* Augment indicator on gear slots */
         .augment-indicator {
@@ -908,8 +1370,8 @@
         .augment-indicator.critical { border-color: #f44336; background: rgba(244, 67, 54, 0.7); }
         .augment-indicator.accuracy { border-color: #ffd700; background: rgba(255, 215, 0, 0.7); }
         .augment-indicator.alacrity { border-color: #4caf50; background: rgba(76, 175, 80, 0.7); }
-        .augment-indicator.shield { border-color: #5dade2; background: rgba(93, 173, 226, 0.7); }
-        .augment-indicator.absorb { border-color: #2874a6; background: rgba(40, 116, 166, 0.7); }
+        .augment-indicator.shield { border-color: #00a2ff; background: rgba(0, 162, 255, 0.7); }
+        .augment-indicator.absorb { border-color: #0800FF; background: rgba(8, 0, 255, 0.7); }
         .augment-indicator.empty { border-color: #444; background: rgba(68, 68, 68, 0.4); }
 
         .augment-indicator {
@@ -944,6 +1406,58 @@
         .implant-tooltip-stat {
             color: #96D6F1;
             font-size: 11px;
+        }
+
+        .implant-options-container {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #1a4a6a;
+        }
+
+        .implant-options-title {
+            color: #96D6F1;
+            font-size: 10px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .implant-option-item {
+            padding: 8px;
+            margin-bottom: 5px;
+            background: rgba(26, 74, 106, 0.3);
+            border: 1px solid #1a4a6a;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .implant-option-item:hover {
+            background: rgba(26, 74, 106, 0.5);
+            border-color: #96D6F1;
+        }
+
+        .implant-option-item.selected {
+            background: rgba(0, 162, 255, 0.2);
+            border-color: #00a2ff;
+        }
+
+        .implant-option-name {
+            color: #e7cb6e;
+            font-weight: bold;
+            font-size: 11px;
+            margin-bottom: 3px;
+        }
+
+        .implant-option-stats {
+            color: #96D6F1;
+            font-size: 10px;
+            margin-bottom: 2px;
+        }
+
+        .implant-option-desc {
+            color: #888;
+            font-size: 9px;
+            font-style: italic;
         }
 
         /* Augment Selection Tooltip */
@@ -1130,11 +1644,33 @@
         .augment-stat-btn.critical { border-color: #f44336; color: #f44336; }
         .augment-stat-btn.accuracy { border-color: #ffd700; color: #ffd700; }
         .augment-stat-btn.alacrity { border-color: #4caf50; color: #4caf50; }
-        .augment-stat-btn.shield { border-color: #5dade2; color: #5dade2; }
-        .augment-stat-btn.absorb { border-color: #2874a6; color: #2874a6; }
+        .augment-stat-btn.shield { border-color: #00a2ff; color: #00a2ff; }
+        .augment-stat-btn.absorb { border-color: #0800FF; color: #0800FF; }
 
         .augment-stat-btn.selected {
             background: rgba(255, 255, 255, 0.2);
+        }
+
+        .augment-stats-preview {
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid #1a4a6a;
+        }
+
+        .augment-preview-title {
+            color: #4ade80;
+            font-size: 10px;
+            margin-bottom: 4px;
+            font-weight: bold;
+        }
+
+        .augment-preview-stats {
+            color: #CFE5F1;
+            font-size: 10px;
+        }
+
+        .augment-preview-stat-line {
+            line-height: 1.4;
         }
 
         /* Right Panel - Gear Slots */
@@ -1213,8 +1749,8 @@
         .gear-slot.slot-green { border-color: #4caf50; }
         .gear-slot.slot-purple { border-color: #9918c7; }
         .gear-slot.slot-blue { border-color: #1875d5; }
-        .gear-slot.slot-lightblue { border-color: #5dade2; }
-        .gear-slot.slot-darkblue { border-color: #2874a6; }
+        .gear-slot.slot-lightblue { border-color: #00a2ff; }
+        .gear-slot.slot-darkblue { border-color: #0800FF; }
         .gear-slot.slot-empty { border-color: #1a4a6a; }
 
         .tactical-slot {
@@ -1268,15 +1804,31 @@
         .thresholds-info {
             font-size: 10px;
             color: #6AB6D2;
-            padding: 10px;
+            padding: 8px 10px;
             background: rgba(0,0,0,0.3);
             border: 1px solid #1a3a4a;
             border-radius: 5px;
             margin-top: 10px;
         }
 
-        .thresholds-info div {
-            margin-bottom: 3px;
+        #dps-thresholds,
+        #tank-thresholds {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .threshold-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .threshold-separator {
+            color: #3a5a7c;
+            font-weight: normal;
         }
 
         /* Breakdown Table */
@@ -1325,25 +1877,112 @@
 
         /* Tooltip */
         #tooltipEl {
-            position: absolute;
-            width: 220px;
-            background-color: #00050D;
-            border: 2px solid #96D6F1;
-            border-radius: 5px;
-            padding: 10px;
-            z-index: 100;
+            position: fixed;
+            width: 280px;
+            background: linear-gradient(180deg, #0a1929 0%, #00050D 100%);
+            border: 2px solid #00bfff;
+            border-radius: 8px;
+            padding: 15px;
+            z-index: 1000;
             display: none;
             font-size: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.8);
+        }
+
+        /* Game-style Tooltip */
+        .tooltip-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 8px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #3a5a7a;
+        }
+
+        .tooltip-icon {
+            width: 48px;
+            height: 48px;
+            border: 2px solid #96D6F1;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+
+        .tooltip-header-info {
+            flex: 1;
         }
 
         .tooltip-title {
             font-weight: bold;
-            margin-bottom: 8px;
             color: #e7cb6e;
+            font-size: 13px;
+            margin-bottom: 2px;
+        }
+
+        .tooltip-rating {
+            color: #e7cb6e;
+            font-size: 12px;
+        }
+
+        .tooltip-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: #a78bfa;
+            margin-bottom: 6px;
+        }
+
+        .tooltip-slot {
+            color: #96D6F1;
+            font-size: 11px;
+            margin-bottom: 8px;
+        }
+
+        .tooltip-section-title {
+            color: #4ade80;
+            font-size: 11px;
+            margin-top: 8px;
+            margin-bottom: 4px;
+        }
+
+        .tooltip-armor {
+            color: #4ade80;
+            font-size: 12px;
+            margin-left: 10px;
         }
 
         .tooltip-stats {
             color: #CFE5F1;
+            margin-left: 10px;
+        }
+
+        .tooltip-stat-line {
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        .tooltip-mods {
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid #3a5a7a;
+        }
+
+        .tooltip-mod-line {
+            font-size: 11px;
+            color: #60a5fa;
+            margin: 2px 0;
+        }
+
+        .tooltip-mod-line.augment {
+            color: #a78bfa;
+        }
+
+        .tooltip-footer {
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid #3a5a7a;
+            font-size: 10px;
+            color: #96D6F1;
+            text-align: right;
         }
 
         .tooltip-set {
@@ -1362,16 +2001,286 @@
             border-radius: 3px;
         }
 
+        .tooltip-select {
+            margin-top: 10px;
+            width: 100%;
+            padding: 5px;
+            background: #0a1929;
+            border: 1px solid #1a4a6a;
+            color: #96D6F1;
+            border-radius: 3px;
+        }
+
         /* Header */
         .header {
-            text-align: center;
-            margin-bottom: 20px;
+            background: linear-gradient(180deg, #0a1929 0%, #00050D 100%);
+            border: 2px solid #1a4a6a;
+            border-radius: 5px;
+            padding: 10px 15px;
+            margin-bottom: 15px;
         }
 
         .header h1 {
             color: #00bfff;
-            font-size: 24px;
+            font-size: 18px;
             font-weight: normal;
+            margin: 0 0 10px 0;
+            text-align: center;
+        }
+
+        /* Header Config Bar / Row */
+        .header-config-bar,
+        .header-config-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-config-group {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(0, 20, 40, 0.5);
+            padding: 5px 10px;
+            border-radius: 4px;
+            border: 1px solid #1a4a6a;
+        }
+
+        .header-config-group label {
+            color: #6AB6D2;
+            font-size: 10px;
+            white-space: nowrap;
+        }
+
+        .header-config-group select {
+            background: #0a1929;
+            border: 1px solid #1a4a6a;
+            color: #96D6F1;
+            padding: 4px 6px;
+            border-radius: 3px;
+            font-size: 10px;
+            min-width: 100px;
+        }
+
+        .header-config-group.class-spec-group select {
+            min-width: 120px;
+        }
+
+        .header-config-separator {
+            width: 1px;
+            height: 24px;
+            background: #1a4a6a;
+            margin: 0 5px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .header-actions button {
+            background: linear-gradient(180deg, #1a4a6a 0%, #0d2a3a 100%);
+            border: 1px solid #2a6a8a;
+            color: #96D6F1;
+            padding: 4px 10px;
+            border-radius: 3px;
+            font-size: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .header-actions button:hover {
+            background: linear-gradient(180deg, #2a6a8a 0%, #1a4a6a 100%);
+            border-color: #3a8aaa;
+        }
+
+        .header-actions button.primary {
+            background: linear-gradient(180deg, #4caf50 0%, #388e3c 100%);
+            border-color: #4caf50;
+            color: white;
+        }
+
+        .header-actions button.primary:hover {
+            background: linear-gradient(180deg, #66bb6a 0%, #4caf50 100%);
+        }
+
+        .header-actions button.primary:disabled {
+            background: #333;
+            border-color: #444;
+            color: #666;
+            cursor: not-allowed;
+        }
+
+        /* Header Rows */
+        .header-config-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 8px;
+        }
+
+        .header-config-row:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Stim Icons */
+        .stim-icons {
+            display: flex;
+            gap: 3px;
+            align-items: center;
+        }
+
+        .stim-icon {
+            width: 28px;
+            height: 28px;
+            border: 2px solid #3a5a7c;
+            border-radius: 4px;
+            cursor: pointer;
+            opacity: 0.6;
+            transition: all 0.2s;
+            background: #0a1929;
+        }
+
+        .stim-icon:hover {
+            opacity: 0.9;
+            border-color: #6AB6D2;
+        }
+
+        .stim-icon.selected {
+            opacity: 1;
+            border-color: #00bfff;
+            box-shadow: 0 0 8px rgba(0, 191, 255, 0.5);
+        }
+
+        /* Expandable Dropdowns */
+        .header-dropdown {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(0, 20, 40, 0.5);
+            padding: 5px 10px;
+            border-radius: 4px;
+            border: 1px solid #1a4a6a;
+            cursor: pointer;
+        }
+
+        .header-dropdown:hover {
+            border-color: #2a6a8a;
+        }
+
+        .header-dropdown-toggle {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .header-dropdown input[type="checkbox"] {
+            width: 14px;
+            height: 14px;
+            cursor: pointer;
+        }
+
+        .header-dropdown-label {
+            color: #6AB6D2;
+            font-size: 10px;
+            white-space: nowrap;
+            user-select: none;
+        }
+
+        .header-dropdown-arrow {
+            color: #6AB6D2;
+            font-size: 8px;
+            transition: transform 0.2s;
+            margin-left: 3px;
+        }
+
+        .header-dropdown.expanded .header-dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        .header-dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 200px;
+            background: #00050dfa;
+            border: 2px solid #1a4a6a;
+            border-radius: 5px;
+            padding: 8px;
+            z-index: 100;
+            margin-top: 3px;
+        }
+
+        .header-dropdown.expanded .header-dropdown-content {
+            display: block;
+        }
+
+        .header-dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 0;
+            font-size: 10px;
+            color: #96D6F1;
+        }
+
+        .header-dropdown-item input[type="checkbox"] {
+            width: 12px;
+            height: 12px;
+        }
+
+        .header-dropdown-item label {
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .header-dropdown-summary {
+            font-size: 9px;
+            color: #888;
+            margin-left: auto;
+            white-space: nowrap;
+        }
+
+        /* Dropdown specific colors */
+        .header-dropdown.datacrons .header-dropdown-label { color: #4fc3f7; }
+        .header-dropdown.class-buffs .header-dropdown-label { color: #ffb74d; }
+        .header-dropdown.companion-buffs .header-dropdown-label { color: #81c784; }
+
+        /* Stim Tooltip */
+        #stimTooltip {
+            position: absolute;
+            background: #00050D;
+            border: 2px solid #e7cb6e;
+            border-radius: 5px;
+            padding: 10px;
+            z-index: 200;
+            display: none;
+            font-size: 11px;
+            max-width: 250px;
+            pointer-events: none;
+        }
+
+        .stim-tooltip-name {
+            color: #e7cb6e;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stim-tooltip-rating {
+            color: #96D6F1;
+            font-size: 10px;
+            margin-bottom: 5px;
+        }
+
+        .stim-tooltip-stat {
+            color: #4caf50;
+            font-size: 10px;
         }
 
         /* Tactical Selection Tooltip */
@@ -1625,60 +2534,72 @@
             display: block;
         }
 
-        /* Creator Credit */
-        .creator-credit {
-            padding: 10px;
-            border-top: 2px solid #1a4a6a;
-            text-align: center;
-            flex-shrink: 0;
-            margin-top: auto;
+        /* Footer - Fixed and Compact */
+        .site-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(180deg, #0a1929 0%, #00050D 100%);
+            border-top: 1px solid #1a4a6a;
+            padding: 6px 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            z-index: 100;
         }
 
-        .creator-credit-label {
-            font-size: 10px;
+        .footer-credit {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .footer-credit-label {
+            font-size: 9px;
             color: #4a8aa8;
-            margin-bottom: 5px;
             text-transform: uppercase;
             letter-spacing: 1px;
         }
 
-        .creator-logo {
-            width: 80px;
+        .footer-logo {
+            width: 40px;
             height: auto;
             opacity: 0.8;
-            transition: opacity 0.2s, transform 0.2s;
+            transition: opacity 0.2s;
         }
 
-        .creator-logo:hover {
+        .footer-logo:hover {
             opacity: 1;
-            transform: scale(1.05);
         }
 
-        .discord-link {
+        .footer-discord {
             display: flex;
             align-items: center;
-            justify-content: center;
-            gap: 8px;
-            margin-top: 10px;
-            padding: 8px 12px;
+            gap: 5px;
+            padding: 4px 10px;
             background: rgba(88, 101, 242, 0.2);
             border: 1px solid #5865F2;
-            border-radius: 6px;
+            border-radius: 4px;
             text-decoration: none;
             color: #96D6F1;
-            font-size: 12px;
+            font-size: 10px;
             transition: all 0.2s ease;
         }
 
-        .discord-link:hover {
+        .footer-discord:hover {
             background: rgba(88, 101, 242, 0.4);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(88, 101, 242, 0.3);
         }
 
-        .discord-icon {
-            width: 20px;
-            height: 20px;
+        .footer-discord-icon {
+            width: 14px;
+            height: 14px;
+        }
+
+        /* Old Creator Credit - hidden, using footer now */
+        .creator-credit {
+            display: none;
         }
 
         /* Mobile Responsive Styles */
@@ -1711,13 +2632,83 @@
             }
 
             .main-content {
-                padding: 50px 10px 10px 10px;
+                padding: 50px 10px 50px 10px; /* bottom padding for fixed footer */
                 height: auto;
                 overflow: visible;
             }
 
             .header {
+                padding: 8px;
+                margin-bottom: 10px;
+            }
+
+            .header h1 {
+                font-size: 14px;
+                margin-bottom: 8px;
+            }
+
+            .header-config-bar,
+            .header-config-row {
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+
+            .header-config-row {
+                margin-bottom: 5px;
+            }
+
+            .header-config-group {
+                padding: 3px 6px;
+            }
+
+            .header-config-group label {
+                font-size: 9px;
+            }
+
+            .header-config-group select {
+                font-size: 9px;
+                min-width: 70px;
+                padding: 2px 4px;
+            }
+
+            .header-config-group.class-spec-group select {
+                min-width: 90px;
+            }
+
+            .header-config-separator {
                 display: none;
+            }
+
+            .stim-icon {
+                width: 24px;
+                height: 24px;
+            }
+
+            .header-dropdown {
+                padding: 3px 6px;
+            }
+
+            .header-dropdown-label {
+                font-size: 9px;
+            }
+
+            .header-dropdown-content {
+                min-width: 160px;
+            }
+
+            .header-dropdown-item {
+                font-size: 9px;
+            }
+
+            .header-actions {
+                width: 100%;
+                justify-content: center;
+                margin-top: 5px;
+            }
+
+            .header-actions button {
+                font-size: 9px;
+                padding: 3px 8px;
             }
 
             .main-layout {
@@ -1726,29 +2717,12 @@
                 gap: 10px;
             }
 
-            /* ===== TOP SECTION: Class Selection + Config (horizontal) ===== */
             .left-panel {
-                order: 1;
-                display: grid;
-                grid-template-columns: 1fr 1fr;
-                gap: 8px;
-                width: 100%;
-            }
-
-            .class-selection-panel {
-                order: 1;
-                margin-bottom: 0;
-                padding: 8px;
+                display: none;
             }
 
             .config-panel {
-                order: 2;
                 padding: 8px;
-            }
-
-            /* Hide character info on mobile - not essential */
-            .character-info {
-                display: none !important;
             }
 
             /* Details panel - more compact, centered */
@@ -1964,12 +2938,11 @@
         /* Smaller phones */
         @media (max-width: 480px) {
             .main-content {
-                padding: 45px 5px 5px 5px;
+                padding: 45px 5px 50px 5px; /* bottom padding for fixed footer */
             }
 
-            /* Stack class selection and config vertically on very small screens */
             .left-panel {
-                grid-template-columns: 1fr;
+                display: none;
             }
 
             /* Keep vertical stack layout - same as desktop */
@@ -2049,6 +3022,10 @@
                 <span class="home-icon">&#128100;</span>
                 <span>Character Manager</span>
             </a>
+            <a href="build-planner.html" class="home-btn" style="text-decoration: none; margin-bottom: 8px;">
+                <span class="home-icon">&#128203;</span>
+                <span>Build Planner</span>
+            </a>
             <div class="clear-btn" onclick="clearCalculator()" style="margin-top:0;">
                 <span class="clear-icon">&#8635;</span>
                 <span>Reset Calculator</span>
@@ -2095,18 +3072,13 @@
         <div class="container">
             <div class="header">
                 <h1>SWTOR Augment Calculator</h1>
-            </div>
 
-            <div class="main-layout">
-            <!-- Left Panel - Config & Stats -->
-            <div class="left-panel">
-                <!-- Class/Spec Selection -->
-                <div class="class-selection-panel animate-fadeInUp stagger-1">
-                    <div class="config-title">Select Class & Spec</div>
-                    <div class="config-row">
-                        <label>Class</label>
+                <!-- Row 1: Class, Spec, Gear Config -->
+                <div class="header-config-row">
+                    <div class="header-config-group class-spec-group">
+                        <label>Class:</label>
                         <select id="classSelect" onchange="onClassChange()">
-                            <option value="">-- Select Class --</option>
+                            <option value="">-- Select --</option>
                             <optgroup label="Empire">
                                 <option value="juggernaut">Juggernaut</option>
                                 <option value="marauder">Marauder</option>
@@ -2129,19 +3101,193 @@
                             </optgroup>
                         </select>
                     </div>
-                    <div class="config-row">
-                        <label>Specialization</label>
+                    <div class="header-config-group class-spec-group">
+                        <label>Spec:</label>
                         <select id="specSelect" onchange="onSpecChange()" disabled>
-                            <option value="">-- Select Spec --</option>
+                            <option value="">-- Select --</option>
                         </select>
                     </div>
-                    <button id="saveBuildBtn" class="save-build-btn" onclick="saveBuildToSidebar()" disabled>
-                        Save Build
-                    </button>
+                    <div class="header-config-separator"></div>
+                    <div class="header-config-group">
+                        <label>Gear:</label>
+                        <select id="gearTier">
+                            <option value="">-- --</option>
+                            <option value="344">iR 344</option>
+                            <option value="342">iR 342</option>
+                            <option value="340">iR 340</option>
+                            <option value="338">iR 338</option>
+                            <option value="336">iR 336</option>
+                            <option value="334">iR 334</option>
+                            <option value="332">iR 332</option>
+                            <option value="330">iR 330</option>
+                            <option value="328">iR 328</option>
+                        </select>
+                    </div>
+                    <div class="header-config-group">
+                        <label>Augs:</label>
+                        <select id="augmentTier">
+                            <option value="superior_86">Sup 86</option>
+                            <option value="advanced_86">Adv 86</option>
+                            <option value="augment_86">Aug 86</option>
+                            <option value="augment_83">Aug 83</option>
+                            <option value="superior_77">Sup 77</option>
+                        </select>
+                    </div>
+                    <div class="header-config-group">
+                        <label>Implants:</label>
+                        <select id="implantTier">
+                            <option value="340">iR 340</option>
+                            <option value="338">iR 338</option>
+                            <option value="336">iR 336</option>
+                            <option value="334">iR 334</option>
+                            <option value="332">iR 332</option>
+                            <option value="330">iR 330</option>
+                            <option value="328">iR 328</option>
+                        </select>
+                    </div>
+                    <div class="header-config-group">
+                        <label>Crystals:</label>
+                        <select id="crystals">
+                            <option value="">None</option>
+                            <option value="critical">Critical</option>
+                            <option value="mastery">Mastery</option>
+                        </select>
+                    </div>
                 </div>
 
+                <!-- Row 2: Target Settings, Stims, Buffs -->
+                <div class="header-config-row">
+                    <div class="header-config-group dps-only-row">
+                        <label>Acc Target:</label>
+                        <select id="accuracyTarget">
+                            <option value="110">110% PVE</option>
+                            <option value="105">105% PVP</option>
+                        </select>
+                    </div>
+                    <div class="header-config-group">
+                        <label>GCD:</label>
+                        <select id="targetGCD">
+                            <option value="1.4">1.4s</option>
+                            <option value="1.3">1.3s</option>
+                            <option value="1.2">1.2s</option>
+                            <option value="1.1" class="gcd-lightning-only" style="display:none;">1.1s</option>
+                        </select>
+                    </div>
+                    <div class="header-config-separator"></div>
+
+                    <!-- Stim Icons -->
+                    <div class="header-config-group">
+                        <label>Stim:</label>
+                        <div class="stim-icons">
+                            <img src="items/6_0_stim_blue.png" class="stim-icon" data-stim="fortitude" title="Fortitude Stim"
+                                 onclick="selectStim(this)" onmouseenter="showStimTooltip(event, this)" onmouseleave="hideStimTooltip()">
+                            <img src="items/6_0_stim_yellow.png" class="stim-icon" data-stim="accuracy_critical" title="Proficient Stim"
+                                 onclick="selectStim(this)" onmouseenter="showStimTooltip(event, this)" onmouseleave="hideStimTooltip()">
+                            <img src="items/6_0_stim_red.png" class="stim-icon" data-stim="mastery_power" title="Versatile Stim"
+                                 onclick="selectStim(this)" onmouseenter="showStimTooltip(event, this)" onmouseleave="hideStimTooltip()">
+                        </div>
+                        <input type="hidden" id="stim" value="">
+                    </div>
+                    <div class="header-config-separator"></div>
+
+                    <!-- Datacrons Dropdown -->
+                    <div class="header-dropdown datacrons" id="datacronsDropdown" onclick="toggleHeaderDropdown(event, 'datacronsDropdown')">
+                        <div class="header-dropdown-toggle">
+                            <input type="checkbox" id="allDatacrons" checked onclick="event.stopPropagation()" onchange="toggleAllDatacrons(this.checked)">
+                            <span class="header-dropdown-label">Datacrons</span>
+                            <span class="header-dropdown-arrow">▼</span>
+                        </div>
+                        <div class="header-dropdown-content" onclick="event.stopPropagation()">
+                            <div class="header-dropdown-item"><input type="checkbox" id="datacron_onderon" checked onchange="updateBuffsDisplay()"><label for="datacron_onderon">Onderon</label></div>
+                            <div class="header-dropdown-item"><input type="checkbox" id="datacron_meksha" checked onchange="updateBuffsDisplay()"><label for="datacron_meksha">Mek-Sha</label></div>
+                            <div class="header-dropdown-item"><input type="checkbox" id="datacron_ossus" checked onchange="updateBuffsDisplay()"><label for="datacron_ossus">Ossus</label></div>
+                            <div class="header-dropdown-item"><input type="checkbox" id="datacron_rishi" checked onchange="updateBuffsDisplay()"><label for="datacron_rishi">Rishi</label></div>
+                            <div class="header-dropdown-item"><input type="checkbox" id="datacron_makeb" checked onchange="updateBuffsDisplay()"><label for="datacron_makeb">Makeb</label></div>
+                            <div class="header-dropdown-item"><input type="checkbox" id="datacron_fleet" checked onchange="updateBuffsDisplay()"><label for="datacron_fleet">Fleet</label></div>
+                            <div class="header-dropdown-item"><input type="checkbox" id="datacron_basegame" checked onchange="updateBuffsDisplay()"><label for="datacron_basegame">Base game planets</label></div>
+                        </div>
+                    </div>
+
+                    <!-- Class Buffs Dropdown -->
+                    <div class="header-dropdown class-buffs" id="classBuffsDropdown" onclick="toggleHeaderDropdown(event, 'classBuffsDropdown')">
+                        <div class="header-dropdown-toggle">
+                            <input type="checkbox" id="allClassBuffs" checked onclick="event.stopPropagation()" onchange="toggleAllClassBuffs(this.checked)">
+                            <span class="header-dropdown-label">Class Buffs</span>
+                            <span class="header-dropdown-arrow">▼</span>
+                        </div>
+                        <div class="header-dropdown-content" onclick="event.stopPropagation()">
+                            <div class="header-dropdown-item"><input type="checkbox" id="classBuff_markOfPower" checked onchange="updateBuffsDisplay()"><label for="classBuff_markOfPower">Mark of Power (+5% Mastery)</label></div>
+                            <div class="header-dropdown-item"><input type="checkbox" id="classBuff_unnaturalMight" checked onchange="updateBuffsDisplay()"><label for="classBuff_unnaturalMight">Unnatural Might (+5% Dmg/Heal)</label></div>
+                            <div class="header-dropdown-item"><input type="checkbox" id="classBuff_coordination" checked onchange="updateBuffsDisplay()"><label for="classBuff_coordination">Coordination (+5% Crit Chance)</label></div>
+                            <div class="header-dropdown-item"><input type="checkbox" id="classBuff_huntersBoon" checked onchange="updateBuffsDisplay()"><label for="classBuff_huntersBoon">Hunter's Boon (+5% Endurance)</label></div>
+                        </div>
+                    </div>
+
+                    <!-- Companion Buffs Dropdown -->
+                    <div class="header-dropdown companion-buffs" id="companionBuffsDropdown" onclick="toggleHeaderDropdown(event, 'companionBuffsDropdown')">
+                        <div class="header-dropdown-toggle">
+                            <input type="checkbox" id="allCompanionBuffs" checked onclick="event.stopPropagation()" onchange="toggleAllCompanionBuffs(this.checked)">
+                            <span class="header-dropdown-label">Companion</span>
+                            <span class="header-dropdown-arrow">▼</span>
+                        </div>
+                        <div class="header-dropdown-content" onclick="event.stopPropagation()">
+                            <div class="header-dropdown-item"><input type="checkbox" id="companionBuff_rangedTank" checked onchange="updateBuffsDisplay()"><label for="companionBuff_rangedTank">Ranged Tank (+1% Max HP)</label></div>
+                            <div class="header-dropdown-item"><input type="checkbox" id="companionBuff_meleeTank" checked onchange="updateBuffsDisplay()"><label for="companionBuff_meleeTank">Melee Tank (+1% Accuracy)</label></div>
+                            <div class="header-dropdown-item"><input type="checkbox" id="companionBuff_rangedDps" checked onchange="updateBuffsDisplay()"><label for="companionBuff_rangedDps">Ranged DPS (+1% Crit Chance)</label></div>
+                            <div class="header-dropdown-item"><input type="checkbox" id="companionBuff_meleeDps" checked onchange="updateBuffsDisplay()"><label for="companionBuff_meleeDps">Melee DPS (+1% Crit Damage)</label></div>
+                            <div class="header-dropdown-item"><input type="checkbox" id="companionBuff_healer" checked onchange="updateBuffsDisplay()"><label for="companionBuff_healer">Healer (+1% Healing Received)</label></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 3: Special Buffs and Actions -->
+                <div class="header-config-row">
+                    <div class="header-config-group">
+                        <input type="checkbox" id="guildPerk" style="width:14px;height:14px;">
+                        <label style="color:#4caf50">Guild Perk</label>
+                    </div>
+                    <div class="header-config-group">
+                        <input type="checkbox" id="lagCompensation" style="width:14px;height:14px;">
+                        <label style="color:#ff9800">Lag Comp</label>
+                    </div>
+                    <div class="header-config-group dps-healer-only">
+                        <input type="checkbox" id="alacrityAdrenal" style="width:14px;height:14px;">
+                        <label style="color:#2196f3">Alac Adrenal</label>
+                    </div>
+                    <div class="header-config-group dps-healer-only">
+                        <input type="checkbox" id="fatesealerRelic" style="width:14px;height:14px;">
+                        <label style="color:#673ab7">Fatesealer</label>
+                    </div>
+                    <div class="header-config-group buff-carnage-only" style="display:none;">
+                        <input type="checkbox" id="berserkBuff" style="width:14px;height:14px;">
+                        <label style="color:#ff5722">Berserk</label>
+                    </div>
+                    <div class="header-config-group buff-sorc-only" style="display:none;">
+                        <input type="checkbox" id="polarityShiftBuff" style="width:14px;height:14px;">
+                        <label style="color:#9c27b0">Polarity Shift</label>
+                    </div>
+                    <div class="header-config-separator"></div>
+                    <div class="header-actions">
+                        <button id="saveBuildBtn" onclick="saveBuildToSidebar()" disabled>Save</button>
+                        <button onclick="showExportModal()">Export</button>
+                        <button onclick="showImportModal()">Import</button>
+                        <button class="primary" id="optimizeBtn" onclick="showBuildSuggestions()" disabled>Optimize</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stim Tooltip -->
+            <div id="stimTooltip">
+                <div class="stim-tooltip-name" id="stimTooltipName"></div>
+                <div class="stim-tooltip-rating" id="stimTooltipRating"></div>
+                <div class="stim-tooltip-stat" id="stimTooltipStats"></div>
+            </div>
+
+            <div class="main-layout">
+            <!-- Left Panel - Config & Stats -->
+            <div class="left-panel">
                 <!-- Character Info Display -->
-                <div class="character-info animate-fadeInUp stagger-2" id="characterInfoPanel" style="display:none;">
+                <div class="character-info animate-fadeInUp stagger-1" id="characterInfoPanel" style="display:none;">
                     <div class="character-name" id="characterClassName">--</div>
                     <div class="character-class-row">
                         <span class="character-class" id="characterSpecName">--</span>
@@ -2149,140 +3295,6 @@
                     </div>
                 </div>
 
-                <div class="stats-panel">
-                    <div class="stats-title">Details</div>
-                    <!-- DPS/Healer Stats -->
-                    <div id="dps-details">
-                        <div class="stat-row critical">
-                            <span class="stat-name">Critical</span>
-                            <span class="stat-value" id="criticalValue">0</span>
-                        </div>
-                        <div class="stat-row alacrity">
-                            <span class="stat-name">Alacrity</span>
-                            <span class="stat-value" id="alacrityValue">0</span>
-                        </div>
-                        <div class="stat-row accuracy">
-                            <span class="stat-name">Accuracy</span>
-                            <span class="stat-value" id="accuracyValue">0</span>
-                        </div>
-                    </div>
-                    <!-- Tank Stats -->
-                    <div id="tank-details" style="display:none;">
-                        <div class="stat-row shield">
-                            <span class="stat-name">Shield</span>
-                            <span class="stat-value" id="shieldValue">0</span>
-                        </div>
-                        <div class="stat-row absorb">
-                            <span class="stat-name">Absorb</span>
-                            <span class="stat-value" id="absorbValue">0</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="config-panel animate-fadeInUp stagger-3">
-                    <div class="config-title">Configuration</div>
-                    <div class="config-row">
-                        <label>Gear Rating</label>
-                        <select id="gearTier">
-                            <option value="" selected>-- Select --</option>
-                            <option value="344">Rating 344</option>
-                            <option value="342">Rating 342</option>
-                            <option value="340">Rating 340</option>
-                            <option value="338">Rating 338</option>
-                            <option value="336">Rating 336</option>
-                        </select>
-                    </div>
-                    <div class="config-row">
-                        <label>Augment Tier</label>
-                        <select id="augmentTier">
-                            <option value="superior_86">Superior 86 (+162)</option>
-                            <option value="advanced_86">Advanced 86 (+147)</option>
-                            <option value="superior_77">Superior 77 (+130)</option>
-                            <option value="advanced_74">Advanced 74 (+108)</option>
-                        </select>
-                    </div>
-                    <div class="config-row">
-                        <label>Stim</label>
-                        <select id="stim">
-                            <option value="" selected>-- Select --</option>
-                            <option value="accuracy_critical">Acc/Crit (+264/+109)</option>
-                            <option value="mastery_power">Mast/Pow (No tert.)</option>
-                        </select>
-                    </div>
-                    <div class="config-row">
-                        <label>Crystals (2x)</label>
-                        <select id="crystals">
-                            <option value="" selected>-- Select --</option>
-                            <option value="critical">Critical (+82)</option>
-                            <option value="mastery">Mastery (0)</option>
-                        </select>
-                    </div>
-                    <div class="config-row">
-                        <label>Implant Rating</label>
-                        <select id="implantTier">
-                            <option value="340">Rating 340</option>
-                            <option value="338">Rating 338</option>
-                            <option value="336">Rating 336</option>
-                            <option value="334">Rating 334</option>
-                            <option value="332">Rating 332</option>
-                            <option value="330">Rating 330</option>
-                        </select>
-                    </div>
-                    <div class="config-row">
-                        <label>Implant 1</label>
-                        <select id="implant1">
-                            <option value="" selected>-- Select --</option>
-                            <option value="critical">Critical</option>
-                            <option value="alacrity">Alacrity</option>
-                            <option value="shield" class="tank-only-option">Shield</option>
-                            <option value="absorb" class="tank-only-option">Absorb</option>
-                        </select>
-                    </div>
-                    <div class="config-row">
-                        <label>Implant 2</label>
-                        <select id="implant2">
-                            <option value="" selected>-- Select --</option>
-                            <option value="critical">Critical</option>
-                            <option value="alacrity">Alacrity</option>
-                            <option value="shield" class="tank-only-option">Shield</option>
-                            <option value="absorb" class="tank-only-option">Absorb</option>
-                        </select>
-                    </div>
-                    <div class="config-row">
-                        <label>Target GCD</label>
-                        <select id="targetGCD">
-                            <option value="1.4">1.4s GCD (Standard)</option>
-                            <option value="1.3">1.3s GCD (High Alac)</option>
-                            <option value="1.1" class="gcd-lightning-only" style="display:none;">1.1s GCD (Polarity Shift)</option>
-                        </select>
-                    </div>
-                    <div class="config-row checkbox-row">
-                        <label>Guild Perk (Zeal)</label>
-                        <input type="checkbox" id="guildPerk">
-                        <span class="checkbox-label">+5% Alacrity</span>
-                    </div>
-                    <div class="config-row checkbox-row">
-                        <label>Lag Compensation</label>
-                        <input type="checkbox" id="lagCompensation">
-                        <span class="checkbox-label" style="color:#ff9800">+150 Alacrity</span>
-                    </div>
-                    <div style="margin: 12px 0; text-align: center;">
-                        <button class="optimize-btn" id="optimizeBtn" onclick="showBuildSuggestions()" disabled>Optimize Build</button>
-                    </div>
-                    <div class="thresholds-info" id="thresholds-info">
-                        <!-- DPS/Healer thresholds -->
-                        <div id="dps-thresholds">
-                            <div><strong style="color:#4caf50">Alacrity:</strong> <span id="alacrityThreshold">2054</span></div>
-                            <div><strong style="color:#ffd700">Accuracy:</strong> <span id="accuracyThreshold">2694</span></div>
-                            <div><strong style="color:#f44336">Critical:</strong> Maximize</div>
-                        </div>
-                        <!-- Tank thresholds -->
-                        <div id="tank-thresholds" style="display:none;">
-                            <div><strong style="color:#5dade2">Shield:</strong> <span id="shieldThreshold">5000-5500</span></div>
-                            <div><strong style="color:#2874a6">Absorb:</strong> Maximize</div>
-                        </div>
-                    </div>
-                </div>
             </div>
 
             <!-- Center Panel -->
@@ -2340,6 +3352,98 @@
                     </div>
                 </div>
 
+                <!-- Calculated Stats Panel -->
+                <div class="augments-panel calculated-stats-panel" style="width:100%;">
+                    <div class="augments-title">Character Stats</div>
+                    <div class="calc-stats-grid">
+                        <div class="calc-stats-column">
+                            <div class="calc-stat-row">
+                                <span class="calc-stat-label">Mainhand Damage:</span>
+                                <span class="calc-stat-value" id="calcWeaponDamage">-- - --</span>
+                            </div>
+                            <div class="calc-stat-row">
+                                <span class="calc-stat-label">Bonus Damage (M/R):</span>
+                                <span class="calc-stat-value" id="calcBonusDamageMR">--</span>
+                            </div>
+                            <div class="calc-stat-row">
+                                <span class="calc-stat-label">Accuracy:</span>
+                                <span class="calc-stat-value" style="color:#ffd700" id="calcAccuracyPercent">--</span>
+                            </div>
+                            <div class="calc-stat-row">
+                                <span class="calc-stat-label">Critical Chance:</span>
+                                <span class="calc-stat-value" style="color:#f44336" id="calcCritChance">--</span>
+                            </div>
+                            <div class="calc-stat-row">
+                                <span class="calc-stat-label">Critical Multiplier:</span>
+                                <span class="calc-stat-value" style="color:#f44336" id="calcCritMultiplier">--</span>
+                            </div>
+                            <div class="calc-stat-row">
+                                <span class="calc-stat-label">Bonus Damage (F/T):</span>
+                                <span class="calc-stat-value" id="calcBonusDamageFT">--</span>
+                            </div>
+                            <div class="calc-stat-row">
+                                <span class="calc-stat-label">Bonus Healing:</span>
+                                <span class="calc-stat-value" style="color:#4caf50" id="calcBonusHealing">--</span>
+                            </div>
+                            <div class="calc-stat-row">
+                                <span class="calc-stat-label">Alacrity:</span>
+                                <span class="calc-stat-value" style="color:#4caf50" id="calcAlacrityPercent">--</span>
+                            </div>
+                        </div>
+                        <div class="calc-stats-column">
+                            <div class="calc-stat-row">
+                                <span class="calc-stat-label">Health:</span>
+                                <span class="calc-stat-value" style="color:#00bcd4" id="calcHealth">--</span>
+                            </div>
+                            <div class="calc-stat-row">
+                                <span class="calc-stat-label">Mastery:</span>
+                                <span class="calc-stat-value" id="calcMastery">--</span>
+                            </div>
+                            <div class="calc-stat-row">
+                                <span class="calc-stat-label">Endurance:</span>
+                                <span class="calc-stat-value" id="calcEndurance">--</span>
+                            </div>
+                            <div class="calc-stat-row">
+                                <span class="calc-stat-label">Power:</span>
+                                <span class="calc-stat-value" id="calcPower">--</span>
+                            </div>
+                            <div class="calc-stat-row">
+                                <span class="calc-stat-label">Critical Rating:</span>
+                                <span class="calc-stat-value" style="color:#f44336" id="calcCriticalRating">--</span>
+                            </div>
+                            <div class="calc-stat-row">
+                                <span class="calc-stat-label">Alacrity Rating:</span>
+                                <span class="calc-stat-value" style="color:#4caf50" id="calcAlacrityRating">--</span>
+                            </div>
+                            <div class="calc-stat-row">
+                                <span class="calc-stat-label">Accuracy Rating:</span>
+                                <span class="calc-stat-value" style="color:#ffd700" id="calcAccuracyRating">--</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Target Thresholds -->
+                    <div class="thresholds-section" style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #1a4a6a;">
+                        <div class="augments-title" style="font-size: 10px; margin-bottom: 5px; text-align: center;">Target Thresholds</div>
+                        <div class="thresholds-info" id="thresholds-info">
+                            <!-- DPS/Healer thresholds -->
+                            <div id="dps-thresholds">
+                                <span class="threshold-item"><strong style="color:#f44336">Critical:</strong> Maximize</span>
+                                <span class="threshold-separator">|</span>
+                                <span class="threshold-item"><strong style="color:#ffd700">Accuracy:</strong> <span id="accuracyThreshold">2694</span></span>
+                                <span class="threshold-separator">|</span>
+                                <span class="threshold-item"><strong style="color:#4caf50">Alacrity:</strong> <span id="alacrityThreshold">2054</span></span>
+                            </div>
+                            <!-- Tank thresholds -->
+                            <div id="tank-thresholds" style="display:none;">
+                                <span class="threshold-item"><strong style="color:#00a2ff">Shield:</strong> <span id="shieldThreshold">5000-5500</span></span>
+                                <span class="threshold-separator">|</span>
+                                <span class="threshold-item"><strong style="color:#0800FF">Absorb:</strong> Maximize</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Breakdown -->
                 <div class="breakdown-panel animate-fadeInUp stagger-4" style="width:100%">
                     <div class="breakdown-title">Stats Breakdown</div>
@@ -2355,8 +3459,8 @@
                             <!-- Tank Header -->
                             <tr id="tank-breakdown-header" style="display:none;">
                                 <th>Source</th>
-                                <th style="color:#5dade2">Shield</th>
-                                <th style="color:#2874a6">Absorb</th>
+                                <th style="color:#00a2ff">Shield</th>
+                                <th style="color:#0800FF">Absorb</th>
                             </tr>
                         </thead>
                         <tbody id="breakdownTable">
@@ -2367,19 +3471,32 @@
 
             <!-- Right Panel - Gear -->
             <div class="right-panel">
+                <!-- Charplanner Mode Toggle -->
+                <div class="charplanner-toggle-container animate-fadeInUp">
+                    <div class="config-row checkbox-row charplanner-toggle">
+                        <input type="checkbox" id="charplannerModeToggle" onchange="toggleCharplannerMode()">
+                        <label for="charplannerModeToggle" class="checkbox-label">
+                            Charplanner Mode (Manual Gear)
+                        </label>
+                    </div>
+                    <div id="charplannerModeIndicator" class="charplanner-mode-indicator" style="display: none;">
+                        <span class="indicator-text">Manual Mode - Click gear slots to select items</span>
+                    </div>
+                </div>
+
                 <!-- WEAPONS -->
                 <div class="gear-section animate-fadeInUp stagger-1">
                     <div class="gear-section-title">Weapons</div>
                     <div class="gear-grid">
                         <div class="gear-item">
-                            <div class="gear-slot slot-empty" id="mainhand-slot" onclick="showGearTooltip(event, 'mainhand')">
+                            <div class="gear-slot slot-empty" id="mainhand-slot" onmouseover="showGearTooltip(event, 'mainhand')" onmouseout="hideTooltip()">
                                 <img src="items/empty_mainhand_saber.png" alt="Main Hand" id="mainhand-img">
                                 <div class="augment-indicator" id="aug-mainhand" onclick="showAugmentTooltip(event, 'mainhand')"></div>
                             </div>
                             <div class="gear-slot-label">Main Hand</div>
                         </div>
                         <div class="gear-item">
-                            <div class="gear-slot slot-empty" id="offhand-slot" onclick="showGearTooltip(event, 'offhand')">
+                            <div class="gear-slot slot-empty" id="offhand-slot" onmouseover="showGearTooltip(event, 'offhand')" onmouseout="hideTooltip()">
                                 <img src="items/empty_offhand_shield.png" alt="Off Hand" id="offhand-img">
                                 <div class="augment-indicator" id="aug-offhand" onclick="showAugmentTooltip(event, 'offhand')"></div>
                             </div>
@@ -2394,7 +3511,7 @@
                     <div class="gear-grid gear-armor">
                         <!-- Row 1: Head (centered) -->
                         <div class="gear-item head-item">
-                            <div class="gear-slot slot-empty" id="head-slot" onclick="showGearTooltip(event, 'head')">
+                            <div class="gear-slot slot-empty" id="head-slot" onmouseover="showGearTooltip(event, 'head')" onmouseout="hideTooltip()">
                                 <img src="items/empty_head.png" alt="Head" id="head-img">
                                 <div class="augment-indicator" id="aug-head" onclick="showAugmentTooltip(event, 'head')"></div>
                             </div>
@@ -2402,21 +3519,21 @@
                         </div>
                         <!-- Row 2: Wrists, Chest, Gloves -->
                         <div class="gear-item">
-                            <div class="gear-slot slot-empty fixed" id="wrists-slot">
+                            <div class="gear-slot slot-empty fixed" id="wrists-slot" onmouseover="showFixedSlotTooltip(event, 'wrists')" onmouseout="hideTooltip()">
                                 <img src="items/empty_wrists.png" alt="Wrists" id="wrists-img">
                                 <div class="augment-indicator" id="aug-wrists" onclick="showAugmentTooltip(event, 'wrists')"></div>
                             </div>
                             <div class="gear-slot-label">Wrists</div>
                         </div>
                         <div class="gear-item">
-                            <div class="gear-slot slot-empty" id="chest-slot" onclick="showGearTooltip(event, 'chest')">
+                            <div class="gear-slot slot-empty" id="chest-slot" onmouseover="showGearTooltip(event, 'chest')" onmouseout="hideTooltip()">
                                 <img src="items/empty_chest.png" alt="Chest" id="chest-img">
                                 <div class="augment-indicator" id="aug-chest" onclick="showAugmentTooltip(event, 'chest')"></div>
                             </div>
                             <div class="gear-slot-label">Chest</div>
                         </div>
                         <div class="gear-item">
-                            <div class="gear-slot slot-empty" id="gloves-slot" onclick="showGearTooltip(event, 'gloves')">
+                            <div class="gear-slot slot-empty" id="gloves-slot" onmouseover="showGearTooltip(event, 'gloves')" onmouseout="hideTooltip()">
                                 <img src="items/empty_hands.png" alt="Hands" id="gloves-img">
                                 <div class="augment-indicator" id="aug-gloves" onclick="showAugmentTooltip(event, 'gloves')"></div>
                             </div>
@@ -2424,21 +3541,21 @@
                         </div>
                         <!-- Row 3: Boots, Waist, Legs -->
                         <div class="gear-item">
-                            <div class="gear-slot slot-empty" id="boots-slot" onclick="showGearTooltip(event, 'boots')">
+                            <div class="gear-slot slot-empty" id="boots-slot" onmouseover="showGearTooltip(event, 'boots')" onmouseout="hideTooltip()">
                                 <img src="items/empty_feet.png" alt="Feet" id="boots-img">
                                 <div class="augment-indicator" id="aug-boots" onclick="showAugmentTooltip(event, 'boots')"></div>
                             </div>
                             <div class="gear-slot-label">Feet</div>
                         </div>
                         <div class="gear-item">
-                            <div class="gear-slot slot-empty fixed" id="waist-slot">
+                            <div class="gear-slot slot-empty fixed" id="waist-slot" onmouseover="showFixedSlotTooltip(event, 'waist')" onmouseout="hideTooltip()">
                                 <img src="items/empty_waist.png" alt="Waist" id="waist-img">
                                 <div class="augment-indicator" id="aug-waist" onclick="showAugmentTooltip(event, 'waist')"></div>
                             </div>
                             <div class="gear-slot-label">Waist</div>
                         </div>
                         <div class="gear-item">
-                            <div class="gear-slot slot-empty" id="legs-slot" onclick="showGearTooltip(event, 'legs')">
+                            <div class="gear-slot slot-empty" id="legs-slot" onmouseover="showGearTooltip(event, 'legs')" onmouseout="hideTooltip()">
                                 <img src="items/empty_legs.png" alt="Legs" id="legs-img">
                                 <div class="augment-indicator" id="aug-legs" onclick="showAugmentTooltip(event, 'legs')"></div>
                             </div>
@@ -2453,7 +3570,7 @@
                     <div class="gear-grid gear-grid-3">
                         <!-- Row 1: Earpiece, Implant, Implant -->
                         <div class="gear-item">
-                            <div class="gear-slot slot-empty" id="earpiece-slot" onclick="showGearTooltip(event, 'earpiece')">
+                            <div class="gear-slot slot-empty" id="earpiece-slot" onmouseover="showGearTooltip(event, 'earpiece')" onmouseout="hideTooltip()">
                                 <img src="items/empty_ear.png" alt="Earpiece" id="earpiece-img">
                                 <div class="augment-indicator" id="aug-earpiece" onclick="showAugmentTooltip(event, 'earpiece')"></div>
                             </div>
@@ -2481,14 +3598,14 @@
                             <div class="gear-slot-label">Tactical</div>
                         </div>
                         <div class="gear-item">
-                            <div class="gear-slot slot-empty fixed" id="relic1-slot">
+                            <div class="gear-slot slot-empty fixed" id="relic1-slot" onmouseover="showFixedSlotTooltip(event, 'relic1')" onmouseout="hideTooltip()">
                                 <img src="items/empty_relic.png" alt="Relic" id="relic1-img">
                                 <div class="augment-indicator" id="aug-relic1" onclick="showAugmentTooltip(event, 'relic1')"></div>
                             </div>
                             <div class="gear-slot-label">Relic</div>
                         </div>
                         <div class="gear-item">
-                            <div class="gear-slot slot-empty fixed" id="relic2-slot">
+                            <div class="gear-slot slot-empty fixed" id="relic2-slot" onmouseover="showFixedSlotTooltip(event, 'relic2')" onmouseout="hideTooltip()">
                                 <img src="items/empty_relic.png" alt="Relic" id="relic2-img">
                                 <div class="augment-indicator" id="aug-relic2" onclick="showAugmentTooltip(event, 'relic2')"></div>
                             </div>
@@ -2513,10 +3630,32 @@
     </div>
     </div> <!-- End main-content -->
 
-    <!-- Tooltip -->
-    <div id="tooltipEl">
-        <div class="tooltip-title" id="tooltipTitle">Item Name</div>
-        <div class="tooltip-stats" id="tooltipStats">+640 Critical</div>
+    <!-- Tooltip (Game-style) -->
+    <div id="tooltipEl" onmouseleave="hideTooltip()">
+        <div class="tooltip-header">
+            <img id="tooltipIcon" class="tooltip-icon" src="items/empty_head.png" alt="">
+            <div class="tooltip-header-info">
+                <div class="tooltip-title" id="tooltipTitle">Item Name [Augmented]</div>
+                <div class="tooltip-rating" id="tooltipRating">Rating 344</div>
+            </div>
+        </div>
+        <div class="tooltip-meta">
+            <span id="tooltipBinding">Bound to Legacy</span>
+        </div>
+        <div class="tooltip-slot" id="tooltipSlot">Head</div>
+        <div class="tooltip-section-title" id="tooltipKeyStatsTitle">Key Stats</div>
+        <div class="tooltip-armor" id="tooltipArmor">2097 Armor</div>
+        <div class="tooltip-section-title">Total Stats</div>
+        <div class="tooltip-stats" id="tooltipStats">
+            <!-- Stats will be dynamically inserted here -->
+        </div>
+        <div class="tooltip-mods" id="tooltipMods">
+            <div class="tooltip-mod-line">Dye Module: Open</div>
+            <div class="tooltip-mod-line augment" id="tooltipAugment">Augment (318)</div>
+        </div>
+        <div class="tooltip-footer" id="tooltipFooter">
+            Requires Level 80
+        </div>
         <div class="tooltip-set" id="tooltipSet"></div>
         <select id="tooltipSelect" class="tooltip-select" onchange="onTooltipChange()">
             <option value="critical">Critical</option>
@@ -2531,6 +3670,12 @@
     <div id="implantTooltip">
         <div class="implant-tooltip-title" id="implantTooltipTitle">Implant Name</div>
         <div class="implant-tooltip-stat" id="implantTooltipStat">Tertiary: Critical</div>
+        <div class="implant-options-container" id="implantOptionsContainer" style="display: none;">
+            <div class="implant-options-title">Recommended Implant Sets:</div>
+            <div class="implant-options-list" id="implantOptionsList">
+                <!-- Options will be dynamically added here -->
+            </div>
+        </div>
     </div>
 
     <!-- Augment Selection Tooltip -->
@@ -2548,6 +3693,20 @@
             <div class="augment-option-info">
                 <div class="augment-option-name">Advanced 86</div>
                 <div class="augment-option-stats">+147 Stats</div>
+            </div>
+        </div>
+        <div class="augment-option" data-tier="augment_86" onclick="selectAugmentTier('augment_86')">
+            <img src="items/augment_86.png" alt="Augment 86">
+            <div class="augment-option-info">
+                <div class="augment-option-name">Augment 86</div>
+                <div class="augment-option-stats">+133 Stats</div>
+            </div>
+        </div>
+        <div class="augment-option" data-tier="augment_83" onclick="selectAugmentTier('augment_83')">
+            <img src="items/augment_86.png" alt="Augment 83">
+            <div class="augment-option-info">
+                <div class="augment-option-name">Augment 83</div>
+                <div class="augment-option-stats">+123 Stats</div>
             </div>
         </div>
         <div class="augment-option" data-tier="superior_77" onclick="selectAugmentTier('superior_77')">
@@ -2573,6 +3732,12 @@
             <div class="augment-stat-buttons" id="tank-augment-buttons" style="display:none;">
                 <button class="augment-stat-btn shield" onclick="selectAugmentStat('shield')">Shield</button>
                 <button class="augment-stat-btn absorb" onclick="selectAugmentStat('absorb')">Absorb</button>
+            </div>
+        </div>
+        <div class="augment-stats-preview" id="augmentStatsPreview">
+            <div class="augment-preview-title">Augment Stats:</div>
+            <div class="augment-preview-stats" id="augmentPreviewStats">
+                <!-- Stats will be populated dynamically -->
             </div>
         </div>
     </div>
@@ -2668,9 +3833,38 @@
         </div>
     </div>
 
+    <!-- Import/Export Modal -->
+    <div id="importExportModal" class="modal-overlay import-export-modal" style="display:none;">
+        <div class="modal-content">
+            <div class="modal-header" id="importExportModalHeader">Export Build</div>
+            <div class="modal-body">
+                <div class="modal-row">
+                    <label id="importExportLabel">Build Code:</label>
+                    <textarea id="importExportCode" class="modal-textarea" placeholder="Build code will appear here..."></textarea>
+                    <div class="modal-info" id="importExportInfo">
+                        Copy this code to share your build. Use "Import" to load a build from a code.
+                    </div>
+                    <div id="importExportMessage"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn modal-btn-cancel" onclick="hideImportExportModal()">Close</button>
+                <button class="modal-btn modal-btn-copy" id="copyExportBtn" onclick="copyExportCode()">Copy Code</button>
+                <button class="modal-btn modal-btn-import" id="importBuildBtn" onclick="importBuildFromCode()" style="display:none;">Import Build</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden stat values used by calculator.js -->
+    <span id="criticalValue" style="display:none">0</span>
+    <span id="accuracyValue" style="display:none">0</span>
+    <span id="alacrityValue" style="display:none">0</span>
+
     <!-- Hidden selects for gear tracking -->
     <select id="mainhand" style="display:none"><option value="critical" selected>Critical</option><option value="accuracy">Accuracy</option><option value="alacrity">Alacrity</option><option value="shield">Shield</option><option value="absorb">Absorb</option></select>
     <select id="offhand" style="display:none"><option value="critical">Critical</option><option value="accuracy">Accuracy</option><option value="alacrity" selected>Alacrity</option><option value="shield">Shield</option><option value="absorb">Absorb</option></select>
+    <select id="implant1" style="display:none"><option value="none" selected>None</option><option value="sha_tek">Sha'tek</option><option value="die_hard">Die Hard</option><option value="concentrated_fire">Concentrated Fire</option></select>
+    <select id="implant2" style="display:none"><option value="none" selected>None</option><option value="sha_tek">Sha'tek</option><option value="die_hard">Die Hard</option><option value="concentrated_fire">Concentrated Fire</option></select>
     <select id="earpiece" style="display:none"><option value="critical">Critical</option><option value="accuracy">Accuracy</option><option value="alacrity">Alacrity</option><option value="shield">Shield</option><option value="absorb">Absorb</option></select>
     <select id="head" style="display:none"><option value="critical">Critical</option><option value="accuracy">Accuracy</option><option value="alacrity">Alacrity</option><option value="shield">Shield</option><option value="absorb">Absorb</option></select>
     <select id="chest" style="display:none"><option value="critical">Critical</option><option value="accuracy">Accuracy</option><option value="alacrity">Alacrity</option><option value="shield">Shield</option><option value="absorb">Absorb</option></select>
@@ -2678,6 +3872,75 @@
     <select id="legs" style="display:none"><option value="critical">Critical</option><option value="accuracy">Accuracy</option><option value="alacrity">Alacrity</option><option value="shield">Shield</option><option value="absorb">Absorb</option></select>
     <select id="boots" style="display:none"><option value="critical">Critical</option><option value="accuracy">Accuracy</option><option value="alacrity">Alacrity</option><option value="shield">Shield</option><option value="absorb">Absorb</option></select>
 
+    <!-- Charplanner Side Panel -->
+    <div id="charplannerPanel" class="charplanner-panel">
+        <div class="charplanner-header">
+            <h3 id="charplannerSlotTitle">Select Item</h3>
+            <button class="close-btn" onclick="closeCharplannerPanel()">&times;</button>
+        </div>
+
+        <!-- Filters -->
+        <div class="charplanner-filters">
+            <div class="filter-row">
+                <label>Source:</label>
+                <select id="sourceFilter" onchange="updateCharplannerItemList()">
+                    <option value="">All Sources</option>
+                </select>
+            </div>
+            <div class="filter-row">
+                <label>Rating:</label>
+                <select id="ratingFilter" onchange="updateCharplannerItemList()">
+                    <option value="">All Ratings</option>
+                </select>
+            </div>
+            <div class="filter-row">
+                <label>Tertiary:</label>
+                <select id="tertiaryFilter" onchange="updateCharplannerItemList()">
+                    <option value="">All</option>
+                    <option value="critical">Critical</option>
+                    <option value="alacrity">Alacrity</option>
+                    <option value="accuracy">Accuracy</option>
+                    <option value="shield">Shield</option>
+                    <option value="absorb">Absorb</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Item List -->
+        <div class="charplanner-items" id="charplannerItemList">
+            <!-- Items will be populated dynamically -->
+        </div>
+
+        <!-- Preview + Equip Button -->
+        <div class="charplanner-preview">
+            <div class="preview-title">Selected Item</div>
+            <div class="preview-content" id="charplannerPreview">
+                <div class="preview-empty">Click an item to preview</div>
+            </div>
+            <button class="equip-btn" id="charplannerEquipBtn" onclick="equipSelectedItem()" disabled>Equip Item</button>
+        </div>
+    </div>
+
+    <!-- LZString compression library (CDN with inline fallback) -->
+    <script src="https://cdn.jsdelivr.net/npm/lz-string@1.5.0/libs/lz-string.min.js"></script>
+    <script>
+    // LZString inline fallback if CDN fails
+    if(typeof LZString==="undefined"){var LZString=function(){function o(o,r){if(!t[o]){t[o]={};for(var n=0;n<o.length;n++)t[o][o.charAt(n)]=n}return t[o][r]}var r=String.fromCharCode,n="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=",e="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-$",t={},i={compressToBase64:function(o){if(null==o)return"";var r=i._compress(o,6,function(o){return n.charAt(o)});switch(r.length%4){default:case 0:return r;case 1:return r+"===";case 2:return r+"==";case 3:return r+"="}},decompressFromBase64:function(r){return null==r?"":""==r?null:i._decompress(r.length,32,function(e){return o(n,r.charAt(e))})},compressToUTF16:function(o){return null==o?"":i._compress(o,15,function(o){return r(o+32)})+" "},decompressFromUTF16:function(o){return null==o?"":""==o?null:i._decompress(o.length,16384,function(r){return o.charCodeAt(r)-32})},compressToUint8Array:function(o){for(var r=i.compress(o),n=new Uint8Array(2*r.length),e=0,t=r.length;t>e;e++){var s=r.charCodeAt(e);n[2*e]=s>>>8,n[2*e+1]=s%256}return n},decompressFromUint8Array:function(o){if(null===o||void 0===o)return i.decompress(o);for(var n=new Array(o.length/2),e=0,t=n.length;t>e;e++)n[e]=256*o[2*e]+o[2*e+1];var s=[];return n.forEach(function(o){s.push(r(o))}),i.decompress(s.join(""))},compressToEncodedURIComponent:function(o){return null==o?"":i._compress(o,6,function(o){return e.charAt(o)})},decompressFromEncodedURIComponent:function(r){return null==r?"":""==r?null:(r=r.replace(/ /g,"+"),i._decompress(r.length,32,function(n){return o(e,r.charAt(n))}))},compress:function(o){return i._compress(o,16,function(o){return r(o)})},_compress:function(o,r,n){if(null==o)return"";var e,t,i,s={},p={},u="",c="",a="",l=2,f=3,h=2,d=[],m=0,v=0;for(i=0;i<o.length;i+=1)if(u=o.charAt(i),Object.prototype.hasOwnProperty.call(s,u)||(s[u]=f++,p[u]=!0),c=a+u,Object.prototype.hasOwnProperty.call(s,c))a=c;else{if(Object.prototype.hasOwnProperty.call(p,a)){if(a.charCodeAt(0)<256){for(e=0;h>e;e++)m<<=1,v==r-1?(v=0,d.push(n(m)),m=0):v++;for(t=a.charCodeAt(0),e=0;8>e;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;h>e;e++)m=m<<1|t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=a.charCodeAt(0),e=0;16>e;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}l--,0==l&&(l=Math.pow(2,h),h++),delete p[a]}else for(t=s[a],e=0;h>e;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;l--,0==l&&(l=Math.pow(2,h),h++),s[c]=f++,a=String(u)}if(""!==a){if(Object.prototype.hasOwnProperty.call(p,a)){if(a.charCodeAt(0)<256){for(e=0;h>e;e++)m<<=1,v==r-1?(v=0,d.push(n(m)),m=0):v++;for(t=a.charCodeAt(0),e=0;8>e;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;h>e;e++)m=m<<1|t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=a.charCodeAt(0),e=0;16>e;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}l--,0==l&&(l=Math.pow(2,h),h++),delete p[a]}else for(t=s[a],e=0;h>e;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;l--,0==l&&(l=Math.pow(2,h),h++)}for(t=2,e=0;h>e;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;for(;;){if(m<<=1,v==r-1){d.push(n(m));break}v++}return d.join("")},decompress:function(o){return null==o?"":""==o?null:i._decompress(o.length,32768,function(r){return o.charCodeAt(r)})},_decompress:function(o,n,e){var t,i,s,p,u,c,a,l,f=[],h=4,d=4,m=3,v="",w=[],A={val:e(0),position:n,index:1};for(i=0;3>i;i+=1)f[i]=i;for(p=0,c=Math.pow(2,2),a=1;a!=c;)u=A.val&A.position,A.position>>=1,0==A.position&&(A.position=n,A.val=e(A.index++)),p|=(u>0?1:0)*a,a<<=1;switch(t=p){case 0:for(p=0,c=Math.pow(2,8),a=1;a!=c;)u=A.val&A.position,A.position>>=1,0==A.position&&(A.position=n,A.val=e(A.index++)),p|=(u>0?1:0)*a,a<<=1;l=r(p);break;case 1:for(p=0,c=Math.pow(2,16),a=1;a!=c;)u=A.val&A.position,A.position>>=1,0==A.position&&(A.position=n,A.val=e(A.index++)),p|=(u>0?1:0)*a,a<<=1;l=r(p);break;case 2:return""}for(f[3]=l,s=l,w.push(l);;){if(A.index>o)return"";for(p=0,c=Math.pow(2,m),a=1;a!=c;)u=A.val&A.position,A.position>>=1,0==A.position&&(A.position=n,A.val=e(A.index++)),p|=(u>0?1:0)*a,a<<=1;switch(l=p){case 0:for(p=0,c=Math.pow(2,8),a=1;a!=c;)u=A.val&A.position,A.position>>=1,0==A.position&&(A.position=n,A.val=e(A.index++)),p|=(u>0?1:0)*a,a<<=1;f[d++]=r(p),l=d-1,h--;break;case 1:for(p=0,c=Math.pow(2,16),a=1;a!=c;)u=A.val&A.position,A.position>>=1,0==A.position&&(A.position=n,A.val=e(A.index++)),p|=(u>0?1:0)*a,a<<=1;f[d++]=r(p),l=d-1,h--;break;case 2:return w.join("")}if(0==h&&(h=Math.pow(2,m),m++),f[l])v=f[l];else{if(l!==d)return null;v=s+s.charAt(0)}w.push(v),f[d++]=s+v.charAt(0),h--,s=v,0==h&&(h=Math.pow(2,m),m++)}}};return i}();"function"==typeof define&&define.amd?define(function(){return LZString}):"undefined"!=typeof module&&null!=module&&(module.exports=LZString);}
+    </script>
+    <script src="gear-database.js"></script>
     <script src="calculator.js"></script>
+    <script src="charplanner.js"></script>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-credit">
+            <span class="footer-credit-label">Created by</span>
+            <img src="the_mentor_logo.png" alt="The Mentor" class="footer-logo">
+        </div>
+        <a href="https://discord.gg/UQ4EzPFVDa" target="_blank" class="footer-discord">
+            <img src="discord.png" alt="Discord" class="footer-discord-icon">
+            Join Discord
+        </a>
+    </footer>
 </body>
 </html>

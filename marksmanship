@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="google-site-verification" content="J-x6_veFjgoAKPdI8HUvoUjsMP6PeRx_Bctlz0Po0hU" />
+        <meta name="description" content="Combat Log Viewer and Analyzer for Star Wars: The Old Republic" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Parsely.io" />
+                <meta id="open-graph-title" property="og:title" content="Parsely - Combat Styles - Marksmanship / Sharpshooter" />
+        <meta id="open-graph-description" property="og:description" content="Combat Log Viewer and Analyzer for Star Wars: The Old Republic" />
+        <meta id="open-graph-image" property="og:image" content="https://parsely.io/img/icons/blizz_dark.png" />
+                <meta id="open-graph-image-width" property="og:image:width" content="50" />
+        <meta id="open-graph-image-height" property="og:image:height" content="50" />
+        <title>Parsely - Combat Styles - Marksmanship / Sharpshooter</title>
+        <link rel="stylesheet" href="/css/light.css?v=1.18">
+        <link href="//cdnjs.cloudflare.com/ajax/libs/x-editable/1.5.0/bootstrap3-editable/css/bootstrap-editable.css" rel="stylesheet"/>
+        <link rel="stylesheet" href="/css/parser.css?v=1.50">
+        <link rel="stylesheet" href="/css/form.css">
+        <link rel="stylesheet" href="/css/fa-font.css">
+        <script src="https://www.gstatic.com/charts/loader.js"></script>
+        <script>
+            google.charts.load('current', {language: '', packages: ['corechart', 'timeline', 'line']});
+        </script>
+    </head>
+    <body class="light" data-language="en">
+        <div class="navbar navbar-default navbar-fixed-top">
+            <div class="container">
+                <div class="navbar-header">
+                    <a class="navbar-brand" href="/">Parsely</a>
+                </div>
+                <div class="nav-header collapse">
+                    <span class="dropdown-toggle fa fa-bars" data-toggle="collapse" data-target="#menu-toggle"></span>
+                    <div class="menu-toggle collapse" id="menu-toggle">
+                        <ul class="nav navbar-nav">
+                            <li class="leaderboard-dropdown">
+                                <a class="btn btn-secondary dropdown-toggle" href="#" role="button" id="leaderboard-dropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Leaderboards
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="leaderboard-dropdown">
+                                    <a href="/parser/leaderboard">DPS Parse Leaderboard</a>
+                                    <a href="/parser/guilds">Guild Leaderboard</a>
+                                    <a href="/parser/operations">Operations Leaderboard</a>
+                                    <a href="/parser/challenges">Challenges Leaderboard</a>
+                                    <a href="/parser/history">History</a>
+                                                                    </div>
+                            </li>
+                            <li class="leaderboard-list"><a href="/parser/leaderboard">DPS Parse Leaderboard</a></li>
+                            <li class="leaderboard-list"><a href="/parser/guilds">Guild Leaderboard</a></li>
+                            <li class="leaderboard-list"><a href="/parser/operations">Operations Leaderboard</a></li>
+                            <li class="leaderboard-list"><a href="/parser/challenges">Challenges Leaderboard</a></li>
+                            <li class="leaderboard-list"><a href="/parser/history">History</a></li>
+                                                        <li class="leaderboard-list"><a href="/parser/stats">Parse Statistics</a></li>
+                            <li class="leaderboard-list"><a href="/parser/operation-stats">Operations Statistics</a></li>
+                            <li class="leaderboard-list"><a href="/parser/challenge-stats">Challenges Statistics</a></li>
+                            <li class="leaderboard-list"><a href="/parser/abilities">Abilities</a></li>
+                            <li class="leaderboard-list"><a href="/parser/combat-styles">Combat Styles</a></li>
+                            <li class="leaderboard-list"><a href="/data/damaging-abilities">Damaging Abilities</a></li>
+                            <li class="leaderboard-list"><a href="/parser/reference">Ability Search</a></li>
+                            <li class="stats-dropdown">
+                                <a class="btn btn-secondary dropdown-toggle" href="#" role="button" id="stats-dropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Stats
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="stats-dropdown">
+                                    <a href="/parser/stats">Parse Statistics</a>
+                                    <a href="/parser/operation-stats">Operations Statistics</a>
+                                    <a href="/parser/challenge-stats">Challenges Statistics</a>
+                                </div>
+                            </li>
+                            <li class="abilities-dropdown">
+                                <a class="btn btn-secondary dropdown-toggle" href="#" role="button" id="abilities-dropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Abilities
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="abilities-dropdown">
+                                    <a href="/parser/abilities">Abilities</a>
+                                    <a href="/parser/combat-styles">Combat Styles</a>
+                                    <a href="/data/damaging-abilities">Damaging Abilities</a>
+                                    <a href="/parser/reference">Search</a>
+                                </div>
+                            </li>
+                            <li><a href="/calculator">Calculator</a></li>
+                            <li class="nav-search-btn"><a href="/parser/search">Search</a></li>
+                                                        <li><a href="https://legends.parsely.io" target="_new">Legends</a></li>
+                            <li><a href="https://pazaak.parsely.io" target="_new">Pazaak</a></li>
+                        </ul>
+                                                <ul class="nav navbar-nav navbar-right">
+                            <li class="nav-register-btn"><a href="/register">Register</a></li>
+                            <li class="nav-login-btn"><a href="/login">Login</a></li>
+                                                        <a class="btn btn-default btn-theme" id="change-theme" title="Dark Mode"><i class="far fa-moon"></i></a>
+                                                    </ul>
+                       <form class="navbar-form hidden login-form" role="search" method="post" action="/login">
+                            <div class="form-group">
+                                <input type="text" class="form-control" name="username" placeholder="Username">
+                            </div>
+                            <div class="form-group">
+                                <input type="password" class="form-control" name="password" placeholder="Password">
+                            </div>
+                            <button type="submit" class="btn btn-default">Login</button>
+                        </form>
+                                                <form class="navbar-form hidden search-form" role="search" method="post" action="/parser/search">
+                            <div class="form-group">
+                                <input type="text" class="form-control search-field" name="search" placeholder="Player Name">
+                            </div>
+                            <button type="submit" class="btn btn-default search-btn">Search</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+                        <div class="container register combat-style-container">
+    <div class="row center">
+        <div class="col-lg-12 col-sm-12 col-12">
+            <form method="get" action="/parser/abilities" class="form-inline" id="combat-style-form">
+                <div class="form-group">
+                    <select name="class" class="form-control" id="combat-style">
+                        <option value="advanced-prototype">Advanced Prototype / Tactics</option>
+                        <option value="annihilation">Annihilation / Watchman</option>
+                        <option value="arsenal">Arsenal / Gunnery</option>
+                        <option value="bodyguard">Bodyguard / Combat Medic</option>
+                        <option value="carnage">Carnage / Combat</option>
+                        <option value="concealment">Concealment / Scrapper</option>
+                        <option value="corruption">Corruption / Seer</option>
+                        <option value="darkness">Darkness / Kinetic Combat</option>
+                        <option value="deception">Deception / Infiltration</option>
+                        <option value="engineering">Engineering / Saboteur</option>
+                        <option value="fury">Fury / Concentration</option>
+                        <option value="hatred">Hatred / Serenity</option>
+                        <option value="immortal">Immortal / Defense</option>
+                        <option value="innovative-ordnance">Innovative Ordnance / Assault Specialist</option>
+                        <option value="lethality">Lethality / Ruffian</option>
+                        <option value="lightning">Lightning / Telekinetics</option>
+                        <option value="madness">Madness / Balance</option>
+                        <option selected value="marksmanship">Marksmanship / Sharpshooter</option>
+                        <option value="medicine">Medicine / Sawbones</option>
+                        <option value="pyrotech">Pyrotech / Plasmatech</option>
+                        <option value="rage">Rage / Focus</option>
+                        <option value="shield-tech">Shield Tech / Shield Specialist</option>
+                        <option value="vengeance">Vengeance / Vigilance</option>
+                        <option value="virulence">Virulence / Dirty Fighting</option>
+                    </select>
+                </div>               
+                <div class="form-group">
+                    <button id="update-combat-style" class="btn btn-default">Show</button>
+                </div>
+                <div class="form-group">
+                    <button type="button" class="btn btn-default" id="combat-style-button"><span class="glyphicon glyphicon-link" aria-hidden="true"></span></button>&nbsp;
+                    <span class="language" data-lang="de">DE</span>&nbsp;<span class="language active" data-lang="en">EN</span>&nbsp;<span class="language" data-lang="fr">FR</span>                </div>
+            </form>
+                        <div class="combat-style imperial">
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">78</div>
+                                                    <div class="combat-style-name">
+                                MARKSMANSHIP                            </div>
+                                                                        <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Finish the Job</strong><br>Passive<p>Dealing damage with Ambush to a target with less than 30% health grants Finish the Job, increasing the damage of your next Takedown by 20%.</p>" style='background-image: url("/img/icons/abl_ag_sn_finish_the_job.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">73</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141043206727960883" data-level="73" data-html="true" title="<strong>Augmented Shields</strong><br>Passive<p>Increases the amount of damage absorbed by Shield Probe by 30%. In addition, when taking damage while Entrench is active the cooldown on Meticulous Preparation is reduced by 2 seconds. This effect can only occur once every 3 seconds.</p>" style='background-image: url("/img/icons/poweredshieldprobe.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141045164743388417" data-level="73" data-html="true" title="<strong>Calculated Pursuit</strong><br>Passive<p>You gain 4 charges of Calculated Pursuit upon exiting cover, which allow Snipe and Lethal Shot to be activated while moving. This effect lasts for 15 seconds or until all 4 charges are consumed, but reentering cover removes the effect prematurely. Calculated Pursuit cannot be gained more than once every 20 seconds.</p>" style='background-image: url("/img/icons/swwarhardenednoble.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141109956018357833" data-level="73" data-html="true" title="<strong>Seek Cover</strong><br>Passive<p>When Entrench ends or you leave cover while Entrench is active, you gain Seek Cover, which increases your movement speed by 50% and grants immunity to movement impairing effects. Lasts 6 seconds.</p>" style='background-image: url("/img/icons/hustle.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Marksman's Finesse</strong><br>Passive<p>Snipe grants Marksman's Finesse, increasing the armor penetration and damage dealt by your next Followthrough by 10%. Stacks up to 2 times.</p>" style='background-image: url("/img/icons/snipe_pass_markmans_finesse.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">68</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4311283876757504" data-level="68" data-html="true" title="<strong>Hololocate</strong><p>Activating this ability marks your current location for 10 minutes. When this ability is activated again, if you are within 60 meters of the marked location, you instantly return to the marked location. Hololocate goes on cooldown for 120 seconds when used to return to the marked location.</p>" style='background-image: url("/img/icons/energycollectormodule.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="2145301804613632" data-level="68" data-html="true" title="<strong>Orbital Strike</strong><p>Calls in support from orbiting warships, dealing X elemental damage over Y seconds to up to 8 enemies within 8 meters of the targeted area. Additionally, standard and weak enemies are knocked down by the blasts.</p>" style='background-image: url("/img/icons/orbitalbombardment.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="2305791847563264" data-level="68" data-html="true" title="<strong>Ballistic Shield</strong><p>Deploys a ballistic shield that spans 10 meters around you, reducing the damage taken by all allies that remain inside by 20%. Lasts X seconds.</p>" style='background-image: url("/img/icons/ballisticshield.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Portable Bunker</strong><br>Passive<p>Increases the duration of Entrench by 3 seconds. In addition, when you enter cover after using Covered Escape, you gain Entrench for the first 3 seconds.</p>" style='background-image: url("/img/icons/portablebunker.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">64</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3394883884679168" data-level="64" data-html="true" title="<strong>Vital Regulators</strong><br>Passive<p>While in cover, you heal for 3% of your total health every 2 seconds.</p>" style='background-image: url("/img/icons/rapidscan.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16140937839825709402" data-level="64" data-html="true" title="<strong>Ruthless Efficiency</strong><br>Passive<p>Increases the damage dealt by Suppressive Fire by 25%.</p>" style='background-image: url("/img/icons/abl_ag_sn_imp_efficiency.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141137256899023541" data-level="64" data-html="true" title="<strong>Over-prepared</strong><br>Passive<p>Reduces the cooldown of Meticulous Preparation by 45 seconds and increases your damage reduction by 15% for 15 seconds after activating Meticulous Preparation.</p>" style='background-image: url("/img/icons/snipe_uti_overprepared.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">60</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Sniper Volley</strong><p>Immediately finishes the cooldown of Penetrating Blasts, increases base energy regeneration rate by 2 per second, and increases alacrity by 10%. Lasts X seconds.</p>" style='background-image: url("/img/icons/abl_ag_sn_SniperVolley.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Muzzle Fluting</strong><br>Passive<p>Followthrough reduces the energy cost of your next two Snipes by 5.</p>" style='background-image: url("/img/icons/rifleflashguard.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">51</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3394016301285376" data-level="51" data-html="true" title="<strong>Snap Shot</strong><br>Passive<p>Entering cover makes the next Snipe or Lethal Shot activate instantly. This effect cannot occur more than once every 6 seconds.</p>" style='background-image: url("/img/icons/rifles.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3394012006318080" data-level="51" data-html="true" title="<strong>Ballistic Dampers</strong><br>Passive<p>Entering cover grants 3 charges of Ballistic Dampers. Each charge absorbs 30% of the damage dealt by an incoming attack. This effect cannot occur more than once every 1.5 seconds. Ballistic Dampers can only be gained once every 6 seconds.</p>" style='background-image: url("/img/icons/durablearmors.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141074316996506604" data-level="51" data-html="true" title="<strong>Pillbox Sniper</strong><br>Passive<p>Reduces the cooldown of Entrench by 15 seconds. In addition, Cover Pulse knocks targets back an additional 5 meters and the final shot of Series of Shots and Penetrating Blast knocks targets back if they are within 10 meters.</p>" style='background-image: url("/img/icons/childoftheempire.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Recoil Control</strong><br>Passive<p>Firing Snipe twice in a row, firing Takedown or Ambush once, or completing a Penetrating Blasts now finishes the cooldown on Followthrough.</p>" style='background-image: url("/img/icons/boltaction.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">47</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Followthrough</strong><p>Fires a well-controlled follow-up shot at the target that deals X weapon damage. Only usable within the 5 seconds immediately following a Snipe, Ambush, Takedown, or a complete Penetrating Blasts.</p>" style='background-image: url("/img/icons/followthrough.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">43</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4476369534713856" data-level="43" data-html="true" title="<strong>Ballistic Redistribution</strong><br>Passive<p>Critically hitting with a weapon attack restores 2 energy.</p>" style='background-image: url("/img/icons/agesmu_bal_redistribute_imp.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="988198960365568" data-level="43" data-html="true" title="<strong>Target Acquired</strong><p>Increases ranged and tech accuracy by 30% and armor penetration by 15% for X seconds and immediately restores 15 energy. In addition, Target Acquired generates one charge of Laze Target.</p>" style='background-image: url("/img/icons/assassinate.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4476365239746560" data-level="43" data-html="true" title="<strong>Lazer Focus</strong><br>Passive<p>Dealing damage has a 50% chance to reduce Laze Target's cooldown by 2 seconds.</p>" style='background-image: url("/img/icons/agesmu_focused_laze_imp.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Honed Shots</strong><br>Passive<p>Snipe grants Honed Shots, increasing the critical hit chance and damage done by Snipe by 4% for X seconds. Stacks up to 3 times.</p>" style='background-image: url("/img/icons/abl_agsm_sngs_honed_shot.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">39</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4476352354844672" data-level="39" data-html="true" title="<strong>Penetrating Rounds</strong><br>Passive<p>Increases the armor penetration of Penetrating Blasts by 20% and Penetrating Blasts now immobilizes targets for the duration of the channel.</p>" style='background-image: url("/img/icons/upgrade_debuff.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4476360944779264" data-level="39" data-html="true" title="<strong>Energy Barrel</strong><br>Passive<p>Increases energy cost of Penetrating Blasts by 10 energy and increases its critical hit damage and critical hit chance by 20%.</p>" style='background-image: url("/img/icons/upgrade_critChance.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4476356649811968" data-level="39" data-html="true" title="<strong>Retargeting</strong><br>Passive<p>Whenever Penetrating Blasts deals damage, the cooldown of Laze Target is reduced by 2 seconds.</p>" style='background-image: url("/img/icons/upgrade_cooldown.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">35</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Penetrating Blasts</strong><p>Fires a number of blasts that deal X weapon damage and sunder the target for Y seconds. Sundered targets have their armor rating reduced by 20%. Consumes 20 energy over the duration of the channel.&lt;br /&gt;
+&lt;br /&gt;
+Replaces Series of Shots.</p>" style='background-image: url("/img/icons/abl_ag_sn_penetrating_blast.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Heavy Diversion</strong><br>Passive<p>Targets affected by your Diversion continue to be affected for 3 seconds after leaving the area of effect.</p>" style='background-image: url("/img/icons/accuracyreduced.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">27</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4476330880008192" data-level="27" data-html="true" title="<strong>Evasive Maneuvers</strong><br>Passive<p>Countermeasures grants Evasive Maneuvers, increasing your chance to dodge melee and ranged attacks by 200% and reducing the damage you take from Force and Tech attacks by 75% for X seconds. Additionally, activating Countermeasures resets the cooldown of Covered Escape.</p>" style='background-image: url("/img/icons/abl_ag_sn_countermeasures.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3908961405239296" data-level="27" data-html="true" title="<strong>Maim</strong><p>Hurl a vibroknife with debilitating precision, dealing Y energy damage, stunning the target for X seconds and allowing your next Takedown to be used regardless of the target's remaining health and deal 15% additional damage.</p>" style='background-image: url("/img/icons/abl_ag_sn_maim.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4476429664256000" data-level="27" data-html="true" title="<strong>Shatter Snipe</strong><br>Passive<p>The critical hit damage of Snipe is increased by 20%. Dealing damage to a target with Snipe inflicts trauma for X seconds, reducing all healing the target receives by 20%.</p>" style='background-image: url("/img/icons/snipe.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">23</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4476343764910080" data-level="23" data-html="true" title="<strong>Shrap Shot</strong><br>Passive<p>Ambush deals splash damage to nearby targets and slows them by 30% for 6 seconds.</p>" style='background-image: url("/img/icons/upgrade_increaseTargets.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4476335174975488" data-level="23" data-html="true" title="<strong>Relentless Ambush</strong><br>Passive<p>The energy cost of Ambush is reduced by 5. Each use of Ambush grants Relentless Ambush, lowering the cooldown of your next Ambush by 1.5 seconds. Stacks up to 3 times.</p>" style='background-image: url("/img/icons/upgrade_build_energy.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4476339469942784" data-level="23" data-html="true" title="<strong>Targeted Ambush</strong><br>Passive<p>Increases the critical hit damage of Ambush by 20%. Killing a target within 3 seconds after Ambush critically hits the target resets the cooldown of Laze Target and Ambush.</p>" style='background-image: url("/img/icons/upgrade_damageDirect_weapon.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Zeroing Shots</strong><br>Passive<p>Snipe zeroes in your sights, reducing the activation time of your next Ambush by 0.25 seconds. Stacks up to 2 times.</p>" style='background-image: url("/img/icons/iaassassin.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">15</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Laze Target</strong><p>Increases the critical hit chance of your next Ambush by 100%. The ability has two charges.</p>" style='background-image: url("/img/icons/lazetarget.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Ambush</strong><p>Fires a high-powered shot that deals X weapon damage. Ambush ignores 20% of the target's armor.</p>" style='background-image: url("/img/icons/ambush.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Sniper's Nest</strong><br>Passive<p>Increases the energy regeneration rate by 1 per second while in cover.</p>" style='background-image: url("/img/icons/takecover.png")'></div>
+                        </div>
+                                            </div>
+                            </div>
+            <div class="combat-style republic">
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">78</div>
+                                                    <div class="combat-style-name">
+                                SHARPSHOOTER                            </div>
+                                                                        <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Stay Down</strong><br>Passive<p>Dealing damage with Aimed Shot to a target with less than 30% health grants Stay Down, increasing the damage of your next Quickdraw by 20%.</p>" style="background-image: url('/img/icons/abl_sm_gu_stay_down.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">73</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16140911721984152296" data-level="73" data-html="true" title="<strong>Hotwired Defenses</strong><br>Passive<p>Increases the amount of damage absorbed by Defense Screen by 30%. In addition, when taking damage while Hunker Down is active the cooldown for Bag of Tricks is reduced by 2 seconds. This effect can only occur once every 3 seconds.</p>" style='background-image: url("/img/icons/poweredshieldprobe.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16140915176498140701" data-level="73" data-html="true" title="<strong>Hot Pursuit</strong><br>Passive<p>You gain 4 charges of Hot Pursuit upon exiting cover, which allow Charged Burst and Dirty Blast to be activated while moving. This effect lasts for 15 seconds or until all 4 charges are consumed, but reentering cover removes the effect prematurely. Hot Pursuit cannot be gained more than once every 20 seconds.</p>" style='background-image: url("/img/icons/desperatecommand.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16140927850275300785" data-level="73" data-html="true" title="<strong>Heads Up</strong><br>Passive<p>When Hunker Down ends or you leave cover while Hunker Down is active, you gain Heads Up, which increases your movement speed by 50% and grants immunity to movement impairing effects. Lasts 6 seconds.</p>" style='background-image: url("/img/icons/forcecharge.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Sharpshooter's Touch</strong><br>Passive<p>Charged Burst grants Sharpshooter's Touch, increasing the armor penetration and damage dealt by your next Trickshot by 10%. Stacks up to 2 times.</p>" style="background-image: url('/img/icons/gun_pass_sharpshooters_touch.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">68</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4327372824248320" data-level="68" data-html="true" title="<strong>Hideout</strong><p>Activating this ability marks your current location for 10 minutes. When this ability is activated again, if you are within 60 meters of the marked location, you instantly return to the marked location. Hideout goes on cooldown for 120 seconds when used to return to the marked location.</p>" style='background-image: url("/img/icons/energycollectormodule.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="2305916401614848" data-level="68" data-html="true" title="<strong>Scrambling Field</strong><p>Deploys an acquired scrambling field that disrupts the energy signatures of conventional weapons. The field spans 10 meters around you, reducing the damage taken by all allies that remain inside by 20%. Lasts X seconds.</p>" style='background-image: url("/img/icons/ballisticshield.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="2524220999335936" data-level="68" data-html="true" title="<strong>Bombing Run</strong><p>Calls in support from your crew, dealing X elemental damage over Y seconds to up to 8 enemies within 8 meters of the targeted area. Additionally, standard and weak enemies are stunned by the flames.</p>" style='background-image: url("/img/icons/freighterflyby.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Stay Low</strong><br>Passive<p>Increases the duration of Hunker Down by 3 seconds. In addition, when you enter cover after using Hightail It, you gain Hunker Down for the first 3 seconds.</p>" style="background-image: url('/img/icons/portablebunker.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">64</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3404315632861184" data-level="64" data-html="true" title="<strong>Cool Under Pressure</strong><br>Passive<p>While in cover, you heal for 3% of your total health every 2 seconds.</p>" style='background-image: url("/img/icons/rapidscan.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141078252605735706" data-level="64" data-html="true" title="<strong>Perfect Scheme</strong><br>Passive<p>Reduces the cooldown of Bag of Tricks by 45 seconds and increases your damage reduction by 15% for 15 seconds after activating Bag of Tricks.</p>" style='background-image: url("/img/icons/gun_uti_perfect_shame.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141107911329412902" data-level="64" data-html="true" title="<strong>Efficient Ammo</strong><br>Passive<p>Increases the damage dealt by Sweeping Gunfire by 25%.</p>" style='background-image: url("/img/icons/abl_sm_gs_efficient_ammo.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">60</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Burst Volley</strong><p>Immediately finishes the cooldown of Penetrating Rounds, increases base energy regeneration by 2 per second, and increases alacrity by 10%. Lasts X seconds.</p>" style='background-image: url("/img/icons/abl_sm_gu_BurstVolley.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Smoking Barrels</strong><br>Passive<p>Trickshot reduces the energy cost of your next two Charged Bursts by 5.</p>" style="background-image: url('/img/icons/bangbang.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">51</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3404302747959296" data-level="51" data-html="true" title="<strong>Snap Shot</strong><br>Passive<p>Entering cover makes the next Charged Burst or Dirty Blast activate instantly. This effect cannot occur more than once every 6 seconds.</p>" style='background-image: url("/img/icons/blasters.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3404298452992000" data-level="51" data-html="true" title="<strong>Ballistic Dampers</strong><br>Passive<p>Entering cover grants 3 charges of Ballistic Dampers. Each charge absorbs 30% of the damage dealt by incoming attacks. This effect cannot occur more than once every 1.5 seconds. Ballistic Dampers can only be gained once every 6 seconds.</p>" style='background-image: url("/img/icons/durablearmors.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16140955629472605868" data-level="51" data-html="true" title="<strong>Lay Low</strong><br>Passive<p>Reduces the cooldown of Hunker Down by 15 seconds. In addition, Pulse Detonator knocks targets back an additional 5 meters and the final shot of Speed Shot and Penetrating Rounds knocks targets back if they are within 10 meters.</p>" style='background-image: url("/img/icons/entrench.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Recoil Control</strong><br>Passive<p>Firing Charged Burst twice in a row, firing Quickdraw or Aimed Shot once, or completing a Penetrating Rounds now finishes the cooldown on Trickshot.</p>" style="background-image: url('/img/icons/followthrough.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">47</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Trickshot</strong><p>Fires a wild follow-up shot at the target that deals X weapon damage. Only usable within the 5 seconds immediately following a Charged Burst, Aimed Shot, Quickdraw, or a complete Penetrating Rounds. Requires both blasters.</p>" style='background-image: url("/img/icons/luckyshot.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">43</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4527058738741248" data-level="43" data-html="true" title="<strong>Lucky Thoughts</strong><br>Passive<p>Dealing damage has a 50% chance to reduce the cooldown of Smuggler's Luck by 2 seconds.</p>" style='background-image: url("/img/icons/agesmu_tac_effectiveness_7_0_rep.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4527050148806656" data-level="43" data-html="true" title="<strong>Ballistic Redistribution</strong><br>Passive<p>Critically hitting with a weapon attack restores 2 energy.</p>" style='background-image: url("/img/icons/agesmu_bal_redistribute_rep.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="760484089298944" data-level="43" data-html="true" title="<strong>Illegal Mods</strong><p>Increases ranged and tech accuracy by 30% and armor penetration by 15% for X seconds and immediately restores 15 energy. In addition, Illegal Mods generates one charge of Smuggler's Luck.</p>" style='background-image: url("/img/icons/assaultcannongrenadeattatchment.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Honed Shots</strong><br>Passive<p>Charged Burst grants Honed Shots, increasing the critical hit chance and damage done by Charged Burst by 4% for X seconds. Stacks up to 3 times.</p>" style="background-image: url('/img/icons/abl_agsm_sngs_honed_shot.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">39</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4527419515994112" data-level="39" data-html="true" title="<strong>Piercing Rounds</strong><br>Passive<p>Increases the armor penetration of Penetrating Rounds by 20% and Penetrating Rounds now immobilizes targets for the duration of the channel.</p>" style='background-image: url("/img/icons/upgrade_debuff.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4527123163250688" data-level="39" data-html="true" title="<strong>Energy Barrels</strong><br>Passive<p>Increases energy cost of Penetrating Rounds by 10 energy and increases its critical hit damage and critical hit chance by 20%.</p>" style='background-image: url("/img/icons/upgrade_critChance.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4527093098479616" data-level="39" data-html="true" title="<strong>Lucky Draw</strong><br>Passive<p>Whenever Penetrating Rounds deals damage, the cooldown of Smuggler's Luck is reduced by 2 seconds.</p>" style='background-image: url("/img/icons/upgrade_cooldown.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">35</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Penetrating Rounds</strong><p>Unleashes a number of rounds that deal X weapon damage and sunder the target for Y seconds. Sundered targets have their armor rating reduced by 20%. Consumes 20 energy over the duration of the channel. Requires both blasters.&lt;br /&gt;
+&lt;br /&gt;
+Replaces Speed Shot.</p>" style='background-image: url("/img/icons/abl_sm_gs_penetrating_rounds.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Percussive Diversion</strong><br>Passive<p>Targets affected by your Diversion continue to be affected for 3 seconds after leaving the area of effect.</p>" style="background-image: url('/img/icons/accuracyreduced.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">27</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4525018629275648" data-level="27" data-html="true" title="<strong>Flourish Burst</strong><br>Passive<p>The critical hit damage of Charged Burst is increased by 20%. Dealing damage to a target with Charged Burst inflicts trauma for X seconds, reducing all healing the target receives by 20%.</p>" style='background-image: url("/img/icons/snipe.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3912766746263552" data-level="27" data-html="true" title="<strong>Below the Belt</strong><p>Aim your sights low, dealing X energy damage and stunning the target for Y. Requires dual blasters.</p>" style='background-image: url("/img/icons/abl_sm_gu_below_the_belt.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4527063033708544" data-level="27" data-html="true" title="<strong>Dodge Stance</strong><br>Passive<p>Surrender grants Dodge Stance, increasing your chance to dodge melee and ranged attacks by 200% and reducing the damage you take from Force and Tech attacks by 75% for X seconds. Additionally, activating Surrender resets the cooldown of Hightail It.</p>" style='background-image: url("/img/icons/abl_ag_sn_countermeasures.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">23</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4527406631092224" data-level="23" data-html="true" title="<strong>Hotshot</strong><br>Passive<p>Increases the critical hit damage of Aimed Shot by 20%. Killing a target within 3 seconds after Aimed Shot critically hits the target resets the cooldown of Smuggler's Luck and Aimed Shot.</p>" style='background-image: url("/img/icons/upgrade_damageDirect_weapon.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4527071623643136" data-level="23" data-html="true" title="<strong>Shrap Shot</strong><br>Passive<p>Aimed Shot deals splash damage to nearby targets and slows them by 30% for 6 seconds.</p>" style='background-image: url("/img/icons/upgrade_increaseTargets.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4527067328675840" data-level="23" data-html="true" title="<strong>Relentless Shots</strong><br>Passive<p>The energy cost of Aimed Shot is reduced by 5. Each use of Aimed Shot grants Relentless Shots lowering the cooldown of your next Aimed Shot by 1.5 seconds. Stacks up to 3 times.</p>" style='background-image: url("/img/icons/upgrade_build_energy.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Charged Aim</strong><br>Passive<p>Charged Burst gets your blasters charged up, reducing the activation time of your next Aimed Shot by 0.25 seconds. Stacks up to 2 times.</p>" style="background-image: url('/img/icons/iaassassin.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">15</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Smuggler's Luck</strong><p>Increases the critical hit chance of your next Aimed Shot by 100%. This ability has two charges.</p>" style='background-image: url("/img/icons/smuggler'sluck.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Aimed Shot</strong><p>Fires a well-aimed shot that deals X weapon damage. Aimed Shot ignores 20% of the targets armor. Requires dual blasters.</p>" style='background-image: url("/img/icons/ambush.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Foxhole</strong><br>Passive<p>Increases the energy regeneration rate by 1 per second while in cover.</p>" style="background-image: url('/img/icons/takecover.png')"></div>
+                        </div>
+                                            </div>
+                            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+const mirrorAbilities = {"814836900429824":"962811408678912","3394042071089152":"1112293450448896","16141141887346293464":"16141089471117264553","4476343764910080":"4527071623643136","3255215843180544":"3255417706643456","4476335174975488":"4527067328675840","4476339469942784":"4527406631092224","4476330880008192":"4527063033708544","3908961405239296":"3912766746263552","4476429664256000":"4525018629275648","3394699201085440":"3404435891945472","16140908998973202230":"16140976876512771123","4476352354844672":"4527419515994112","4476360944779264":"4527123163250688","4476356649811968":"4527093098479616","3394703496052736":"3404440186912768","4476369534713856":"4527050148806656","988198960365568":"760484089298944","4476365239746560":"4527058738741248","2300994369093632":"2301861952487424","2301071678504960":"2302093880721408","3394016301285376":"3404302747959296","3394012006318080":"3404298452992000","16141074316996506604":"16140955629472605868","2301299311771648":"2302072405884928","3198934591733760":"3206575338553344","3394883884679168":"3404315632861184","16140937839825709402":"16141107911329412902","16141137256899023541":"16141078252605735706","4311283876757504":"4327372824248320","2145301804613632":"2524220999335936","2305791847563264":"2305916401614848","16141051433248276605":"16140912113729303073","3651366446694400":"3665436759556096","16141043206727960883":"16140911721984152296","16141045164743388417":"16140915176498140701","16141109956018357833":"16140927850275300785","3909343657328640":"3913355156783104","1112293450448896":"3394042071089152","962811408678912":"814836900429824","16141089471117264553":"16141141887346293464","4527406631092224":"4476339469942784","4527071623643136":"4476343764910080","4527067328675840":"4476335174975488","3255417706643456":"3255215843180544","4525018629275648":"4476429664256000","3912766746263552":"3908961405239296","4527063033708544":"4476330880008192","3404435891945472":"3394699201085440","16140976876512771123":"16140908998973202230","4527419515994112":"4476352354844672","4527123163250688":"4476360944779264","4527093098479616":"4476356649811968","4527058738741248":"4476365239746560","3404440186912768":"3394703496052736","4527050148806656":"4476369534713856","760484089298944":"988198960365568","2301861952487424":"2300994369093632","2302093880721408":"2301071678504960","3404302747959296":"3394016301285376","3404298452992000":"3394012006318080","16140955629472605868":"16141074316996506604","2302072405884928":"2301299311771648","3206575338553344":"3198934591733760","3404315632861184":"3394883884679168","16141078252605735706":"16141137256899023541","16141107911329412902":"16140937839825709402","4327372824248320":"4311283876757504","16140912113729303073":"16141051433248276605","2305916401614848":"2305791847563264","2524220999335936":"2145301804613632","3665436759556096":"3651366446694400","16140911721984152296":"16141043206727960883","16140915176498140701":"16141045164743388417","16140927850275300785":"16141109956018357833","3913355156783104":"3909343657328640"};
+</script>        <script src="https://code.jquery.com/jquery-2.2.4.min.js" integrity="sha256-BbhdlvQf/xTY9gja0Dq3HiwQF8LaCRTXxZKRutelT44=" crossorigin="anonymous"></script>
+        <script type="text/javascript" src="/js/swtor.js?v=1.65"></script>
+        <script type="text/javascript" src="/js/jquery.tablesorter.min.js"></script>
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js" integrity="sha384-0mSbJDEHialfmuBBQP6A4Qrprq5OVfW37PRR3j5ELqxss1yVqOtnepnHVP9aJ7xS" crossorigin="anonymous"></script>
+        <script src="//cdnjs.cloudflare.com/ajax/libs/x-editable/1.5.0/bootstrap3-editable/js/bootstrap-editable.min.js"></script>
+        <script async src="https://www.googletagmanager.com/gtag/js?id=UA-59749785-1"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+
+            gtag('config', 'UA-59749785-1');
+        </script>
+            </body>
+</html>

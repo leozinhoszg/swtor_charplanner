@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="google-site-verification" content="J-x6_veFjgoAKPdI8HUvoUjsMP6PeRx_Bctlz0Po0hU" />
+        <meta name="description" content="Combat Log Viewer and Analyzer for Star Wars: The Old Republic" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Parsely.io" />
+                <meta id="open-graph-title" property="og:title" content="Parsely - Combat Styles - Shield Tech / Shield Specialist" />
+        <meta id="open-graph-description" property="og:description" content="Combat Log Viewer and Analyzer for Star Wars: The Old Republic" />
+        <meta id="open-graph-image" property="og:image" content="https://parsely.io/img/icons/blizz_dark.png" />
+                <meta id="open-graph-image-width" property="og:image:width" content="50" />
+        <meta id="open-graph-image-height" property="og:image:height" content="50" />
+        <title>Parsely - Combat Styles - Shield Tech / Shield Specialist</title>
+        <link rel="stylesheet" href="/css/light.css?v=1.18">
+        <link href="//cdnjs.cloudflare.com/ajax/libs/x-editable/1.5.0/bootstrap3-editable/css/bootstrap-editable.css" rel="stylesheet"/>
+        <link rel="stylesheet" href="/css/parser.css?v=1.50">
+        <link rel="stylesheet" href="/css/form.css">
+        <link rel="stylesheet" href="/css/fa-font.css">
+        <script src="https://www.gstatic.com/charts/loader.js"></script>
+        <script>
+            google.charts.load('current', {language: '', packages: ['corechart', 'timeline', 'line']});
+        </script>
+    </head>
+    <body class="light" data-language="en">
+        <div class="navbar navbar-default navbar-fixed-top">
+            <div class="container">
+                <div class="navbar-header">
+                    <a class="navbar-brand" href="/">Parsely</a>
+                </div>
+                <div class="nav-header collapse">
+                    <span class="dropdown-toggle fa fa-bars" data-toggle="collapse" data-target="#menu-toggle"></span>
+                    <div class="menu-toggle collapse" id="menu-toggle">
+                        <ul class="nav navbar-nav">
+                            <li class="leaderboard-dropdown">
+                                <a class="btn btn-secondary dropdown-toggle" href="#" role="button" id="leaderboard-dropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Leaderboards
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="leaderboard-dropdown">
+                                    <a href="/parser/leaderboard">DPS Parse Leaderboard</a>
+                                    <a href="/parser/guilds">Guild Leaderboard</a>
+                                    <a href="/parser/operations">Operations Leaderboard</a>
+                                    <a href="/parser/challenges">Challenges Leaderboard</a>
+                                    <a href="/parser/history">History</a>
+                                                                    </div>
+                            </li>
+                            <li class="leaderboard-list"><a href="/parser/leaderboard">DPS Parse Leaderboard</a></li>
+                            <li class="leaderboard-list"><a href="/parser/guilds">Guild Leaderboard</a></li>
+                            <li class="leaderboard-list"><a href="/parser/operations">Operations Leaderboard</a></li>
+                            <li class="leaderboard-list"><a href="/parser/challenges">Challenges Leaderboard</a></li>
+                            <li class="leaderboard-list"><a href="/parser/history">History</a></li>
+                                                        <li class="leaderboard-list"><a href="/parser/stats">Parse Statistics</a></li>
+                            <li class="leaderboard-list"><a href="/parser/operation-stats">Operations Statistics</a></li>
+                            <li class="leaderboard-list"><a href="/parser/challenge-stats">Challenges Statistics</a></li>
+                            <li class="leaderboard-list"><a href="/parser/abilities">Abilities</a></li>
+                            <li class="leaderboard-list"><a href="/parser/combat-styles">Combat Styles</a></li>
+                            <li class="leaderboard-list"><a href="/data/damaging-abilities">Damaging Abilities</a></li>
+                            <li class="leaderboard-list"><a href="/parser/reference">Ability Search</a></li>
+                            <li class="stats-dropdown">
+                                <a class="btn btn-secondary dropdown-toggle" href="#" role="button" id="stats-dropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Stats
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="stats-dropdown">
+                                    <a href="/parser/stats">Parse Statistics</a>
+                                    <a href="/parser/operation-stats">Operations Statistics</a>
+                                    <a href="/parser/challenge-stats">Challenges Statistics</a>
+                                </div>
+                            </li>
+                            <li class="abilities-dropdown">
+                                <a class="btn btn-secondary dropdown-toggle" href="#" role="button" id="abilities-dropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Abilities
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="abilities-dropdown">
+                                    <a href="/parser/abilities">Abilities</a>
+                                    <a href="/parser/combat-styles">Combat Styles</a>
+                                    <a href="/data/damaging-abilities">Damaging Abilities</a>
+                                    <a href="/parser/reference">Search</a>
+                                </div>
+                            </li>
+                            <li><a href="/calculator">Calculator</a></li>
+                            <li class="nav-search-btn"><a href="/parser/search">Search</a></li>
+                                                        <li><a href="https://legends.parsely.io" target="_new">Legends</a></li>
+                            <li><a href="https://pazaak.parsely.io" target="_new">Pazaak</a></li>
+                        </ul>
+                                                <ul class="nav navbar-nav navbar-right">
+                            <li class="nav-register-btn"><a href="/register">Register</a></li>
+                            <li class="nav-login-btn"><a href="/login">Login</a></li>
+                                                        <a class="btn btn-default btn-theme" id="change-theme" title="Dark Mode"><i class="far fa-moon"></i></a>
+                                                    </ul>
+                       <form class="navbar-form hidden login-form" role="search" method="post" action="/login">
+                            <div class="form-group">
+                                <input type="text" class="form-control" name="username" placeholder="Username">
+                            </div>
+                            <div class="form-group">
+                                <input type="password" class="form-control" name="password" placeholder="Password">
+                            </div>
+                            <button type="submit" class="btn btn-default">Login</button>
+                        </form>
+                                                <form class="navbar-form hidden search-form" role="search" method="post" action="/parser/search">
+                            <div class="form-group">
+                                <input type="text" class="form-control search-field" name="search" placeholder="Player Name">
+                            </div>
+                            <button type="submit" class="btn btn-default search-btn">Search</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+                        <div class="container register combat-style-container">
+    <div class="row center">
+        <div class="col-lg-12 col-sm-12 col-12">
+            <form method="get" action="/parser/abilities" class="form-inline" id="combat-style-form">
+                <div class="form-group">
+                    <select name="class" class="form-control" id="combat-style">
+                        <option value="advanced-prototype">Advanced Prototype / Tactics</option>
+                        <option value="annihilation">Annihilation / Watchman</option>
+                        <option value="arsenal">Arsenal / Gunnery</option>
+                        <option value="bodyguard">Bodyguard / Combat Medic</option>
+                        <option value="carnage">Carnage / Combat</option>
+                        <option value="concealment">Concealment / Scrapper</option>
+                        <option value="corruption">Corruption / Seer</option>
+                        <option value="darkness">Darkness / Kinetic Combat</option>
+                        <option value="deception">Deception / Infiltration</option>
+                        <option value="engineering">Engineering / Saboteur</option>
+                        <option value="fury">Fury / Concentration</option>
+                        <option value="hatred">Hatred / Serenity</option>
+                        <option value="immortal">Immortal / Defense</option>
+                        <option value="innovative-ordnance">Innovative Ordnance / Assault Specialist</option>
+                        <option value="lethality">Lethality / Ruffian</option>
+                        <option value="lightning">Lightning / Telekinetics</option>
+                        <option value="madness">Madness / Balance</option>
+                        <option value="marksmanship">Marksmanship / Sharpshooter</option>
+                        <option value="medicine">Medicine / Sawbones</option>
+                        <option value="pyrotech">Pyrotech / Plasmatech</option>
+                        <option value="rage">Rage / Focus</option>
+                        <option selected value="shield-tech">Shield Tech / Shield Specialist</option>
+                        <option value="vengeance">Vengeance / Vigilance</option>
+                        <option value="virulence">Virulence / Dirty Fighting</option>
+                    </select>
+                </div>               
+                <div class="form-group">
+                    <button id="update-combat-style" class="btn btn-default">Show</button>
+                </div>
+                <div class="form-group">
+                    <button type="button" class="btn btn-default" id="combat-style-button"><span class="glyphicon glyphicon-link" aria-hidden="true"></span></button>&nbsp;
+                    <span class="language" data-lang="de">DE</span>&nbsp;<span class="language active" data-lang="en">EN</span>&nbsp;<span class="language" data-lang="fr">FR</span>                </div>
+            </form>
+                        <div class="combat-style imperial">
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">78</div>
+                                                    <div class="combat-style-name">
+                                SHIELD TECH                            </div>
+                                                                        <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Heated Absorbers</strong><br>Passive<p>Increases shield absorption by 4%. In addition Heat Blast and Payday increases shield absorption by an additional 5%.</p>" style='background-image: url("/img/icons/pt_pass_heated_absorbers.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">73</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141060644175832946" data-level="73" data-html="true" title="<strong>Enhanced Paralytics</strong><br>Passive<p>Increases the stun durations of Electro Dart by 1 second and Carbonize by 0.5 seconds.</p>" style='background-image: url("/img/icons/abl_bh_pt_enhanced_paralytics.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141076067997312295" data-level="73" data-html="true" title="<strong>Sonic Rebounder</strong><br>Passive<p>Sonic Missile protects all friendly targets in its area of impact, excluding you, granting Sonic Rebounder, which reflects the next direct, single-target attack back at the attacker.</p>" style='background-image: url("/img/icons/abl_bh_pt_sonic_rebounder.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141102898495301074" data-level="73" data-html="true" title="<strong>Efficient Suit</strong><br>Passive<p>Allows Kolto Overload to be activated while stunned and causes Kolto Overload to purge most stun effects when activated. In addition, increases the range of Grapple and Shoulder Cannon by 10 meters and eliminates the heat generated by Electro Dart and Carbonize.</p>" style='background-image: url("/img/icons/abl_bh_pt_efficent_suit.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Shield Enhancers</strong><br>Passive<p>Rocket Punch and Rail Shot grant Shield Enhancers when activated, increasing shield chance by 1% for X seconds. Stacks up to 3 times.</p>" style='background-image: url("/img/icons/abl_bhtr_ptvg_shield_enhancers.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">68</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3391422141038592" data-level="68" data-html="true" title="<strong>Shield Cannon</strong><br>Passive<p>Damaging a target with your Shoulder Cannon missiles heals you for 3% of your total health.</p>" style='background-image: url("/img/icons/cannonheal.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4516080802332672" data-level="68" data-html="true" title="<strong>Hydraulic Overrides</strong><p>Grants X of immunity from movement-impairing effects, knockdowns and physics and increases movement speed by 75%.</p>" style='background-image: url("/img/icons/deflection.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="814214130171904" data-level="68" data-html="true" title="<strong>Electro Dart</strong><p>Fires an electro dart, dealing Y energy damage and stunning the target for X.</p>" style='background-image: url("/img/icons/taserjolt.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Coolant</strong><br>Passive<p>Kolto Overload now heals you for 2% of your total health every second while above 35% of your maximum health. Additionally, Explosive Fuel increases defense chance by 35% while active.</p>" style='background-image: url("/img/icons/coolant.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">64</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3391057068818432" data-level="64" data-html="true" title="<strong>Reflective Armor</strong><br>Passive<p>When Close and Personal is triggered, it will also deal X elemental damage to the attacker if the attacker is within 10 meters.</p>" style='background-image: url("/img/icons/abl_bhtr_ptvg_reflective_armor.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4150918387859456" data-level="64" data-html="true" title="<strong>Hitman</strong><br>Passive<p>Reduces the cooldown of Quell by 2 seconds. Additionally, damage taken while stunned is reduced by 30%.</p>" style='background-image: url("/img/icons/pistolwhip.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3390885270126592" data-level="64" data-html="true" title="<strong>Suppressive Tools</strong><br>Passive<p>Magnetic Blast, Flame Burst, and Flame Sweep reduce the movement speed of affected targets by 25% for X seconds. Additionally, Neural Dart slows the target by 50% for 6 seconds.</p>" style='background-image: url("/img/icons/creepingterror.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">60</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Oil Slick</strong><p>Sprays an oil slick over 10 meters for X. Enemies that enter and remain within the oil slick become unbalanced, slowed by 70% and suffering a 15% melee and ranged accuracy loss.</p>" style='background-image: url("/img/icons/oilslick.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Shield Vents</strong><br>Passive<p>Increases shield chance by 2%. In addition, shielding or defending an attack vents 1 heat. This effect cannot occur more than once every 1.5 seconds. Increases damage reduction by 2%, armor rating by 15%, and damage dealt by Ion Gas Cylinder by 10%.</p>" style='background-image: url("/img/icons/droideye.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">51</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3391379191365632" data-level="51" data-html="true" title="<strong>Pyro Shield</strong><br>Passive<p>When activated, your Energy Shield ignites in a blaze, scorching attackers for X elemental damage when they deal direct damage to you. This effect cannot occur more than once each second.</p>" style='background-image: url("/img/icons/armormelt.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3390992644308992" data-level="51" data-html="true" title="<strong>Gyroscopic Alignment Jets</strong><br>Passive<p>You vent 20 heat when stunned, immobilized, knocked down or otherwise incapacitated. Additionally, when this happens your next tech ability used within X seconds deals 10% more damage or healing.</p>" style='background-image: url("/img/icons/determination.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141124047565029868" data-level="51" data-html="true" title="<strong>Iron Will</strong><br>Passive<p>Reduces the cooldown of Determination by 30 seconds and the cooldown of Vent Heat by 15 seconds.</p>" style='background-image: url("/img/icons/abl_bhtr_ptvg_iron_will.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Hydraulic Shield</strong><br>Passive<p>Increases the critical chance of Rocket Punch and Flame Sweep by 10% and the damage dealt by Flame Sweep by 15%. In addition, shielding or defending an attack has a 50% chance to finish the cooldown on Rocket Punch. This effect cannot occur more than once every 7.5 seconds.</p>" style='background-image: url("/img/icons/meleedpsunlock.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">47</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Rising Phoenix</strong><p>Jet to a distant target, dealing X kinetic damage, interrupting the target's current action and immobilizing the target for Y. In addition, up to 4 targets within 10 meters are immobilized. Cannot be used against targets in cover. In addition, Rising Phoenix grants 2 charges of Flame Surge, which makes your Flame Burst and Flame Sweep generate no heat.</p>" style='background-image: url("/img/icons/jetcharge.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">43</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4504969721937920" data-level="43" data-html="true" title="<strong>Mandalorian Iron</strong><br>Passive<p>Taking damage during Explosive Fuel reduces the cooldown on Energy Yield by 2 seconds. In addition taking direct damage builds a stack of Mandalorian Iron, increasing your damage reduction by 1%. Stacks up to 3 times. This effect can occur once every 1.2 seconds.</p>" style='background-image: url("/img/icons/manda_iron_imp.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4504974016905216" data-level="43" data-html="true" title="<strong>Reactive Missile</strong><br>Passive<p>When receiving redirected damage from guard, the cooldown on sonic missile is decreased by 2 seconds. This effect can only occur once every 3 seconds.</p>" style='background-image: url("/img/icons/cc_defensive.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="2025029835423744" data-level="43" data-html="true" title="<strong>Advanced Terminator Droid</strong><p>Fires off a Terminator Droid to scan the area for X, revealing stealthed opponents and immobilizing them for 3 seconds. In addition, all enemies inside the field of the Terminator Droid have their accuracy reduced by 10% and are slowed by 30%. Operation bosses cannot have their accuracy reduced.</p>" style='background-image: url("/img/icons/probedroid.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Flame Engine</strong><br>Passive<p>Direct damage attacks have a 50% chance to trigger Flame Engine, which finishes the cooldown on Searing Wave, Firestorm or Heavy Flamethrower and causes your next Searing Wave, Firestorm, and Heavy Flamethrower to generate no heat and deal 40% more damage. This effect cannot occur more than once every 15 seconds.</p>" style='background-image: url("/img/icons/poweredflamethrower.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">39</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4503110001098752" data-level="39" data-html="true" title="<strong>Contracted Defense</strong><br>Passive<p>Firing Heat Blast grants you a stack of Contracted Defense. This increases your shield chance by 1% per stack. In addition Flame Burst and Flame Sweep also generate a stack of Contracted Defense after firing the initial Heat Blast. If stacks fall off, Heat Blast will need to be refired in order for Flame Sweep and Flame Burst to build stacks. Max stack of 5.</p>" style='background-image: url("/img/icons/abl_bh_me_conflict_response_protocols.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4503054166523904" data-level="39" data-html="true" title="<strong>Heat Release</strong><br>Passive<p>Grants a stack of Heat Release for every target hit by Heat Blast. Each stack increases Shield Rating by 1%. Max stacks of 4 for 10 seconds. In addition targets are slowed by 20% for 6 seconds.</p>" style='background-image: url("/img/icons/electronics.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4503213080313856" data-level="39" data-html="true" title="<strong>Payday</strong><p>Fires a shot that consumes all Heat Screens to deal X elemental damage, and increase shield absorption by 25% for Y seconds. This ability is only usable with 3 Heat Screens, generates 25% additional threat,  and does not respect the global cooldown. In addition it grants 3% shield chance and reduces the cooldown of Neural Dart by 3 seconds.&lt;br /&gt;
+&lt;br /&gt;
+Replaces Heat Blast.</p>" style='background-image: url("/img/icons/merc_pass_honed_lock.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">35</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Heat Blast</strong><p>Fires a shot that consumes all Heat Screens to deal X elemental damage to the primary target and up to 3 additional targets within 5 meters. Heat Blast vents 10 heat and increase shield absorption by 25% for Y seconds. This ability is only usable with 3 Heat Screens, generates 25% additional threat,  and does not respect the global cooldown.</p>" style='background-image: url("/img/icons/desperatecommand.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Heat Screen</strong><br>Passive<p>Shielding an attack or triggering your Ion Gas Cylinder generates a Heat Screen, increasing shield absorption by 1% for X seconds. Stacks up to 3 times. This effect cannot occur more than once every 1.5 seconds. In addition, each time you build a Heat Screen or refresh your Heat Screen stacks, the active cooldown of Heat Blast is reduced by 1 second.</p>" style='background-image: url("/img/icons/heatscreen.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">27</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4509509502369792" data-level="27" data-html="true" title="<strong>Manhunter</strong><br>Passive<p>Grapple gets two charges and finishes the cooldown of Rocket Punch.</p>" style='background-image: url("/img/icons/frenzy.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4503015511818240" data-level="27" data-html="true" title="<strong>Extraction Plan</strong><p>Fires a grapple line that pulls the target to the Bounty Hunter and generates a high amount of threat. In addition, grapple can also pull allies. Cannot be used on targets in cover.&lt;br /&gt;
+&lt;br /&gt;
+Replaces Grapple.</p>" style='background-image: url("/img/icons/grapple.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3638880976764928" data-level="27" data-html="true" title="<strong>Translocate</strong><p>Swap places with a group member and bestow a benign presence upon them for up to X. Targets with a benign presence are ignored by most enemies, cannot be leapt to or pulled, and are immune to interrupts and ability activation pushback until they use an aggressive or healing ability. This ability is immune to activation pushback and only works on other players.</p>" style='background-image: url("/img/icons/pt_translocate.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">23</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4502933907439616" data-level="23" data-html="true" title="<strong>Counter Attack</strong><br>Passive<p>Shielding an attack grants Counter Attack, increasing the damage of Firestorm and Rail Shot by 10%. This effect can occur once every 10 seconds, lasts for 20 seconds, and is removed once you deal damage with Rail Shot.</p>" style='background-image: url("/img/icons/marktarget.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4502890957766656" data-level="23" data-html="true" title="<strong>Target Rich Environment</strong><br>Passive<p>Dealing damage with Firestorm grants you a stack of Target Rich Environment for each enemy you hit, increasing the damage of your Tech and Elemental attacks by 3% per stack. Lasts for 10 seconds and stacks up to 8 times.</p>" style='background-image: url("/img/icons/swwarhardenednoble.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4502852303060992" data-level="23" data-html="true" title="<strong>Heavy Flamethrower</strong><p>Torches everything in a 10-meter cone with a flamethrower, dealing X elemental damage to up to 8 targets and generating 28 heat over the duration. Affected targets are impaired for 45 seconds, reducing their Force and Tech damage by 5%. Can not be interrupted.&lt;br /&gt;
+&lt;br /&gt;
+Replaces Firestorm.</p>" style='background-image: url("/img/icons/bountyhunter.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Ion Overload</strong><br>Passive<p>Dealing damage with Rocket Punch triggers Ion Gas Cylinder on the target and dealing damage with Rail Shot triggers Ion Gas Cylinder on the target and up to 7 additional enemies within 5 meters.  None of these effects damage sleeping, lifted, or incapacitated enemies. Generates a high amount of threat.</p>" style='background-image: url("/img/icons/shocked.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">15</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Energy Yield</strong><p>Applies a stack of Energy Yield to you, increasing your armor by 40% and your damage done by 2% for 15 seconds. Whenever you take damage, an additional stack of Energy Yield is applied, up to 5 times. In addition, you gain a stack of Energy Heal. Each stack heals you for 6% of your health.</p>" style='background-image: url("/img/icons/energy_yield_imp.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Firestorm</strong><p>Incinerates everything in a 10-meter cone, dealing X elemental damage to up to 8 enemy targets. Affected targets are impaired for Y seconds, reducing the Force and tech damage they deal by 5%.</p>" style='background-image: url("/img/icons/abl_bh_pt_consuming_conflagration.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Ion Gas Cylinder</strong><br>Passive<p>Loads your blaster with ion-charged gas, giving ranged attacks a 15% chance to deal X additional energy damage once every 1.5 seconds. In addition, when Ion Gas Cylinder deals damage, it will also shock the target for Y additional energy damage over 9 seconds.  While this cylinder is active, armor rating is increased by 61.5%, damage reduction is increased by 5%, shield chance is increased by 15%, threat generation is increased by 200%, accuracy is increased by 10%, and all damage dealt is reduced by 10%.&lt;br /&gt;
+&lt;br /&gt;
+Replaces Combustible Gas Cylinder.</p>" style='background-image: url("/img/icons/ionClip.png")'></div>
+                        </div>
+                                            </div>
+                            </div>
+            <div class="combat-style republic">
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">78</div>
+                                                    <div class="combat-style-name">
+                                SHIELD SPECIALIST                            </div>
+                                                                        <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Energized Absorbers</strong><br>Passive<p>Increases shield absorption by 4%. In addition, Energy Blast and Disrupter Rifle increase shield absorption by an additional 5%.</p>" style="background-image: url('/img/icons/van_pass_energized_absorbers.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">73</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16140904794743649699" data-level="73" data-html="true" title="<strong>Paralytic Augs</strong><br>Passive<p>Increases the stun durations of Cryo Grenade by 1 second and Neural Surge by 0.5 seconds.</p>" style='background-image: url("/img/icons/abl_tr_vg_paralytic_augs.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16140999679435970053" data-level="73" data-html="true" title="<strong>Efficient Tools</strong><br>Passive<p>Allows Adrenaline Rush to be activated while stunned and causes Adrenaline Rush to purge most stun effects when activated. In addition, Efficient Tools increases the range of Harpoon and Shoulder Cannon by 10 meters and eliminates the energy cell cost of Cryo Grenade and Neural Surge.</p>" style='background-image: url("/img/icons/abl_tr_vg_efficent_tools.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141125045737468620" data-level="73" data-html="true" title="<strong>Sonic Rebounder</strong><br>Passive<p>Sonic Round protects all friendly targets in its area of impact, excluding you, granting Sonic Rebounder, which reflects the next direct, single-target attack back at the attacker.</p>" style='background-image: url("/img/icons/abl_tr_vg_sonic_rebounder.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Shield Enhancers</strong><br>Passive<p>Stockstrike and High Impact Bolt grant Shield Enhancers when activated, increasing shield chance by 1% for X seconds. Stacks up to 3 times.</p>" style="background-image: url('/img/icons/abl_bhtr_ptvg_shield_enhancers.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">68</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3393419300831232" data-level="68" data-html="true" title="<strong>Guard Cannon</strong><br>Passive<p>Damaging a target with your Shoulder Cannon missiles heals you for 3% of your total health.</p>" style='background-image: url("/img/icons/cannonheal.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="958439131971584" data-level="68" data-html="true" title="<strong>Cryo Grenade</strong><p>Hurls a cryo grenade that freezes the target, dealing Y energy damage and stunning it for X.</p>" style='background-image: url("/img/icons/cryobanGrenade.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4559408432414720" data-level="68" data-html="true" title="<strong>Hold the Line</strong><p>Grants X of immunity from all movement-impairing effects, knockdowns and physics and increases movement speed by 75%.</p>" style='background-image: url("/img/icons/trepublicelite.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Soldier's Grit</strong><br>Passive<p>Adrenaline Rush now heals you for 2% of your total health every second while above 35% of your maximum health. Additionally, Battle Focus increases defense chance by 35% while active.</p>" style="background-image: url('/img/icons/cc_aggressive.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">64</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3393367761223680" data-level="64" data-html="true" title="<strong>Reflective Armor</strong><br>Passive<p>When Into the Fray is triggered, it will also deal X elemental damage to the attacker if the attacker is within 10 meters.</p>" style='background-image: url("/img/icons/abl_bhtr_ptvg_reflective_armor.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4150922682826752" data-level="64" data-html="true" title="<strong>Frontline Defense</strong><br>Passive<p>Reduces the cooldown of Riot Strike by 2 seconds. Additionally, damage taken while stunned is reduced by 30% for Shield Specialist, and damage taken from area effects is reduced by 30% for Plasmatech and Tactics.</p>" style='background-image: url("/img/icons/battlefrenzy.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3414073798557696" data-level="64" data-html="true" title="<strong>Entangling Tools</strong><br>Passive<p>Tactical Surge, Ion Pulse, and Explosive Surge reduce the movement speed of affected targets by 25% for X seconds. Additionally, Neural Jolt slows the target by 50% for 6 seconds.</p>" style='background-image: url("/img/icons/movementslowed.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">60</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Riot Gas</strong><p>Throws down a canister of Riot Gas over 10 meters for X. Enemies that enter and remain within the riot gas are slowed by 70% and suffer a 15% melee and ranged accuracy loss.</p>" style='background-image: url("/img/icons/smokeGrenade.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Shield Cycler</strong><br>Passive<p>Increases shield chance by 2%. In addition, shielding or defending an attack generates 1 energy cell. This effect cannot occur more than once every 1.5 seconds. Increases damage reduction by 2%, armor rating by 15%, and damage dealt by Ion Cell by 10%.</p>" style="background-image: url('/img/icons/droideye.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">51</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3393406415929344" data-level="51" data-html="true" title="<strong>Electro Shield</strong><br>Passive<p>When activated, your Reactive Shield charges with electricity, zapping attackers for X elemental damage when they deal direct damage to you. This effect cannot occur more than once each second.</p>" style='background-image: url("/img/icons/portablecover.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3393363466256384" data-level="51" data-html="true" title="<strong>Parallactic Combat Stims</strong><br>Passive<p>You recharge 20 energy cells when stunned, immobilized, knocked down or otherwise incapacitated. Additionally, when this happens your next tech ability used within X seconds deals 10% more damage or healing.</p>" style='background-image: url("/img/icons/stimulants.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141005335053298153" data-level="51" data-html="true" title="<strong>Iron Will</strong><br>Passive<p>Reduces the cooldown of Tenacity by 30 seconds and the cooldown of Recharge Cells by 15 seconds.</p>" style='background-image: url("/img/icons/abl_bhtr_ptvg_iron_will.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Static Shield</strong><br>Passive<p>Increases the critical chance of Stockstrike and Explosive Surge by 10%. In addition, shielding or defending an attack has a 50% chance to finish the cooldown on Stockstrike. This effect cannot occur more than once every 7.5 seconds.</p>" style="background-image: url('/img/icons/portablecover.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">47</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Impact Charge</strong><p>Storm a distant target, dealing X kinetic damage, interrupting the target's current action and immobilizing the target for Y. Cannot be used against targets in cover. Impact Charge grants 2 charges of Static Surge, which makes Ion Pulse and Explosive Surge deplete no energy cells. In addition, up to 4 targets within 10 meters are immobilized.</p>" style='background-image: url("/img/icons/meleedpsunlock.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">43</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4558510784249856" data-level="43" data-html="true" title="<strong>Reactive Round</strong><br>Passive<p>When receiving redirected damage from guard, the cooldown on Sonic Round is decreased by 2 seconds. This effect can only occur once every 3 seconds.</p>" style='background-image: url("/img/icons/cc_defensive.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4557703330398208" data-level="43" data-html="true" title="<strong>Cortosis Weave Armor</strong><br>Passive<p>Taking damage during Battle Focus reduces the cooldown on Infused Kolto Packs by 2 seconds. In addition taking direct damage builds a stack of Cortosis, increasing your damage reduction by 1%. Stacks up to 3 times. This effect can only occur once every 1.2 seconds.</p>" style='background-image: url("/img/icons/merc_pass_peacekeeper.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="801359293054976" data-level="43" data-html="true" title="<strong>Suppression Droid</strong><p>Fires off a Suppression Droid to scan the area for X, revealing stealthed opponents and immobilizing them for 3 seconds. In addition, all enemies inside the field of the Suppression Droid have their accuracy reduced by 10% and are slowed for 30%. Operation bosses cannot have their accuracy reduced.</p>" style='background-image: url("/img/icons/probedroid.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Pulse Engine</strong><br>Passive<p>Direct damage attacks have a 75% chance to trigger Pulse Engine, which finishes the cooldown on Ion Wave or Ion Storm and causes your next Ion Wave or Ion Storm to deplete no energy cells and deal 50% more damage. This effect cannot occur more than once every 15 seconds.</p>" style="background-image: url('/img/icons/poweredpulsecannon.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">39</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4557699035430912" data-level="39" data-html="true" title="<strong>Disruptor Rifle</strong><p>Fires a shot that consumes all Power Screens to deal X elemental damage, and increase shield absorption by 25% for Y seconds. This ability is only usable with 3 Power Screens, generates 25% additional threat,  and does not respect the global cooldown. In addition it grants 3% shield chance and reduces the cooldown of Neural Jolt by 3 seconds.&lt;br /&gt;
+&lt;br /&gt;
+Replaces Energy Blast</p>" style='background-image: url("/img/icons/boltaction.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4554224406888448" data-level="39" data-html="true" title="<strong>Frontline Solider</strong><br>Passive<p>Firing Energy Blast grants you a stack of Frontline Solider. This increases your shield chance by 1% per stack. In addition Ion Pulse and Explosive Surge also generate a stack a of Frontline Solider. Max stack of 5.</p>" style='background-image: url("/img/icons/abl_bh_me_conflict_response_protocols.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4557694740463616" data-level="39" data-html="true" title="<strong>High Impact Shot</strong><br>Passive<p>Grants a stack of Impact for every target hit by Energy Blast. Each stack increases Shield Rating by 1%. Max stacks of 4 for 10 seconds. In addition targets are slowed by 20% for 6 seconds.</p>" style='background-image: url("/img/icons/armorPiercingClip.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">35</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Energy Blast</strong><p>Fires a shot that consumes all Power Screens to deal X elemental damage to the primary target and up to 3 additional targets within 5 meters. Energy Blast regenerates 10 energy cells and increases shield absorption by 25% for Y seconds. This ability is only usable with 3 Power Screens, generates 25% additional threat,  and does not respect the global cooldown.</p>" style='background-image: url("/img/icons/inspiringcommand.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Power Screen</strong><br>Passive<p>Shielding an attack or triggering your Ion Cell generates a Power Screen, increasing shield absorption by 1% for X seconds. Stacks up to 3 times. This effect cannot occur more than once every 1.5 seconds. In addition, each time you build a Power Screen or refresh your Power Screen stacks, the active cooldown of Energy Blast is reduced by 1 second.</p>" style="background-image: url('/img/icons/energyscreen.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">27</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4553258039246848" data-level="27" data-html="true" title="<strong>Extraction Plan</strong><p>Fires a harpoon line that pulls the target to the Vanguard and generates a high amount of threat. In addition, the harpoon can also pull allies. Cannot be used on targets in cover.&lt;br /&gt;
+&lt;br /&gt;
+Replaces Harpoon.</p>" style='background-image: url("/img/icons/grapple.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3647110134104064" data-level="27" data-html="true" title="<strong>Transpose</strong><p>Swap places with a group member and bestow a benign presence upon them for up to X. Targets with a benign presence are ignored by most enemies, cannot be leapt to or pulled, and are immune to interrupts and ability activation pushback until they use an aggressive or healing ability. This ability is immune to activation pushback and only works on other players.</p>" style='background-image: url("/img/icons/van_transpose.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4543800521261056" data-level="27" data-html="true" title="<strong>Reserved Cables</strong><br>Passive<p>Harpoon gets two charges and finishes the cooldown of Stockstrike.</p>" style='background-image: url("/img/icons/frenzy.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">23</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4547064696406016" data-level="23" data-html="true" title="<strong>Pulse Cannon</strong><p>Shocks everything in a 10-meter cone with a Pulse Cannon, dealing X elemental damage to up to 8 targets and depleting 28 energy cells over the duration. Affected targets are impaired for 45 seconds, reducing their Force and Tech damage by 5%. Can not be interrupted.&lt;br /&gt;
+&lt;br /&gt;
+Replaces Ion Storm</p>" style='background-image: url("/img/icons/highenergyclip.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4547094761177088" data-level="23" data-html="true" title="<strong>Pointman</strong><br>Passive<p>Dealing damage with Ion Storm grants you a stack of Point Man for each enemy you hit, increasing the damage of your Tech and Elemental attacks by 3% per stack. Lasts for 10 seconds and stacks up to 8 times.</p>" style='background-image: url("/img/icons/swwarhardenednoble.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4547090466209792" data-level="23" data-html="true" title="<strong>Defensive Armor</strong><br>Passive<p>Shielding an attack grants Defensive Armor, increasing the damage of Ion Storm and High Impact Bolt by 10%. This effect can occur once every 10 seconds, lasts for 20 seconds, and is removed once you deal damage with High Impact Bolt.</p>" style='background-image: url("/img/icons/highimpactround.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Ion Overload</strong><br>Passive<p>Dealing damage with Stockstrike triggers Ion Cell on the target and dealing damage with High Impact Bolt triggers Ion Cell on the target and up to 7 additional enemies within 5 meters.  None of these effects damage sleeping, lifted, or incapacitated enemies. Generates a high amount of threat.</p>" style="background-image: url('/img/icons/shocked.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">15</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Infused Kolto Packs</strong><p>Applies a stack of Tactical Armor to you, increasing your armor by 40% and your damage done by 2% for 15 seconds. Whenever you take damage, an additional stack of Tactical Armor is applied, up to 5 times. In addition, you gain a stack of Infused Kolto Packs. Each stack heals you for 6% of your health.</p>" style='background-image: url("/img/icons/energy_yield_rep.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Ion Storm</strong><p>Sprays waves of ionizing energy in a 10-meter cone, dealing X elemental damage to up to 8 enemy targets. Affected targets are impaired for Y seconds, reducing the Force and tech damage they deal by 5%.</p>" style='background-image: url("/img/icons/abl_tr_vg_ion_storm.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Ion Cell</strong><br>Passive<p>Loads your rifle with an ion powercell, giving ranged attacks a 15% chance to deal X additional energy damage once every 1.5 seconds. In addition, when Ion Cell deals damage, it will also shock the target for Y additional energy damage over 9 seconds. While this cell is active, armor rating is increased by 61.5%, damage reduction is increased by 5%, shield chance is increased by 15%, threat generation is increased by 200%, accuracy is increased by 10%, and all damage dealt is reduced by 10%.&lt;br /&gt;
+&lt;br /&gt;
+Replaces Plasma Cell.</p>" style="background-image: url('/img/icons/ionClip.png')"></div>
+                        </div>
+                                            </div>
+                            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+const mirrorAbilities = {"4504089253642240":"4547060401438720","3178507727273984":"3389987621961728","3960050041225216":"3963919806758912","2037850312802304":"2044520397012992","4502933907439616":"4547090466209792","4502890957766656":"4547094761177088","4502852303060992":"4547064696406016","4509509502369792":"4543800521261056","4503015511818240":"4553258039246848","3638880976764928":"3647110134104064","2264070535249920":"2264568751456256","2841833830875136":"2842082938978304","4503110001098752":"4554224406888448","4503054166523904":"4557694740463616","4503213080313856":"4557699035430912","3182025305489408":"3172602147241984","4504969721937920":"4557703330398208","4504974016905216":"4558510784249856","2025029835423744":"801359293054976","4504978311872512":"4559163619278848","3391379191365632":"3393406415929344","3396498792382464":"801599811223552","3390992644308992":"3393363466256384","16141124047565029868":"16141005335053298153","2263383340482560":"2264585931325440","2264298168516608":"3396893929373696","3391057068818432":"3393367761223680","4150918387859456":"4150922682826752","3390885270126592":"3414073798557696","3391422141038592":"3393419300831232","4516080802332672":"4559408432414720","814214130171904":"958439131971584","16141030857120179133":"16140931609246414433","3379460657119232":"3389991916929024","16141060644175832946":"16140904794743649699","16141076067997312295":"16141125045737468620","16141102898495301074":"16140999679435970053","16141107938648743254":"16140933322917388990","3389987621961728":"3178507727273984","3963919806758912":"3960050041225216","4547060401438720":"4504089253642240","4547064696406016":"4502852303060992","2044520397012992":"2037850312802304","4547094761177088":"4502890957766656","4547090466209792":"4502933907439616","4553258039246848":"4503015511818240","3647110134104064":"3638880976764928","4543800521261056":"4509509502369792","2264568751456256":"2264070535249920","2842082938978304":"2841833830875136","4557699035430912":"4503213080313856","4554224406888448":"4503110001098752","4557694740463616":"4503054166523904","3172602147241984":"3182025305489408","4558510784249856":"4504974016905216","4557703330398208":"4504969721937920","801359293054976":"2025029835423744","4559163619278848":"4504978311872512","801599811223552":"3396498792382464","3393406415929344":"3391379191365632","3393363466256384":"3390992644308992","16141005335053298153":"16141124047565029868","2264585931325440":"2263383340482560","3396893929373696":"2264298168516608","3393367761223680":"3391057068818432","4150922682826752":"4150918387859456","3414073798557696":"3390885270126592","3393419300831232":"3391422141038592","958439131971584":"814214130171904","16140931609246414433":"16141030857120179133","4559408432414720":"4516080802332672","3389991916929024":"3379460657119232","16140904794743649699":"16141060644175832946","16140999679435970053":"16141102898495301074","16141125045737468620":"16141076067997312295","16140933322917388990":"16141107938648743254"};
+</script>        <script src="https://code.jquery.com/jquery-2.2.4.min.js" integrity="sha256-BbhdlvQf/xTY9gja0Dq3HiwQF8LaCRTXxZKRutelT44=" crossorigin="anonymous"></script>
+        <script type="text/javascript" src="/js/swtor.js?v=1.65"></script>
+        <script type="text/javascript" src="/js/jquery.tablesorter.min.js"></script>
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js" integrity="sha384-0mSbJDEHialfmuBBQP6A4Qrprq5OVfW37PRR3j5ELqxss1yVqOtnepnHVP9aJ7xS" crossorigin="anonymous"></script>
+        <script src="//cdnjs.cloudflare.com/ajax/libs/x-editable/1.5.0/bootstrap3-editable/js/bootstrap-editable.min.js"></script>
+        <script async src="https://www.googletagmanager.com/gtag/js?id=UA-59749785-1"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+
+            gtag('config', 'UA-59749785-1');
+        </script>
+            </body>
+</html>

@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="google-site-verification" content="J-x6_veFjgoAKPdI8HUvoUjsMP6PeRx_Bctlz0Po0hU" />
+        <meta name="description" content="Combat Log Viewer and Analyzer for Star Wars: The Old Republic" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Parsely.io" />
+                <meta id="open-graph-title" property="og:title" content="Parsely - Combat Styles - Innovative Ordnance / Assault Specialist" />
+        <meta id="open-graph-description" property="og:description" content="Combat Log Viewer and Analyzer for Star Wars: The Old Republic" />
+        <meta id="open-graph-image" property="og:image" content="https://parsely.io/img/icons/blizz_dark.png" />
+                <meta id="open-graph-image-width" property="og:image:width" content="50" />
+        <meta id="open-graph-image-height" property="og:image:height" content="50" />
+        <title>Parsely - Combat Styles - Innovative Ordnance / Assault Specialist</title>
+        <link rel="stylesheet" href="/css/light.css?v=1.18">
+        <link href="//cdnjs.cloudflare.com/ajax/libs/x-editable/1.5.0/bootstrap3-editable/css/bootstrap-editable.css" rel="stylesheet"/>
+        <link rel="stylesheet" href="/css/parser.css?v=1.50">
+        <link rel="stylesheet" href="/css/form.css">
+        <link rel="stylesheet" href="/css/fa-font.css">
+        <script src="https://www.gstatic.com/charts/loader.js"></script>
+        <script>
+            google.charts.load('current', {language: '', packages: ['corechart', 'timeline', 'line']});
+        </script>
+    </head>
+    <body class="light" data-language="en">
+        <div class="navbar navbar-default navbar-fixed-top">
+            <div class="container">
+                <div class="navbar-header">
+                    <a class="navbar-brand" href="/">Parsely</a>
+                </div>
+                <div class="nav-header collapse">
+                    <span class="dropdown-toggle fa fa-bars" data-toggle="collapse" data-target="#menu-toggle"></span>
+                    <div class="menu-toggle collapse" id="menu-toggle">
+                        <ul class="nav navbar-nav">
+                            <li class="leaderboard-dropdown">
+                                <a class="btn btn-secondary dropdown-toggle" href="#" role="button" id="leaderboard-dropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Leaderboards
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="leaderboard-dropdown">
+                                    <a href="/parser/leaderboard">DPS Parse Leaderboard</a>
+                                    <a href="/parser/guilds">Guild Leaderboard</a>
+                                    <a href="/parser/operations">Operations Leaderboard</a>
+                                    <a href="/parser/challenges">Challenges Leaderboard</a>
+                                    <a href="/parser/history">History</a>
+                                                                    </div>
+                            </li>
+                            <li class="leaderboard-list"><a href="/parser/leaderboard">DPS Parse Leaderboard</a></li>
+                            <li class="leaderboard-list"><a href="/parser/guilds">Guild Leaderboard</a></li>
+                            <li class="leaderboard-list"><a href="/parser/operations">Operations Leaderboard</a></li>
+                            <li class="leaderboard-list"><a href="/parser/challenges">Challenges Leaderboard</a></li>
+                            <li class="leaderboard-list"><a href="/parser/history">History</a></li>
+                                                        <li class="leaderboard-list"><a href="/parser/stats">Parse Statistics</a></li>
+                            <li class="leaderboard-list"><a href="/parser/operation-stats">Operations Statistics</a></li>
+                            <li class="leaderboard-list"><a href="/parser/challenge-stats">Challenges Statistics</a></li>
+                            <li class="leaderboard-list"><a href="/parser/abilities">Abilities</a></li>
+                            <li class="leaderboard-list"><a href="/parser/combat-styles">Combat Styles</a></li>
+                            <li class="leaderboard-list"><a href="/data/damaging-abilities">Damaging Abilities</a></li>
+                            <li class="leaderboard-list"><a href="/parser/reference">Ability Search</a></li>
+                            <li class="stats-dropdown">
+                                <a class="btn btn-secondary dropdown-toggle" href="#" role="button" id="stats-dropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Stats
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="stats-dropdown">
+                                    <a href="/parser/stats">Parse Statistics</a>
+                                    <a href="/parser/operation-stats">Operations Statistics</a>
+                                    <a href="/parser/challenge-stats">Challenges Statistics</a>
+                                </div>
+                            </li>
+                            <li class="abilities-dropdown">
+                                <a class="btn btn-secondary dropdown-toggle" href="#" role="button" id="abilities-dropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    Abilities
+                                </a>
+                                <div class="dropdown-menu" aria-labelledby="abilities-dropdown">
+                                    <a href="/parser/abilities">Abilities</a>
+                                    <a href="/parser/combat-styles">Combat Styles</a>
+                                    <a href="/data/damaging-abilities">Damaging Abilities</a>
+                                    <a href="/parser/reference">Search</a>
+                                </div>
+                            </li>
+                            <li><a href="/calculator">Calculator</a></li>
+                            <li class="nav-search-btn"><a href="/parser/search">Search</a></li>
+                                                        <li><a href="https://legends.parsely.io" target="_new">Legends</a></li>
+                            <li><a href="https://pazaak.parsely.io" target="_new">Pazaak</a></li>
+                        </ul>
+                                                <ul class="nav navbar-nav navbar-right">
+                            <li class="nav-register-btn"><a href="/register">Register</a></li>
+                            <li class="nav-login-btn"><a href="/login">Login</a></li>
+                                                        <a class="btn btn-default btn-theme" id="change-theme" title="Dark Mode"><i class="far fa-moon"></i></a>
+                                                    </ul>
+                       <form class="navbar-form hidden login-form" role="search" method="post" action="/login">
+                            <div class="form-group">
+                                <input type="text" class="form-control" name="username" placeholder="Username">
+                            </div>
+                            <div class="form-group">
+                                <input type="password" class="form-control" name="password" placeholder="Password">
+                            </div>
+                            <button type="submit" class="btn btn-default">Login</button>
+                        </form>
+                                                <form class="navbar-form hidden search-form" role="search" method="post" action="/parser/search">
+                            <div class="form-group">
+                                <input type="text" class="form-control search-field" name="search" placeholder="Player Name">
+                            </div>
+                            <button type="submit" class="btn btn-default search-btn">Search</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+                        <div class="container register combat-style-container">
+    <div class="row center">
+        <div class="col-lg-12 col-sm-12 col-12">
+            <form method="get" action="/parser/abilities" class="form-inline" id="combat-style-form">
+                <div class="form-group">
+                    <select name="class" class="form-control" id="combat-style">
+                        <option value="advanced-prototype">Advanced Prototype / Tactics</option>
+                        <option value="annihilation">Annihilation / Watchman</option>
+                        <option value="arsenal">Arsenal / Gunnery</option>
+                        <option value="bodyguard">Bodyguard / Combat Medic</option>
+                        <option value="carnage">Carnage / Combat</option>
+                        <option value="concealment">Concealment / Scrapper</option>
+                        <option value="corruption">Corruption / Seer</option>
+                        <option value="darkness">Darkness / Kinetic Combat</option>
+                        <option value="deception">Deception / Infiltration</option>
+                        <option value="engineering">Engineering / Saboteur</option>
+                        <option value="fury">Fury / Concentration</option>
+                        <option value="hatred">Hatred / Serenity</option>
+                        <option value="immortal">Immortal / Defense</option>
+                        <option selected value="innovative-ordnance">Innovative Ordnance / Assault Specialist</option>
+                        <option value="lethality">Lethality / Ruffian</option>
+                        <option value="lightning">Lightning / Telekinetics</option>
+                        <option value="madness">Madness / Balance</option>
+                        <option value="marksmanship">Marksmanship / Sharpshooter</option>
+                        <option value="medicine">Medicine / Sawbones</option>
+                        <option value="pyrotech">Pyrotech / Plasmatech</option>
+                        <option value="rage">Rage / Focus</option>
+                        <option value="shield-tech">Shield Tech / Shield Specialist</option>
+                        <option value="vengeance">Vengeance / Vigilance</option>
+                        <option value="virulence">Virulence / Dirty Fighting</option>
+                    </select>
+                </div>               
+                <div class="form-group">
+                    <button id="update-combat-style" class="btn btn-default">Show</button>
+                </div>
+                <div class="form-group">
+                    <button type="button" class="btn btn-default" id="combat-style-button"><span class="glyphicon glyphicon-link" aria-hidden="true"></span></button>&nbsp;
+                    <span class="language" data-lang="de">DE</span>&nbsp;<span class="language active" data-lang="en">EN</span>&nbsp;<span class="language" data-lang="fr">FR</span>                </div>
+            </form>
+                        <div class="combat-style imperial">
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">78</div>
+                                                    <div class="combat-style-name">
+                                INNOVATIVE ORDNANCE                            </div>
+                                                                        <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Surging Shots</strong><br>Passive<p>Dealing periodic damage grants Surging Shots, increasing the damage dealt by your next Power Shot or Sweeping Blasters by 1%. This effect can stack up to 10 times and lasts up to X.</p>" style='background-image: url("/img/icons/merc_pass_surging_shots.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">73</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3394750740692992" data-level="73" data-html="true" title="<strong>Afterburners</strong><br>Passive<p>Missile Blast immobilizes the target for X seconds. Direct damage caused after 2 seconds ends the effect. This effect can only occur once every 8 seconds. In addition, Jet Boost's knockback effect is stronger and pushes enemies 4 meters further away.</p>" style='background-image: url("/img/icons/jetboost.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3390992644308992" data-level="73" data-html="true" title="<strong>Gyroscopic Alignment Jets</strong><br>Passive<p>You vent 20 heat when stunned, immobilized, knocked down or otherwise incapacitated. Additionally, when this happens your next tech ability used within X seconds deals 10% more damage or healing.</p>" style='background-image: url("/img/icons/determination.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16140964684946118646" data-level="73" data-html="true" title="<strong>Trauma Regulators</strong><br>Passive<p>While Energy Shield is active, you generate a stack of Trauma Regulators each time you receive direct damage. Stacks up to 10 times. When Energy Shield expires, each stack of Trauma Regulators instantly heals you for 4% of your maximum health.</p>" style='background-image: url("/img/icons/abl_bh_me_trauma_regulators.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Ordnance Expert</strong><br>Passive<p>Increases ranged critical chance by 5% and the critical damage bonus for Unload, Power Shot, Thermal Detonator, and Mag Shot by 15%.</p>" style='background-image: url("/img/icons/elementaloverload.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">68</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4085553280581632" data-level="68" data-html="true" title="<strong>Responsive Safeguards</strong><p>Activates an advanced response system that absorbs all incoming direct single target damage for the next X, reflecting 50% of the absorbed damage back at the attacker and healing you for 5% of your maximum health each time an attack is absorbed. Can be used while stunned.</p>" style='background-image: url("/img/icons/abl_bh_responsive_obviation.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3633465023004672" data-level="68" data-html="true" title="<strong>Rocket Out</strong><p>Jet backward 20 meters, gaining immunity to controlling effects while jetting. In addition, you can not be leapt to, pulled, and are immune to pushback and interrupts for 4 seconds. Taking melee or tech damage within those 4 seconds refreshes the cooldown on Rocket Out. This effect can only occur once every 40 seconds. Cannot be used while immobilized or hindered. Requires two blasters.</p>" style='background-image: url("/img/icons/merc_rocket_out.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="814214130171904" data-level="68" data-html="true" title="<strong>Electro Dart</strong><p>Fires an electro dart, dealing Y energy damage and stunning the target for X.</p>" style='background-image: url("/img/icons/taserjolt.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Speed to Burn</strong><br>Passive<p>Damage dealt by Mag Shot makes your next Power Shot, Serrated Shot, or Rapid Scan activate instantly. This effect cannot occur more than once every 15 seconds.</p>" style='background-image: url("/img/icons/abl_bh_me_speed_burn.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">64</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16140955058274725469" data-level="64" data-html="true" title="<strong>Kolto Surge</strong><br>Passive<p>Kolto Overload triggers at, and can heal you up to, 60% of your maximum health. Additionally, Kolto Overload lasts 2 seconds longer and heals for twice as much each time it restores health.</p>" style='background-image: url("/img/icons/abl_bh_me_kolto_surge.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141047640997983200" data-level="64" data-html="true" title="<strong>Power Shield</strong><br>Passive<p>Energy Shield now further decreases ability activation pushback by 30%, increases all healing received by 20% and makes you immune to interrupts.</p>" style='background-image: url("/img/icons/energyshield.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141094162387010606" data-level="64" data-html="true" title="<strong>Tag and Bag</strong><br>Passive<p>Hindering a target with Electro Net grants Tag and Bag, increasing your alacrity by 15% for 9 seconds. Additionally, Supercharged Gas reduces the cooldown of Kolto Overload by 5 seconds.</p>" style='background-image: url("/img/icons/abl_bh_me_tag_and_bag.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">60</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Mag Shot</strong><p>Fires a very powerful shot at the target that deals X weapon damage. Requires two blasters.&lt;br /&gt;
+&lt;br /&gt;
+Replaces Rail Shot.</p>" style='background-image: url("/img/icons/abl_bh_me_mag_shot.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Relentless Ordnance</strong><br>Passive<p>Elemental attacks deal 5% more damage to bleeding targets, and periodic effects deal 30% more damage to targets below 30% max health. In addition, once every 10 seconds, gaining a stack of Supercharge grants Relentless Ordnance, increasing your critical chance by 10% for X seconds.</p>" style='background-image: url("/img/icons/Colliding_Bolts_6_0.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">51</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3394763625594880" data-level="51" data-html="true" title="<strong>Improved Vents</strong><br>Passive<p>Vent Heat now immediately vents an additional 15 heat and grants 10% alacrity for Y seconds.</p>" style='background-image: url("/img/icons/vent.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3394840935006208" data-level="51" data-html="true" title="<strong>Energy Rebounder</strong><br>Passive<p>When you take damage, the active cooldown of Energy Shield is reduced by 3 seconds. This effect cannot occur more than once every 1.5 seconds. In addition, when taking damage, you have a 20% chance to emit an Energy Redoubt, which lasts up to X seconds and absorbs Y damage. This effect cannot occur more than once every 10 seconds.</p>" style='background-image: url("/img/icons/absorbtionfield.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16140901715470498905" data-level="51" data-html="true" title="<strong>Jet Escape</strong><br>Passive<p>Reduces the cooldown of Jet Boost by 5 seconds and Determination by 30 seconds. In addition, Hydraulic Overrides duration increased by 4 seconds.</p>" style='background-image: url("/img/icons/jetcharge.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Collateral Damage</strong><br>Passive<p>Fusion Missile deals 25% more damage and spreads your Incendiary Missile burn and Serrated Shot bleed effects to targets it hits if it hits a target with those effects.</p>" style='background-image: url("/img/icons/abl_bh_me_collateral_damage.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">47</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Serrated Shot</strong><p>Fires special serrated bolts at the target that deal X weapon damage and cause the target to bleed for Y internal damage over Z seconds. This bleed marks its target for I seconds. Marked targets take 5% more damage from ranged weapon attacks. Requires two blasters.</p>" style='background-image: url("/img/icons/abl_bh_me_serrated_shot.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">43</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="814192655335424" data-level="43" data-html="true" title="<strong>Chaff Flare</strong><p>Reduces threat towards all current enemies, and for X seconds after use it increases melee, ranged, and area of effect defense chance by 35%, provides interrupt immunity, and grants 2 charges of Decoy. Each charge of Decoy intercepts and absorbs 1 incoming Force or tech attack.</p>" style='background-image: url("/img/icons/chaffflare.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3409808896032768" data-level="43" data-html="true" title="<strong>Supercharged Celerity</strong><p>Requires and converts 10 stacks of Supercharge to issue Supercharged Celerity to you and your Operation group members within 40 meters, increasing alacrity by 10%. Lasts X seconds. Those affected by Supercharged Celerity become Exhausted and cannot regain Supercharged Celerity for 5 minutes.</p>" style='background-image: url("/img/icons/uti_imp_rep_alacrity_raid_buff.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141117922040283602" data-level="43" data-html="true" title="<strong>Power Overrides</strong><br>Passive<p>Reduces the cooldowns of Concussion Missile and Power Surge by 15 seconds each. In addition, Power Surge grants a second charge, making your next two abilities with an activation time activate instantly.</p>" style='background-image: url("/img/icons/vanguard.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Innovative Particle Accelerator</strong><br>Passive<p>Power Shot, Unload, and Sweeping Blasters finish the cooldown on Rail Shot and Mag Shot and make the next Rail Shot or Mag Shot generate no heat. This effect cannot occur more than once every 7.0 seconds.</p>" style='background-image: url("/img/icons/terminate.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">39</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4505210240106496" data-level="39" data-html="true" title="<strong>Impact Explosives</strong><br>Passive<p>Thermal Detonator deals 50% more kinetic damage but no longer deals elemental damage, and Power Shot and Mag Shot cannot detonate it early.</p>" style='background-image: url("/img/icons/shockround.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16140960694020577696" data-level="39" data-html="true" title="<strong>Heavy Shrapnel</strong><br>Passive<p>Thermal Detonator can hit up to 8 additional enemies within 8 meters of the primary target for a quarter of the damage it deals to the primary target.</p>" style='background-image: url("/img/icons/mercom_heavy_shrapnel_imp.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141127086929348130" data-level="39" data-html="true" title="<strong>Slow Burn</strong><br>Passive<p>Periodic damage from Thermal Detonator is 30% stronger and burns for 6 seconds longer.</p>" style='background-image: url("/img/icons/decoyarsenal.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">35</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Thermal Detonator</strong><p>Hurls a thermal detonator that adheres to the target and detonates after several seconds, exploding for X kinetic damage. Standard and weak enemies enter a state of panic when the explosive attaches and are knocked down when it detonates.</p>" style='background-image: url("/img/icons/thermaldetonator.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Sweltering Heat</strong><br>Passive<p>Incendiary Missile reduces the movement speed of the target by 30% while it burns them. Additionally, Incendiary Missile makes the target Assailable for 45 seconds. Assailable targets take 7% more internal and elemental damage.</p>" style='background-image: url("/img/icons/creepingterror.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">27</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="2288745122365440" data-level="27" data-html="true" title="<strong>Sticky Dart</strong><p>Fires a dart that will detonate after several seconds. Standard and weak enemies enter a state of panic while the dart is active. When it detonates, the explosion deals X kinetic damage to up to 8 nearby enemies and slows their movement speed by 60% for Y. Standard and weak targets are knocked down by the blast.</p>" style='background-image: url("/img/icons/koltoinhibitordart.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3394793690365952" data-level="27" data-html="true" title="<strong>Power Barrier</strong><br>Passive<p>Power Shot and Rapid Scan generate a Power Barrier, which increases damage reduction by 2% per stack for Z. Stacks up to 3 times.</p>" style='background-image: url("/img/icons/portablecover.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="2025029835423744" data-level="27" data-html="true" title="<strong>Hunter Killer Droid</strong><p>Fires off probes that scan the area for stealth opponents for X and grants Droid Overwatch which increases your damage reduction while stunned by 30%.  Revealed targets are immobilized and all enemies within the field are slowed by 30%.</p>" style='background-image: url("/img/icons/probedroid.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">23</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141052760446362304" data-level="23" data-html="true" title="<strong>Eruptive Flames</strong><br>Passive<p>Periodic damage from Incendiary Missile has a 60% chance to erupt, burning up to 4 additional targets within 5 meters of the primary target.</p>" style='background-image: url("/img/icons/mercom_eruptive_flames_imp.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141065084490070894" data-level="23" data-html="true" title="<strong>Incendiary Ignition</strong><br>Passive<p>Targets affected by your Incendiary Missile's periodic damage take 35% more damage from your Combustible Gas Cylinder.</p>" style='background-image: url("/img/icons/burned.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141114460860801061" data-level="23" data-html="true" title="<strong>Volatile Cinders</strong><br>Passive<p>Periodic damage from Incendiary Missile has a 50% chance to trigger Volatile Warhead, regardless of the target's health percentage. This effect cannot occur more than once every 10 seconds.</p>" style='background-image: url("/img/icons/abl_bh_me_anticipatory_ignition.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Superheated Shot</strong><br>Passive<p>Rail Shot and Mag Shot ignore 35% of the target's armor and dealing damage with either ability will always trigger your Combustible Gas Cylinder. In addition, if Rail Shot or Mag Shot is used against a burning target, you vent 5 heat.</p>" style='background-image: url("/img/icons/shrapround.png")'></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">15</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Supercharged Gas</strong><p>Requires and converts 10 stacks of Supercharge to vent 10 heat, increase periodic damage dealt by 10% for X, and cause the next successful ranged attack on a target affected by your Incendiary Missile's burn to apply Supercharged Burn to the target, which deals Y elemental damage over Z.</p>" style='background-image: url("/img/icons/mercom_sg_io_imp.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Incendiary Missile</strong><p>Fires a missile that explodes on contact, igniting the target for X elemental damage and an additional Y elemental damage over Z.</p>" style='background-image: url("/img/icons/explosiveprobe.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Volatile Warhead</strong><br>Passive<p>Dealing periodic damage to a target with less than 30% max health grants Volatile Warhead, which reduces the heat generated by your next Missile Blast by 10, increases the damage it deals by 75%, and causes it to generate two stacks of Supercharge. This effect cannot occur more than once every 12 seconds.</p>" style='background-image: url("/img/icons/volitilewarhead.png")'></div>
+                        </div>
+                                            </div>
+                            </div>
+            <div class="combat-style republic">
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">78</div>
+                                                    <div class="combat-style-name">
+                                ASSAULT SPECIALIST                            </div>
+                                                                        <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Boosted Bolts</strong><br>Passive<p>Dealing periodic damage grants Boosted Bolts, increasing the damage dealt by your next Charged Bolts or Hail of Bolts by 1%. This effect can stack up to 10 times and lasts up to X.</p>" style="background-image: url('/img/icons/comm_pass_boosted_bolts.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">73</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3393784373051392" data-level="73" data-html="true" title="<strong>Concussive Force</strong><br>Passive<p>Explosive Round immobilizes the target for X seconds. Direct damage caused after 2 seconds ends the effect. This effect can only occur once every 8 seconds. In addition, Concussion Charge's knockback effect is stronger and pushes enemies 4 meters further away.</p>" style='background-image: url("/img/icons/vanguard.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3393363466256384" data-level="73" data-html="true" title="<strong>Parallactic Combat Stims</strong><br>Passive<p>You recharge 20 energy cells when stunned, immobilized, knocked down or otherwise incapacitated. Additionally, when this happens your next tech ability used within X seconds deals 10% more damage or healing.</p>" style='background-image: url("/img/icons/stimulants.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141144556086323241" data-level="73" data-html="true" title="<strong>Trauma Stabilizers</strong><br>Passive<p>While Reactive Shield is active, you generate a stack of Trauma Stabilizers each time you receive direct damage. Stacks up to 10 times. When Reactive Shield expires, each stack of Trauma Stabilizers instantly heals you for 4% of your maximum health.</p>" style='background-image: url("/img/icons/abl_tr_co_trauma_stabilizers.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Assault Training</strong><br>Passive<p>Increases ranged critical chance by 5% and the critical damage bonus for Full Auto, Charged Bolts, Assault Plastique, and Mag Bolt by 15%.</p>" style="background-image: url('/img/icons/tzabrakguerillafighter.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">68</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3634860887375872" data-level="68" data-html="true" title="<strong>Propulsion Round</strong><p>Fire a specially compressed round, propelling you backward 20 meters and granting you immunity to controlling effects while propelled. In addition you cannot be leapt to, pulled, and are immune to pushback and interrupts for 4 seconds. Taking melee or tech damage within those 4 seconds refreshes the cooldown on Propulsion Round. This effect can occur once every 40 seconds. Cannot be used while immobilized or hindered. Requires Assault Cannon.</p>" style='background-image: url("/img/icons/comm_propulsion_round.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3985596506701824" data-level="68" data-html="true" title="<strong>Echoing Deterrence</strong><p>Engages a defensive response system that absorbs all incoming direct single target damage for the next X, reflecting 50% of the absorbed damage back at the attacker and healing you for 5% of your maximum health each time an attack is absorbed. Can be used while stunned.</p>" style='background-image: url("/img/icons/abl_tr_echoing_deterrence.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="958439131971584" data-level="68" data-html="true" title="<strong>Cryo Grenade</strong><p>Hurls a cryo grenade that freezes the target, dealing Y energy damage and stunning it for X.</p>" style='background-image: url("/img/icons/cryobanGrenade.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Blazing Celerity</strong><br>Passive<p>Damage dealt by Mag Bolt makes your next Charged Bolts, Serrated Bolt, or Medical Probe activate instantly. This effect cannot occur more than once every 15 seconds.</p>" style="background-image: url('/img/icons/abl_tr_co_blazing_celerity.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">64</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16140917926051047781" data-level="64" data-html="true" title="<strong>Combat Shield</strong><br>Passive<p>Reactive Shield now further decreases ability activation pushback by 30%, increases all healing received by 20% and makes you immune to interrupts.</p>" style='background-image: url("/img/icons/energyshield.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16140985508127356327" data-level="64" data-html="true" title="<strong>Adrenal Surge</strong><br>Passive<p>Adrenaline Rush triggers at, and can heal you up to, 60% of your maximum health. Additionally, Adrenaline Rush lasts 2 seconds longer and heals for twice as much each time it restores health.</p>" style='background-image: url("/img/icons/abl_tr_co_adrenal_surge.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141135277960877165" data-level="64" data-html="true" title="<strong>One Man Army</strong><br>Passive<p>Hindering a target with Electro Net grants One Man Army, increasing your alacrity by 15% for 9 seconds. Additionally, Supercharged Cell reduces the cooldown of Adrenaline Rush by 5 seconds.</p>" style='background-image: url("/img/icons/abl_tr_co_one_man_army.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">60</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Mag Bolt</strong><p>Fires a very powerful shot at the target that deals X weapon damage.&lt;br /&gt;
+&lt;br /&gt;
+Replaces High Impact Bolt.</p>" style='background-image: url("/img/icons/abl_tr_co_mag_bolt.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Relentless Assault</strong><br>Passive<p>Elemental attacks deal 5% more damage to bleeding targets, and periodic effects deal 30% more damage to targets below 30% max health. In addition, once every 10 seconds, gaining a stack of Supercharge grants Relentless Assault, increasing your critical chance by 10% for X seconds.</p>" style="background-image: url('/img/icons/Colliding_Bolts_6_0.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">51</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3413631416926208" data-level="51" data-html="true" title="<strong>Reflexive Shield</strong><br>Passive<p>When you take damage, the active cooldown of Reactive Shield is reduced by 3 seconds. This effect cannot occur more than once every 1.5 seconds. In addition, when taking damage, you have a 20% chance to emit an Energy Redoubt, which lasts up to X seconds and absorbs Y damage. This effect cannot occur more than once every 10 seconds.</p>" style='background-image: url("/img/icons/absorbtionfield.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3413605647122432" data-level="51" data-html="true" title="<strong>Cell Capacitor</strong><br>Passive<p>Recharge Cells now immediately recharges 15 additional cells and grants 10% alacrity for Y seconds.</p>" style='background-image: url("/img/icons/powercore.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141059615775322554" data-level="51" data-html="true" title="<strong>Tenacious Defense</strong><br>Passive<p>Reduces the cooldown of Concussion Charge by 5 seconds and Tenacity by 30 seconds. Hold the Line duration is increased by 4 seconds.</p>" style='background-image: url("/img/icons/heavyarmors.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Explosive Dissemination</strong><br>Passive<p>Plasma Grenade deals 25% more damage and spreads your Incendiary Round burn and Serrated Bolt bleed effects to targets it hits if it hits a target with those effects.</p>" style="background-image: url('/img/icons/abl_tr_co_explosive_dessemination.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">47</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Serrated Bolt</strong><p>Fires special serrated bolts at the target that deal X weapon damage and cause the target to bleed for Y internal damage over Z seconds. This bleed marks its target for I seconds. Marked targets take 5% more damage from ranged weapon attacks.</p>" style='background-image: url("/img/icons/abl_tr_co_serrated_bolt.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">43</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="801273393709056" data-level="43" data-html="true" title="<strong>Diversion</strong><p>Reduces threat towards all current enemies, and for X seconds after use it increases melee, ranged, and area of effect defense chance by 35%, provides interrupt immunity, and grants 2 charges of Decoy. Each charge of Decoy intercepts and absorbs 1 incoming Force or tech attack.</p>" style='background-image: url("/img/icons/decoygunner.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3413304999411712" data-level="43" data-html="true" title="<strong>Supercharged Celerity</strong><p>Requires and converts 10 stacks of Supercharge to issue Supercharged Celerity to you and your Operation group members within 40 meters, increasing alacrity by 10%. Lasts X seconds. Those affected by Supercharged Celerity become Exhausted and cannot regain Supercharged Celerity for 5 minutes.</p>" style='background-image: url("/img/icons/uti_imp_rep_alacrity_raid_buff.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16140978521488364560" data-level="43" data-html="true" title="<strong>Overclock</strong><br>Passive<p>Reduces the cooldowns of Concussive Round and Tech Override by 15 seconds each. In addition, Tech Override grants a second charge, making your next two abilities with an activation time activate instantly.</p>" style='background-image: url("/img/icons/complexaccesscard.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Ionic Accelerator</strong><br>Passive<p>Charged Bolts, Full Auto, and Hail of Bolts finish the cooldown on High Impact Bolt and Mag Bolt and make the next High Impact Bolt or Mag Bolt deplete no energy cells. This effect cannot occur more than once every 7.0 seconds.</p>" style="background-image: url('/img/icons/terminate.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">39</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="4565533055778816" data-level="39" data-html="true" title="<strong>Impact Explosives</strong><br>Passive<p>Assault Plastique deals 50% more kinetic damage but no longer deals elemental damage, and Charged Bolts and Mag Bolt cannot detonate it early.</p>" style='background-image: url("/img/icons/abl_tr_co_preemptive_strike.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16140930448217901902" data-level="39" data-html="true" title="<strong>Slow Burn</strong><br>Passive<p>Periodic damage from Assault Plastique is 30% stronger and burns for 6 seconds longer.</p>" style='background-image: url("/img/icons/decoyarsenal.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141163228981005908" data-level="39" data-html="true" title="<strong>Heavy Shrapnel</strong><br>Passive<p>Assault Plastique can hit up to 8 additional enemies within 8 meters of the primary target for a quarter of the damage it deals to the primary target.</p>" style='background-image: url("/img/icons/mercom_heavy_shrapnel_rep.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">35</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Assault Plastique</strong><p>Throws a moldable plastic explosive that sticks to the target and detonates after several seconds, exploding for X kinetic damage. Standard and weak enemies enter a state of panic when the explosive attaches and are knocked down when it detonates.</p>" style='background-image: url("/img/icons/security.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Sweltering Heat</strong><br>Passive<p>Incendiary Round reduces the movement speed of the target by 30% while it burns them. Additionally, Incendiary Round makes the target Assailable for 45 seconds. Assailable targets take 7% more internal and elemental damage.</p>" style="background-image: url('/img/icons/creepingterror.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">27</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="3393964761677824" data-level="27" data-html="true" title="<strong>Charged Barrier</strong><br>Passive<p>Charged Bolts and Medical Probe build a Charged Barrier that reduces damage taken by 2% per stack for X. Stacks up to 3 times.</p>" style='background-image: url("/img/icons/portablecover.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="801363588022272" data-level="27" data-html="true" title="<strong>Sticky Grenade</strong><p>Throws a sticky grenade that will detonate after several seconds. Standard and weak enemies enter a state of panic when the grenade is active. The explosion deals X kinetic damage to up to 8 enemies when it detonates and slows their movement speed by 60% for Y. Standard and weak targets are knocked down by the blast.</p>" style='background-image: url("/img/icons/forcetrinket2.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="801359293054976" data-level="27" data-html="true" title="<strong>Suppression Droid</strong><p>Fires off a Suppression Droid to scan the area for X, revealing stealthed opponents and immobilizing them for 3 seconds. In addition, all enemies inside the field of the Suppression Droid have their accuracy reduced by 10% and are slowed for 30%. Operation bosses cannot have their accuracy reduced.</p>" style='background-image: url("/img/icons/probedroid.png")'></div>
+                                                                    </div>
+                                                                                                </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">23</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16140949290108256025" data-level="23" data-html="true" title="<strong>Hyper Cinders</strong><br>Passive<p>Periodic damage from Incendiary Round has a 50% chance to trigger Hyper Assault Rounds, regardless of the target's health percentage. This effect cannot occur more than once every 10 seconds.</p>" style='background-image: url("/img/icons/immolate.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141092798677384102" data-level="23" data-html="true" title="<strong>Eruptive Flames</strong><br>Passive<p>Periodic damage from Incendiary Round has a 60% chance to erupt, burning up to 4 additional targets within 5 meters of the primary target.</p>" style='background-image: url("/img/icons/mercom_eruptive_flames_rep.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability modification" data-id="16141102612899609714" data-level="23" data-html="true" title="<strong>Incendiary Ignition</strong><br>Passive<p>Targets affected by your Incendiary Round's periodic damage take 35% more damage from your Plasma Cell.</p>" style='background-image: url("/img/icons/burned.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Scorching Bolts</strong><br>Passive<p>High Impact Bolt and Mag Bolt ignore 35% of the target's armor and dealing damage with either ability will always trigger your Plasma Cell. In addition, if High Impact Bolt or Mag Bolt is used against a burning target, you regenerate 5 energy cells.</p>" style="background-image: url('/img/icons/shrapround.png')"></div>
+                        </div>
+                                            </div>
+                                                        <div class="combat-style-row">
+                        <div class="combat-style-level">15</div>
+                                                                                    <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Supercharged Cell</strong><p>Requires and converts 10 stacks of Supercharge to recharge 10 energy cells, increase periodic damage dealt by 10% for X, and cause the next successful ranged attack on a target affected by your Incendiary Round's burn to apply Supercharged Burn to the target, which deals Y elemental damage over Z.</p>" style='background-image: url("/img/icons/mercom_sg_io_rep.png")'></div>
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                    </div>
+                                                            <div class="combat-style-ability-slot">
+                                                                                                                    <div class="combat-style-ability" data-html="true" title="<strong>Incendiary Round</strong><p>Launches an incendiary projectile, setting the target ablaze for X elemental damage and an additional Y elemental damage over Z.</p>" style='background-image: url("/img/icons/fireBomb.png")'></div>
+                                                                    </div>
+                                                                                                    <div class="combat-style-ability-slot passive">
+                            <div class="combat-style-ability" data-html="true" title="<strong>Hyper Assault Rounds</strong><br>Passive<p>Dealing periodic damage to a target with less than 30% max health grants Hyper Assault Rounds, which reduces the energy cells depleted by your next Explosive Round by 10, increases the damage it deals by 75%, and causes it to generate two stacks of Supercharge. This effect cannot occur more than once every 12 seconds.</p>" style="background-image: url('/img/icons/shockround.png')"></div>
+                        </div>
+                                            </div>
+                            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+const mirrorAbilities = {"2027022700249088":"3391477975613440","3401291975884800":"3408202578264064","3408524700811264":"3170720951566336","3408039369506816":"3414069503590400","16141052760446362304":"16141092798677384102","16141065084490070894":"16141102612899609714","16141114460860801061":"16140949290108256025","2288745122365440":"801363588022272","3394793690365952":"3393964761677824","2025029835423744":"801359293054976","3387565260406784":"3393277566910464","16141071680483276363":"16140914660964874781","4505210240106496":"4565533055778816","16140960694020577696":"16141163228981005908","16141127086929348130":"16140930448217901902","3408219758133248":"3636763557888000","814192655335424":"801273393709056","3409808896032768":"3413304999411712","16141117922040283602":"16140978521488364560","3394707791020032":"3418278571540480","3394763625594880":"3413605647122432","3394840935006208":"3413631416926208","16140954542901130814":"16141100730837018641","16140901715470498905":"16141059615775322554","3394733560823808":"3393762898214912","4504669074227200":"4574350623637504","16140955058274725469":"16140985508127356327","16141047640997983200":"16140917926051047781","16141094162387010606":"16141135277960877165","3409284910022656":"3414060913655808","4085553280581632":"3985596506701824","3633465023004672":"3634860887375872","814214130171904":"958439131971584","3394750740692992":"3393784373051392","3390992644308992":"3393363466256384","16140964684946118646":"16141144556086323241","16141159329419491950":"16141092793448798490","3634474340319232":"3636724903182336","3170720951566336":"3408524700811264","3408202578264064":"3401291975884800","3391477975613440":"2027022700249088","3414069503590400":"3408039369506816","16140949290108256025":"16141114460860801061","16141092798677384102":"16141052760446362304","16141102612899609714":"16141065084490070894","3393964761677824":"3394793690365952","801363588022272":"2288745122365440","801359293054976":"2025029835423744","3393277566910464":"3387565260406784","16140914660964874781":"16141071680483276363","4565533055778816":"4505210240106496","16140930448217901902":"16141127086929348130","16141163228981005908":"16140960694020577696","801273393709056":"814192655335424","3636763557888000":"3408219758133248","3413304999411712":"3409808896032768","16140978521488364560":"16141117922040283602","3418278571540480":"3394707791020032","3413631416926208":"3394840935006208","3413605647122432":"3394763625594880","16141100730837018641":"16140954542901130814","16141059615775322554":"16140901715470498905","3393762898214912":"3394733560823808","4574350623637504":"4504669074227200","16140917926051047781":"16141047640997983200","16140985508127356327":"16140955058274725469","16141135277960877165":"16141094162387010606","3634860887375872":"3633465023004672","3985596506701824":"4085553280581632","3414060913655808":"3409284910022656","958439131971584":"814214130171904","3393784373051392":"3394750740692992","3393363466256384":"3390992644308992","16141092793448798490":"16141159329419491950","16141144556086323241":"16140964684946118646","3636724903182336":"3634474340319232"};
+</script>        <script src="https://code.jquery.com/jquery-2.2.4.min.js" integrity="sha256-BbhdlvQf/xTY9gja0Dq3HiwQF8LaCRTXxZKRutelT44=" crossorigin="anonymous"></script>
+        <script type="text/javascript" src="/js/swtor.js?v=1.65"></script>
+        <script type="text/javascript" src="/js/jquery.tablesorter.min.js"></script>
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js" integrity="sha384-0mSbJDEHialfmuBBQP6A4Qrprq5OVfW37PRR3j5ELqxss1yVqOtnepnHVP9aJ7xS" crossorigin="anonymous"></script>
+        <script src="//cdnjs.cloudflare.com/ajax/libs/x-editable/1.5.0/bootstrap3-editable/js/bootstrap-editable.min.js"></script>
+        <script async src="https://www.googletagmanager.com/gtag/js?id=UA-59749785-1"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+
+            gtag('config', 'UA-59749785-1');
+        </script>
+            </body>
+</html>

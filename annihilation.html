@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="saber.ico">
+    <title>SWTOR Build Planner - Annihilation / Watchman</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #00050D;
+            color: #96D6F1;
+            min-height: 100vh;
+            padding: 0;
+            display: flex;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            min-width: 280px;
+            background: linear-gradient(180deg, #0a1929 0%, #00050D 100%);
+            border-right: 2px solid #1a4a6a;
+            height: 100vh;
+            overflow-y: auto;
+            position: sticky;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            padding: 15px;
+            border-bottom: 2px solid #1a4a6a;
+            text-align: center;
+        }
+
+        .sidebar-title {
+            color: #00bfff;
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        /* Navigation */
+        .nav-section {
+            padding: 10px 15px;
+            border-bottom: 2px solid #1a4a6a;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid #1a4a6a;
+            border-radius: 6px;
+            cursor: pointer;
+            color: #6AB6D2;
+            font-size: 13px;
+            transition: all 0.2s;
+            text-decoration: none;
+            margin-bottom: 8px;
+            width: 100%;
+        }
+
+        .nav-btn:last-child {
+            margin-bottom: 0;
+        }
+
+        .nav-btn:hover {
+            background: rgba(0, 191, 255, 0.1);
+            border-color: #00bfff;
+        }
+
+        .nav-btn.active {
+            background: rgba(0, 191, 255, 0.2);
+            border-color: #00bfff;
+            color: #00bfff;
+        }
+
+        .nav-icon {
+            font-size: 18px;
+        }
+
+        /* Combat Style Selector */
+        .style-selector-section {
+            padding: 15px;
+            border-bottom: 2px solid #1a4a6a;
+        }
+
+        .section-title {
+            font-size: 11px;
+            color: #6AB6D2;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .style-select {
+            width: 100%;
+            padding: 10px 12px;
+            background: #0a1929;
+            border: 2px solid #1a4a6a;
+            border-radius: 5px;
+            color: #96D6F1;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .style-select:focus {
+            outline: none;
+            border-color: #00bfff;
+        }
+
+        /* Build Summary */
+        .build-summary-section {
+            padding: 15px;
+            border-bottom: 2px solid #1a4a6a;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .selected-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .selected-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 10px;
+            background: rgba(0, 191, 255, 0.1);
+            border: 1px solid #1a4a6a;
+            border-radius: 4px;
+            font-size: 11px;
+        }
+
+        .selected-item.secondary {
+            background: rgba(255, 152, 0, 0.1);
+            border-color: #ff9800;
+        }
+
+        .selected-item.secondary .selected-item-level {
+            color: #ff9800;
+        }
+
+        .selected-item-name {
+            color: #96D6F1;
+        }
+
+        .selected-item-level {
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        .no-selection {
+            text-align: center;
+            padding: 20px;
+            color: #4a8aa8;
+            font-size: 12px;
+        }
+
+        /* Action Buttons */
+        .action-section {
+            padding: 15px;
+            border-bottom: 2px solid #1a4a6a;
+        }
+
+        .action-btn {
+            width: 100%;
+            padding: 12px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.2s;
+            margin-bottom: 8px;
+        }
+
+        .action-btn:last-child {
+            margin-bottom: 0;
+        }
+
+        .action-btn.primary {
+            background: linear-gradient(180deg, #1a5a8a 0%, #0a2a4a 100%);
+            border: 2px solid #00bfff;
+            color: #00bfff;
+        }
+
+        .action-btn.primary:hover {
+            background: linear-gradient(180deg, #2a6a9a 0%, #1a3a5a 100%);
+            box-shadow: 0 0 10px rgba(0, 191, 255, 0.4);
+        }
+
+        .action-btn.danger {
+            background: linear-gradient(180deg, #5a1a1a 0%, #2a0a0a 100%);
+            border: 2px solid #e74c3c;
+            color: #e74c3c;
+        }
+
+        .action-btn.danger:hover {
+            background: linear-gradient(180deg, #6a2a2a 0%, #3a1a1a 100%);
+            box-shadow: 0 0 10px rgba(231, 76, 60, 0.4);
+        }
+
+        /* Footer */
+        .site-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(180deg, #0a1929 0%, #00050D 100%);
+            border-top: 1px solid #1a4a6a;
+            padding: 6px 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            z-index: 100;
+        }
+
+        .footer-credit {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-credit-label {
+            font-size: 9px;
+            color: #4a8aa8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-logo {
+            width: 40px;
+            height: auto;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+
+        .footer-logo:hover {
+            opacity: 1;
+        }
+
+        .footer-discord {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            background: rgba(88, 101, 242, 0.2);
+            border: 1px solid #5865F2;
+            border-radius: 4px;
+            text-decoration: none;
+            color: #96D6F1;
+            font-size: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .footer-discord:hover {
+            background: rgba(88, 101, 242, 0.4);
+        }
+
+        .footer-discord-icon {
+            width: 14px;
+            height: 14px;
+        }
+
+        /* Footer */
+        .site-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(180deg, #0a1929 0%, #00050D 100%);
+            border-top: 1px solid #1a4a6a;
+            padding: 6px 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            z-index: 100;
+        }
+
+        .footer-credit {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-credit-label {
+            font-size: 9px;
+            color: #4a8aa8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-logo {
+            width: 40px;
+            height: auto;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+
+        .footer-logo:hover {
+            opacity: 1;
+        }
+
+        .footer-discord {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            background: rgba(88, 101, 242, 0.2);
+            border: 1px solid #5865F2;
+            border-radius: 4px;
+            text-decoration: none;
+            color: #96D6F1;
+            font-size: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .footer-discord:hover {
+            background: rgba(88, 101, 242, 0.4);
+        }
+
+        .footer-discord-icon {
+            width: 14px;
+            height: 14px;
+        }
+
+        /* Old Creator Credit - hidden */
+        .creator-credit {
+            display: none;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 20px 20px 50px 20px;
+            overflow-y: auto;
+            height: 100vh;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            color: #00bfff;
+            font-size: 24px;
+            font-weight: normal;
+            margin-bottom: 5px;
+        }
+
+        .page-subtitle {
+            color: #6AB6D2;
+            font-size: 14px;
+        }
+
+        /* Build Container */
+        .build-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        /* Combat Style Panel */
+        .combat-style {
+            background: linear-gradient(180deg, #0a1929 0%, #00050D 100%);
+            border: 2px solid #1a4a6a;
+            border-radius: 8px;
+            padding: 15px;
+            min-width: 380px;
+            max-width: 450px;
+        }
+
+        .combat-style.imperial {
+            border-left: 4px solid #e74c3c;
+        }
+
+        .combat-style.republic {
+            border-left: 4px solid #3498db;
+        }
+
+        .combat-style-header {
+            text-align: center;
+            font-size: 16px;
+            font-weight: bold;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+
+        .imperial .combat-style-header {
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.3), rgba(74, 0, 0, 0.5));
+            color: #ff6b6b;
+            border: 1px solid #8b0000;
+        }
+
+        .republic .combat-style-header {
+            background: linear-gradient(135deg, rgba(0, 0, 139, 0.3), rgba(0, 0, 74, 0.5));
+            color: #6bb5ff;
+            border: 1px solid #00008b;
+        }
+
+        .combat-style-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            padding: 8px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid #0a2a3a;
+            border-radius: 6px;
+        }
+
+        .combat-style-level {
+            width: 35px;
+            font-weight: bold;
+            font-size: 14px;
+            color: #ffd700;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .ability-slots {
+            display: flex;
+            gap: 8px;
+            width: 168px;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-left: 20px;
+        }
+
+        .ability-slot {
+            width: 46px;
+            height: 46px;
+            border: 2px solid #00bfff;
+            border-radius: 5px;
+            background: rgba(10, 25, 41, 0.8);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .ability-slot:hover {
+            border-color: #00ffff;
+            transform: scale(1.1);
+            z-index: 10;
+            box-shadow: 0 0 10px rgba(0, 191, 255, 0.4);
+        }
+
+        .ability-slot.empty {
+            border-color: transparent;
+            background: transparent;
+            cursor: default;
+        }
+
+        .ability-slot.empty:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        .ability-slot.passive {
+            border-color: #ffd700;
+            cursor: default;
+        }
+
+        .ability-slot.passive:hover {
+            transform: none;
+            border-color: #ffd700;
+            box-shadow: 0 0 8px rgba(255, 215, 0, 0.3);
+        }
+
+        .ability-slot.selected {
+            border-color: #4caf50;
+            box-shadow: 0 0 15px rgba(76, 175, 80, 0.6);
+        }
+
+        .ability-slot.secondary {
+            border-color: #ff9800;
+            box-shadow: 0 0 15px rgba(255, 152, 0, 0.6);
+        }
+
+        .ability-slot.selected.secondary {
+            border-color: #4caf50;
+            box-shadow: 0 0 15px rgba(76, 175, 80, 0.6), inset 0 0 8px rgba(255, 152, 0, 0.8);
+        }
+
+        .ability-slot.mirror-highlight {
+            border-color: #9c27b0;
+            box-shadow: 0 0 15px rgba(156, 39, 176, 0.6);
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 15px rgba(156, 39, 176, 0.6); }
+            50% { box-shadow: 0 0 25px rgba(156, 39, 176, 0.9); }
+        }
+
+        .ability-slot.dimmed {
+            opacity: 0.3;
+            filter: grayscale(80%);
+        }
+
+        .ability-slot.dimmed:hover {
+            opacity: 0.5;
+            filter: grayscale(50%);
+        }
+
+        .passive-column {
+            margin-left: auto;
+            padding-left: 15px;
+            border-left: 1px solid #1a4a6a;
+            flex-shrink: 0;
+        }
+
+        /* Placeholder text for abilities */
+        .ability-slot::after {
+            content: attr(data-abbr);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 8px;
+            color: #6AB6D2;
+            text-align: center;
+            width: 100%;
+            padding: 2px;
+        }
+
+        .ability-slot[style*="background-image"]::after {
+            content: none;
+        }
+
+        /* Tooltip */
+        .tooltip {
+            position: fixed;
+            background: linear-gradient(180deg, #0a1929 0%, #00050D 100%);
+            border: 2px solid #00bfff;
+            border-radius: 8px;
+            padding: 15px;
+            max-width: 350px;
+            z-index: 1000;
+            pointer-events: none;
+            display: none;
+        }
+
+        .tooltip h3 {
+            color: #00bfff;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .tooltip .type {
+            color: #ffd700;
+            font-size: 11px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .tooltip p {
+            font-size: 12px;
+            line-height: 1.5;
+            color: #96D6F1;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 900px) {
+            .sidebar {
+                position: fixed;
+                left: -300px;
+                top: 0;
+                height: 100vh;
+                z-index: 1000;
+                transition: left 0.3s ease;
+            }
+
+            .sidebar.open {
+                left: 0;
+            }
+
+            .main-content {
+                padding: 60px 10px 50px 10px;
+            }
+
+            .build-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .combat-style {
+                min-width: 100%;
+                max-width: 100%;
+            }
+
+            .ability-slots {
+                padding-left: 40px;
+            }
+
+            .ability-slot {
+                width: 40px;
+                height: 40px;
+            }
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            position: fixed;
+            top: 8px;
+            left: 8px;
+            z-index: 1001;
+            background: linear-gradient(180deg, #0a1929 0%, #00050D 100%);
+            border: 1px solid #1a4a6a;
+            border-radius: 5px;
+            padding: 8px 12px;
+            cursor: pointer;
+            color: #6AB6D2;
+            font-size: 18px;
+        }
+
+        .mobile-menu-btn:hover {
+            border-color: #00bfff;
+            color: #00bfff;
+        }
+
+        @media (max-width: 900px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 999;
+        }
+
+        .sidebar-overlay.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile Menu Button -->
+    <button class="mobile-menu-btn" onclick="toggleSidebar()">&#9776;</button>
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-title">Build Planner</div>
+        </div>
+
+        <div class="nav-section">
+            <a href="index.html" class="nav-btn">
+                <span class="nav-icon">&#9876;</span>
+                <span>Augment Calculator</span>
+            </a>
+            <a href="characters.html" class="nav-btn">
+                <span class="nav-icon">&#128101;</span>
+                <span>Characters</span>
+            </a>
+            <a href="build-planner.html" class="nav-btn active">
+                <span class="nav-icon">&#128203;</span>
+                <span>Build Planner</span>
+            </a>
+        </div>
+
+        <div class="style-selector-section">
+            <div class="section-title">Combat Style</div>
+            <select class="style-select" id="combat-style-select" onchange="changeCombatStyle(this.value)">
+                <option value="advanced-prototype">Advanced Prototype / Tactics</option>
+                <option value="annihilation" selected>Annihilation / Watchman</option>
+                <option value="arsenal">Arsenal / Gunnery</option>
+                <option value="bodyguard">Bodyguard / Combat Medic</option>
+                <option value="carnage">Carnage / Combat</option>
+                <option value="concealment">Concealment / Scrapper</option>
+                <option value="corruption">Corruption / Seer</option>
+            </select>
+        </div>
+
+        <div class="build-summary-section">
+            <div class="section-title">Selected Abilities</div>
+            <div class="selected-list" id="selected-abilities">
+                <div class="no-selection">No abilities selected</div>
+            </div>
+        </div>
+
+        <div class="action-section">
+            <button class="action-btn primary" id="copy-link-btn">
+                Copy Build Link
+            </button>
+            <button class="action-btn danger" id="reset-btn">
+                Reset Build
+            </button>
+        </div>
+
+        <div class="creator-credit">
+            <div class="creator-credit-label">Created by</div>
+            <img src="the_mentor_logo.png" alt="The Mentor" class="creator-logo">
+            <a href="https://discord.gg/UQ4EzPFVDa" target="_blank" class="discord-link">
+                <img src="discord.png" alt="Discord" class="discord-icon">
+                Join Discord
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="page-header">
+            <h1>Combat Style Build Planner</h1>
+            <p class="page-subtitle">Select abilities to create your build - mirror abilities are highlighted</p>
+        </div>
+
+        <div class="build-container">
+            <!-- Imperial Side - Annihilation -->
+            <div class="combat-style imperial" id="imperial-side">
+                <div class="combat-style-header">ANNIHILATION</div>
+
+                <!-- Level 78 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">78</div>
+                    <div class="ability-slots"></div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Devious Wounds"
+                            data-type="Passive"
+                            data-desc="Annihilate increases the bleed damage you deal by 5% for 15 seconds after use."
+                            data-abbr="DW"
+                            style="background-image: url('img/icons/mara_pass_devious_wounds.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 73 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">73</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="3974171893694464"
+                            data-level="73"
+                            data-name="Thirst for Rage"
+                            data-type="Passive"
+                            data-desc="Bloodthirst generates 12 rage when activated, and you heal for 1% of your maximum health whenever you activate an ability that consumes rage."
+                            data-abbr="TfR"
+                            style="background-image: url('img/icons/mara_uti_thirst_for_rage.png')"></div>
+                        <div class="ability-slot"
+                            data-id="3423690230333440"
+                            data-level="73"
+                            data-name="Interceptor"
+                            data-type="Passive"
+                            data-desc="Force Charge, Force Rend, Devastating Blast, and Obliterate snare the target, reducing its movement speed by 50% for 6 seconds."
+                            data-abbr="INT"
+                            style="background-image: url('img/icons/lowslash_old.png')"></div>
+                        <div class="ability-slot"
+                            data-id="16141117877425285924"
+                            data-level="73"
+                            data-name="Brazen"
+                            data-type="Passive"
+                            data-desc="Increases your damage reduction by 2%, and you build 2 Fury when attacked. This Fury building effect cannot occur more than once every 1.5 seconds."
+                            data-abbr="BRZ"
+                            style="background-image: url('img/icons/sitwilekrenegade.png')"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Swift Demise"
+                            data-type="Passive"
+                            data-desc="Juyo Form now stacks up to 6 times and Annihilate now stacks up to 4 times in total and build two stacks at a time. In addition, Vicious Throw deals 10% more damage."
+                            data-abbr="SD"
+                            style="background-image: url('img/icons/abl_sw_ma_swift_demise.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 68 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">68</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="807754499358720"
+                            data-level="68"
+                            data-name="Force Choke"
+                            data-type="Active"
+                            data-desc="Chokes the target, stunning it for 4 seconds and generating moderate threat. Deals kinetic damage and builds 3 rage over the duration. This ability can be channeled while moving."
+                            data-abbr="FC"
+                            style="background-image: url('img/icons/choke.png')"></div>
+                        <div class="ability-slot"
+                            data-id="3602532668538880"
+                            data-level="68"
+                            data-name="Mad Dash"
+                            data-type="Active"
+                            data-desc="Madly dash forward 20 meters, dealing weapon damage to enemies in your path and increasing your defense chance by 100% while dashing. Can be used while immobilized and purges movement-impairing effects when activated."
+                            data-abbr="MD"
+                            style="background-image: url('img/icons/jugg_mara_mad_dash.png')"></div>
+                        <div class="ability-slot"
+                            data-id="2517052698918912"
+                            data-level="68"
+                            data-name="Undying Rage"
+                            data-type="Active"
+                            data-desc="Reduces the damage you take by 99% for 4 seconds."
+                            data-abbr="UR"
+                            style="background-image: url('img/icons/shadowcloak.png')"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Blood Guard"
+                            data-type="Passive"
+                            data-desc="Dealing bleed damage to a target increases your damage reduction by 5% for 3 seconds."
+                            data-abbr="BG"
+                            style="background-image: url('img/icons/abl_sw_ma_BloodGuard.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 64 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">64</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="4502448576135168"
+                            data-level="64"
+                            data-name="Cloak of Retribution"
+                            data-type="Passive"
+                            data-desc="Each use of Assault and Battering Assault reduces the active cooldown of Cloak of Pain by 3 seconds. While Cloak of Pain is active, it generates 1 rage whenever you are attacked. This effect cannot occur more than once every 2 seconds."
+                            data-abbr="CoR"
+                            style="background-image: url('img/icons/standoff.png')"></div>
+                        <div class="ability-slot"
+                            data-id="16141060457060463126"
+                            data-level="64"
+                            data-name="Path Carver"
+                            data-type="Passive"
+                            data-desc="Sweeping Slash deals 15% more damage."
+                            data-abbr="PC"
+                            style="background-image: url('img/icons/abl_sw_ju_path_carver.png')"></div>
+                        <div class="ability-slot"
+                            data-id="16141145086521156085"
+                            data-level="64"
+                            data-name="Blood Ward"
+                            data-type="Passive"
+                            data-desc="Activating Saber Ward grants immunity to stun, sleep, lift, and incapacitating effects for 6 seconds, and getting attacked while Saber Ward is active heals you for 3% of your maximum health. This healing effect cannot occur more than once every second."
+                            data-abbr="BW"
+                            style="background-image: url('img/icons/mara_uti_unflinching_determination.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 60 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">60</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot empty"></div>
+                        <div class="ability-slot passive"
+                            data-name="Deadly Saber"
+                            data-type="Active"
+                            data-desc="Charges your lightsabers with deadly energy for 15 seconds, causing your next 3 successful melee attacks to make the target bleed for internal damage over 6 seconds. This effect cannot be applied more than once per second and stacks up to 3 times."
+                            data-abbr="DS"
+                            style="background-image: url('img/icons/vengefulstrike.png')"></div>
+                        <div class="ability-slot empty"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Pulverize"
+                            data-type="Passive"
+                            data-desc="Your bleed effects have a 30% chance to grant Pulverize, which increases the damage of your next Dual Saber Throw by 100% and resets its cooldown. This effect can only occur once every 18 seconds."
+                            data-abbr="PUL"
+                            style="background-image: url('img/icons/jumpingstrike.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 51 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">51</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="3566124230770688"
+                            data-level="51"
+                            data-name="Inexorable"
+                            data-type="Passive"
+                            data-desc="You generate 4 rage when stunned, immobilized, put to sleep, or knocked around. Additionally, the cooldown of Unleash is reduced by 30 seconds."
+                            data-abbr="INX"
+                            style="background-image: url('img/icons/chargedgauntlets.png')"></div>
+                        <div class="ability-slot"
+                            data-id="4630202378354688"
+                            data-level="51"
+                            data-name="Steel Self"
+                            data-type="Passive"
+                            data-desc="Increases internal and elemental damage reduction by 3%. In addition, Activating Bloodthirst, Cloak of Pain, or Predation reduces the damage you take from area effects by 30% for 10 seconds."
+                            data-abbr="SS"
+                            style="background-image: url('img/icons/cc_defensive.png')"></div>
+                        <div class="ability-slot"
+                            data-id="16141065591453807333"
+                            data-level="51"
+                            data-name="Interloper"
+                            data-type="Passive"
+                            data-desc="Force Charge gets an additional charge and builds 2 Fury when activating."
+                            data-abbr="ILP"
+                            style="background-image: url('img/icons/abl_sw_ma_interloper.png')"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Bloodlust"
+                            data-type="Passive"
+                            data-desc="Your direct damage attacks that hit a bleeding target build 1 rage. This effect cannot occur more than once every 3 seconds. In addition, Annihilate makes its target assailable for 45 seconds. Assailable targets take 7% more elemental and internal damage."
+                            data-abbr="BL"
+                            style="background-image: url('img/icons/regenerate.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 47 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">47</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot empty"></div>
+                        <div class="ability-slot passive"
+                            data-name="Annihilate"
+                            data-type="Active"
+                            data-desc="Strikes the target with both lightsabers for weapon damage. Each use of this ability grants Annihilator for 15 seconds, lowering the cooldown of your next Annihilate by 1.5 seconds. Stacks up to 3 times. Requires two lightsabers."
+                            data-abbr="ANH"
+                            style="background-image: url('img/icons/execute.png')"></div>
+                        <div class="ability-slot empty"></div>
+                    </div>
+                </div>
+
+                <!-- Level 43 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">43</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="4267054303543296"
+                            data-level="43"
+                            data-name="Furious Power"
+                            data-type="Active"
+                            data-desc="Consumes all ability charges of Furious Power and applies that many Furious Power stacks to you for 15 seconds. Each stack increases your next direct single target melee attack by 25% and is consumed whenever you deal damage with these attacks. Recharges 1 ability charge every 15 seconds to a maximum of 4 charges."
+                            data-abbr="FP"
+                            style="background-image: url('img/icons/Raging_Face_6_0.png')"></div>
+                        <div class="ability-slot"
+                            data-id="4498316817596416"
+                            data-level="43"
+                            data-name="Bleeding Center"
+                            data-type="Passive"
+                            data-desc="Activating Berserk immediately builds 4 Rage and critically hitting with periodic bleed damage builds 2 Fury, even during Berserk. This effect cannot occur more than once every 2 seconds."
+                            data-abbr="BC"
+                            style="background-image: url('img/icons/warknight_burning_center_7_0_imp.png')"></div>
+                        <div class="ability-slot"
+                            data-id="4498329702498304"
+                            data-level="43"
+                            data-name="Blood Fury"
+                            data-type="Passive"
+                            data-desc="All melee damage attacks deal additional bleed damage while Berserk is active. This damage does not consume a charge of Berserk and cannot occur more than once per second."
+                            data-abbr="BF"
+                            style="background-image: url('img/icons/warknight_burning_zen_7_0_imp.png')"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Juyo Mastery"
+                            data-type="Passive"
+                            data-desc="Your bleed effects deal 1% more damage and are 2% more likely to critically hit per stack of Juyo Form."
+                            data-abbr="JM"
+                            style="background-image: url('img/icons/abl_tr_co_forced_march.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 39 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">39</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="4498407011909632"
+                            data-level="39"
+                            data-name="Blood Wave"
+                            data-type="Passive"
+                            data-desc="Dealing damage with Rupture sends a wave out from your primary target, causing any of your bleeds on nearby targets deal damage."
+                            data-abbr="BWv"
+                            style="background-image: url('img/icons/upgrade_addAOE.png')"></div>
+                        <div class="ability-slot"
+                            data-id="4498411306876928"
+                            data-level="39"
+                            data-name="Force Fracture"
+                            data-type="Active"
+                            data-desc="Lashes out at target with the power of the force, dealing energy weapon damage and an additional internal damage for each of your periodic bleed effects on the target. Replaces Rupture."
+                            data-abbr="FF"
+                            style="background-image: url('img/icons/warknight_force_lash_7_0_imp.png')"></div>
+                        <div class="ability-slot"
+                            data-id="4498398421975040"
+                            data-level="39"
+                            data-name="Rupturing Rage"
+                            data-type="Passive"
+                            data-desc="Rupture applies trauma and refunds its rage when used while Berserk is active. Trauma reduces the healing received by 20%."
+                            data-abbr="RR"
+                            style="background-image: url('img/icons/upgrade_debuff.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 35 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">35</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot empty"></div>
+                        <div class="ability-slot passive"
+                            data-name="Rupture"
+                            data-type="Active"
+                            data-desc="Stabs the target for weapon damage and causes it to bleed for internal damage over 6 seconds. Requires two lightsabers."
+                            data-abbr="RUP"
+                            style="background-image: url('img/icons/rupture.png')"></div>
+                        <div class="ability-slot empty"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Hemorrhage"
+                            data-type="Passive"
+                            data-desc="Your bleed effects have a 20% chance to build 1 rage when dealing damage. This effect cannot occur more than once every second. Your Rupture, Deadly Saber, and Force Rend bleeds heal you for 15% of the damage they deal."
+                            data-abbr="HEM"
+                            style="background-image: url('img/icons/disable.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 27 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">27</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="4498359767269376"
+                            data-level="27"
+                            data-name="Snaring Slash"
+                            data-type="Passive"
+                            data-desc="Vicious Slash, Massacre and Ravage slow targets they hit by 50% for 10 seconds."
+                            data-abbr="SnS"
+                            style="background-image: url('img/icons/jediKnight.png')"></div>
+                        <div class="ability-slot"
+                            data-id="4490164969668608"
+                            data-level="27"
+                            data-name="Overwhelming Slashes"
+                            data-type="Passive"
+                            data-desc="Ravage immobilizes the target for 3 seconds and generates 1 rage."
+                            data-abbr="OS"
+                            style="background-image: url('img/icons/sw_jk_blade_barrage.png')"></div>
+                        <div class="ability-slot"
+                            data-id="2516812180750336"
+                            data-level="27"
+                            data-name="Predation"
+                            data-type="Active"
+                            data-desc="Applies Predation to you and your Operation group members within 40 meters, increasing movement speed by 80%, melee and ranged defense by 10%, and purges movement-imparing effects. Lasts 10 seconds."
+                            data-abbr="PRD"
+                            style="background-image: url('img/icons/rampage.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 23 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">23</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="4498441371648000"
+                            data-level="23"
+                            data-name="Juyo Rend"
+                            data-type="Passive"
+                            data-desc="Force Rend immediately maxes out your Juyo stacks and generates 10 Fury."
+                            data-abbr="JR"
+                            style="background-image: url('img/icons/upgrade_cooldown.png')"></div>
+                        <div class="ability-slot"
+                            data-id="4498389832040448"
+                            data-level="23"
+                            data-name="Draining Center"
+                            data-type="Passive"
+                            data-desc="Force Rend deals three times its initial damage whenever it consumes a stack of Berserk and heals you for 35% of the damage that it deals."
+                            data-abbr="DC"
+                            style="background-image: url('img/icons/upgrade_damageDirect_force.png')"></div>
+                        <div class="ability-slot"
+                            data-id="4498437076680704"
+                            data-level="23"
+                            data-name="Critical Bleeds"
+                            data-type="Passive"
+                            data-desc="While Force Rend is on a target, the critical chance of all your bleed attacks on that target is increased by 10%."
+                            data-abbr="CB"
+                            style="background-image: url('img/icons/upgrade_critChance.png')"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Hemorrhaging Smash"
+                            data-type="Passive"
+                            data-desc="Reduces the cooldown of Smash by 9 seconds and the rage it consumes by 1. In addition, Smash deals 30% more damage and spreads your Rupture and Force Rend bleeds to targets it hits, if it hits a target already affected by those bleeds."
+                            data-abbr="HS"
+                            style="background-image: url('img/icons/abl_sw_ma_hemorrhaging_smash.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 15 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">15</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot passive"
+                            data-name="Berserk"
+                            data-type="Active"
+                            data-desc="Requires and converts 30 stacks of Fury to go Berserk, increasing the critical chance of your bleed attacks by 100% and causing the bleed damage you deal to heal your group members within 10m for 0.75% of max health. Lasts for 6 charges."
+                            data-abbr="BRK"
+                            style="background-image: url('img/icons/berserk.png')"></div>
+                        <div class="ability-slot empty"></div>
+                        <div class="ability-slot passive"
+                            data-name="Force Rend"
+                            data-type="Active"
+                            data-desc="Summons dark Force power to build 4 rage and rend the target, causing it to bleed for internal damage over 12 seconds."
+                            data-abbr="FR"
+                            style="background-image: url('img/icons/abl_sw_ma_force_gash.png')"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Juyo Form"
+                            data-type="Passive"
+                            data-desc="Utilize an aggressive lightsaber form, causing your melee attacks to increase all damage dealt by 1% for 15 seconds. Stacks up to 5 times. This effect cannot occur more than once every second. Replaces Shii-Cho Form."
+                            data-abbr="JF"
+                            style="background-image: url('img/icons/juyo.png')"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Republic Side - Watchman -->
+            <div class="combat-style republic" id="republic-side">
+                <div class="combat-style-header">WATCHMAN</div>
+
+                <!-- Level 78 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">78</div>
+                    <div class="ability-slots"></div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Smoldering Burns"
+                            data-type="Passive"
+                            data-desc="Merciless Slash increases the burn damage you deal by 5% for 15 seconds after use."
+                            data-abbr="SB"
+                            style="background-image: url('img/icons/sent_pass_smoldering_burns.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 73 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">73</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="3976280722636800"
+                            data-level="73"
+                            data-name="Inspired Focus"
+                            data-type="Passive"
+                            data-desc="Inspiration generates 12 focus when activated, and you heal for 1% of your maximum health whenever you activate an ability that consumes focus."
+                            data-abbr="IF"
+                            style="background-image: url('img/icons/sent_uti_inspired_focus.png')"></div>
+                        <div class="ability-slot"
+                            data-id="3516783646474240"
+                            data-level="73"
+                            data-name="Incisor"
+                            data-type="Passive"
+                            data-desc="Force Leap, Force Melt, Clashing Blast, and Zealous Leap snare the target, reducing its movement speed by 50% for 6 seconds."
+                            data-abbr="INC"
+                            style="background-image: url('img/icons/legslash.png')"></div>
+                        <div class="ability-slot"
+                            data-id="16141148963471104932"
+                            data-level="73"
+                            data-name="Stoic"
+                            data-type="Passive"
+                            data-desc="Increases your damage reduction by 2%, and you build 2 Centering when attacked. This Centering building effect cannot occur more than once every 1.5 seconds."
+                            data-abbr="STC"
+                            style="background-image: url('img/icons/sitwilekrenegade.png')"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Accelerating Victory"
+                            data-type="Passive"
+                            data-desc="Juyo Form now stacks up to 6 times and Merciless Slash now stacks up to 4 times and builds two stacks at a time. In addition, Dispatch deals 10% more damage."
+                            data-abbr="AV"
+                            style="background-image: url('img/icons/abl_jk_se_accelerating_victory.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 68 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">68</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="2528571801206784"
+                            data-level="68"
+                            data-name="Guarded by the Force"
+                            data-type="Active"
+                            data-desc="Reduces the damage you take by 99% for 4 seconds."
+                            data-abbr="GbtF"
+                            style="background-image: url('img/icons/absorbtionfield.png')"></div>
+                        <div class="ability-slot"
+                            data-id="1261925816074240"
+                            data-level="68"
+                            data-name="Force Stasis"
+                            data-type="Active"
+                            data-desc="Subdues the target, stunning it for 4 seconds. Deals kinetic damage and builds 3 focus over the duration. This ability can be channeled while moving."
+                            data-abbr="FS"
+                            style="background-image: url('img/icons/carbonized.png')"></div>
+                        <div class="ability-slot"
+                            data-id="3618351033090048"
+                            data-level="68"
+                            data-name="Blade Blitz"
+                            data-type="Active"
+                            data-desc="Quickly rush forward 20 meters, dealing weapon damage to enemies in your path and increasing your defense chance by 100% while blitzing. Can be used while immobilized and purges movement-impairing effects when activated."
+                            data-abbr="BB"
+                            style="background-image: url('img/icons/guard_sent_blade_blitz.png')"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Blazing Ward"
+                            data-type="Passive"
+                            data-desc="Dealing burn damage to a target increases your damage reduction by 5% for 3 seconds."
+                            data-abbr="BlW"
+                            style="background-image: url('img/icons/abl_jk_se_BlazingWard.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 64 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">64</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="4475085339492352"
+                            data-level="64"
+                            data-name="Adjudicator"
+                            data-type="Passive"
+                            data-desc="Each use of Strike and Zealous Strike reduces the active cooldown of Rebuke by 3 seconds. While Rebuke is active, it generates 1 focus whenever you are attacked. This effect cannot occur more than once every 2 seconds."
+                            data-abbr="ADJ"
+                            style="background-image: url('img/icons/standoff.png')"></div>
+                        <div class="ability-slot"
+                            data-id="16140938504010909416"
+                            data-level="64"
+                            data-name="Trailblazer"
+                            data-type="Passive"
+                            data-desc="Cyclone Slash deals 15% more damage."
+                            data-abbr="TB"
+                            style="background-image: url('img/icons/abl_jk_gu_trailblazer.png')"></div>
+                        <div class="ability-slot"
+                            data-id="16140994428830489100"
+                            data-level="64"
+                            data-name="Zealous Ward"
+                            data-type="Passive"
+                            data-desc="Activating Saber Ward grants immunity to stun, sleep, lift, and incapacitating effects for 6 seconds, and getting attacked while Saber Ward is active heals you for 3% of your maximum health. This healing effect cannot occur more than once every second."
+                            data-abbr="ZW"
+                            style="background-image: url('img/icons/sent_uti_unwavering_resolve.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 60 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">60</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot empty"></div>
+                        <div class="ability-slot passive"
+                            data-name="Overload Saber"
+                            data-type="Active"
+                            data-desc="Charges your lightsabers with deadly energy for 15 seconds, causing your next 3 successful melee attacks to make the target burn for elemental damage over 6 seconds. This effect cannot be applied more than once per second and stacks up to 3 times."
+                            data-abbr="OLS"
+                            style="background-image: url('img/icons/vengefulstrike.png')"></div>
+                        <div class="ability-slot empty"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Mind Sear"
+                            data-type="Passive"
+                            data-desc="Your burning effects have a 30% chance to grant Mind Sear which increases the damage of your next Twin Saber Throw by 100% and resets its cooldown. This effect can only occur once every 18 seconds."
+                            data-abbr="MS"
+                            style="background-image: url('img/icons/mentaltorment.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 51 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">51</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="3566128525737984"
+                            data-level="51"
+                            data-name="Adamant"
+                            data-type="Passive"
+                            data-desc="You generate 4 focus when stunned, immobilized, put to sleep, or knocked around. Additionally, the cooldown of Resolute is reduced by 30 seconds."
+                            data-abbr="ADM"
+                            style="background-image: url('img/icons/force_crush.png')"></div>
+                        <div class="ability-slot"
+                            data-id="4630219558223872"
+                            data-level="51"
+                            data-name="Steel Self"
+                            data-type="Passive"
+                            data-desc="Increases internal and elemental damage reduction by 3%. In addition, Activating Inspiration, Rebuke, or Transcendence reduces the damage you take from area effects by 30% for 10 seconds."
+                            data-abbr="SS"
+                            style="background-image: url('img/icons/cc_defensive.png')"></div>
+                        <div class="ability-slot"
+                            data-id="16141076493035042237"
+                            data-level="51"
+                            data-name="Intercessor"
+                            data-type="Passive"
+                            data-desc="Force Leap gets an additional charge and builds 2 Centering when activated."
+                            data-abbr="ICS"
+                            style="background-image: url('img/icons/abl_jk_se_intercessor.png')"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Burning Focus"
+                            data-type="Passive"
+                            data-desc="Your direct damage attacks that hit a burning target build 1 focus. This effect cannot occur more than once every 3 seconds. In addition, Merciless Slash makes its target assailable for 45 seconds. Assailable targets take 7% more elemental and internal damage."
+                            data-abbr="BFc"
+                            style="background-image: url('img/icons/abl_jk_se_BurningFocus.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 47 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">47</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot empty"></div>
+                        <div class="ability-slot passive"
+                            data-name="Merciless Slash"
+                            data-type="Active"
+                            data-desc="Strikes the target with both lightsabers for weapon damage. Each use of this ability grants Merciless for 15 seconds, lowering the cooldown of your next Merciless Slash by 1.5 seconds. Stacks up to 3 times. Requires two lightsabers."
+                            data-abbr="MeS"
+                            style="background-image: url('img/icons/cannonball.png')"></div>
+                        <div class="ability-slot empty"></div>
+                    </div>
+                </div>
+
+                <!-- Level 43 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">43</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="4328931897376768"
+                            data-level="43"
+                            data-name="Force Clarity"
+                            data-type="Active"
+                            data-desc="Consumes all ability charges of Force Clarity and applies that many Force Clarity stacks to you for 15 seconds. Each stack increases your next direct single target melee attack by 25% and is consumed whenever you deal damage with these attacks. Recharges 1 ability charge every 15 seconds to a maximum of 4 charges."
+                            data-abbr="FCl"
+                            style="background-image: url('img/icons/Determined_Face_6_0.png')"></div>
+                        <div class="ability-slot"
+                            data-id="4470064522723328"
+                            data-level="43"
+                            data-name="Burning Center"
+                            data-type="Passive"
+                            data-desc="Activating Zen immediately builds 4 Focus and critically hitting with periodic burn damage builds 2 Centering, even during Zen. This effect cannot occur more than once every 2 seconds."
+                            data-abbr="BuC"
+                            style="background-image: url('img/icons/warknight_burning_center_7_0_rep.png')"></div>
+                        <div class="ability-slot"
+                            data-id="4470068817690624"
+                            data-level="43"
+                            data-name="Burning Zen"
+                            data-type="Passive"
+                            data-desc="All melee damage attacks deal additional burn damage while Zen is active. This damage does not consume a charge of Zen and cannot occur more than once per second."
+                            data-abbr="BZ"
+                            style="background-image: url('img/icons/warknight_burning_zen_7_0_rep.png')"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Juyo Mastery"
+                            data-type="Passive"
+                            data-desc="Your burn effects deal 1% more damage and are 2% more likely to critically hit per stack of Juyo Form."
+                            data-abbr="JM"
+                            style="background-image: url('img/icons/shrapround.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 39 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">39</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="4469811119652864"
+                            data-level="39"
+                            data-name="Force Fracture"
+                            data-type="Active"
+                            data-desc="Lashes out at target with the power of the force, dealing energy damage and an additional elemental damage for each of your periodic burn effects on the target. Replaces Cauterize."
+                            data-abbr="FF"
+                            style="background-image: url('img/icons/warknight_force_lash_7_0_rep.png')"></div>
+                        <div class="ability-slot"
+                            data-id="4469819709587456"
+                            data-level="39"
+                            data-name="Flaming Wave"
+                            data-type="Passive"
+                            data-desc="Dealing damage with Cauterize sends a wave out from your primary target, causing any of your burns on nearby targets to deal damage."
+                            data-abbr="FW"
+                            style="background-image: url('img/icons/upgrade_addAOE.png')"></div>
+                        <div class="ability-slot"
+                            data-id="4469815414620160"
+                            data-level="39"
+                            data-name="Cauterizing Focus"
+                            data-type="Passive"
+                            data-desc="Cauterize applies trauma and refunds its focus when used while Zen is active. Trauma reduces the healing received by 20%."
+                            data-abbr="CF"
+                            style="background-image: url('img/icons/upgrade_debuff.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 35 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">35</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot empty"></div>
+                        <div class="ability-slot passive"
+                            data-name="Cauterize"
+                            data-type="Active"
+                            data-desc="Strikes the target for weapon damage and causes it to burn for elemental damage over 6 seconds. Requires two lightsabers."
+                            data-abbr="CTZ"
+                            style="background-image: url('img/icons/vicioussaber.png')"></div>
+                        <div class="ability-slot empty"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Plasma Blades"
+                            data-type="Passive"
+                            data-desc="Your burn effects have a 20% chance to build 1 focus when dealing damage. This effect cannot occur more than once every second. Your Cauterize, Overload Saber, and Force Melt burns heal you for 15% of the damage they deal."
+                            data-abbr="PB"
+                            style="background-image: url('img/icons/blazingsabers.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 27 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">27</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="4472860546433024"
+                            data-level="27"
+                            data-name="Snaring Slash"
+                            data-type="Passive"
+                            data-desc="Slash, Blade Rush and Blade Barrage slow targets they hit by 50% for 10 seconds."
+                            data-abbr="SnS"
+                            style="background-image: url('img/icons/jediKnight.png')"></div>
+                        <div class="ability-slot"
+                            data-id="4489739767906304"
+                            data-level="27"
+                            data-name="Debilitating Slashes"
+                            data-type="Passive"
+                            data-desc="Blade Barrage immobilizes the target for 3 seconds and generates 1 focus."
+                            data-abbr="DS"
+                            style="background-image: url('img/icons/immobilized.png')"></div>
+                        <div class="ability-slot"
+                            data-id="2528567506239488"
+                            data-level="27"
+                            data-name="Transcendence"
+                            data-type="Active"
+                            data-desc="Applies Transcendence to you and your group members within 40 meters, increasing movement speed by 80%, melee and ranged defense by 10%, and purges movement-imparing effects. Lasts 10 seconds."
+                            data-abbr="TRS"
+                            style="background-image: url('img/icons/promulgator.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 23 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">23</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot"
+                            data-id="4469802529718272"
+                            data-level="23"
+                            data-name="Critical Melt"
+                            data-type="Passive"
+                            data-desc="While Force Melt is on a target, the critical chance of all your burn attacks on that target is increased by 10%."
+                            data-abbr="CM"
+                            style="background-image: url('img/icons/upgrade_critChance.png')"></div>
+                        <div class="ability-slot"
+                            data-id="4469798234750976"
+                            data-level="23"
+                            data-name="Juyo Melt"
+                            data-type="Passive"
+                            data-desc="Force Melt immediately maxes out your Juyo stacks and generates 10 Centering."
+                            data-abbr="JMt"
+                            style="background-image: url('img/icons/upgrade_cooldown.png')"></div>
+                        <div class="ability-slot"
+                            data-id="4469712335405056"
+                            data-level="23"
+                            data-name="Melting Center"
+                            data-type="Passive"
+                            data-desc="Force Melt deals three times its initial damage whenever it consumes a stack of Zen and heals you for 35% of the damage that it deals."
+                            data-abbr="MC"
+                            style="background-image: url('img/icons/upgrade_damageDirect_force.png')"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Burning Sweep"
+                            data-type="Passive"
+                            data-desc="Reduces the cooldown of Force Sweep by 9 seconds and the focus it consumes by 1. In addition, Force Sweep deals 30% more damage and spreads your Cauterize and Force Melt burns to targets it hits, if it hits a target already affected by those burns."
+                            data-abbr="BS"
+                            style="background-image: url('img/icons/abl_jk_se_burning_sweep.png')"></div>
+                    </div>
+                </div>
+
+                <!-- Level 15 -->
+                <div class="combat-style-row">
+                    <div class="combat-style-level">15</div>
+                    <div class="ability-slots">
+                        <div class="ability-slot passive"
+                            data-name="Zen"
+                            data-type="Active"
+                            data-desc="Requires and converts 30 stacks of Centering to enter a Zen state, increasing the critical chance of your burn attacks by 100% and causing the burn damage you deal to heal your group members within 10m for 0.75% of max health. Lasts for 6 charges."
+                            data-abbr="ZEN"
+                            style="background-image: url('img/icons/jkmiralukansurvivor.png')"></div>
+                        <div class="ability-slot empty"></div>
+                        <div class="ability-slot passive"
+                            data-name="Force Melt"
+                            data-type="Active"
+                            data-desc="Calls on the power of the Force to build 4 focus and melt the target, causing it to burn for elemental damage over 12 seconds."
+                            data-abbr="FM"
+                            style="background-image: url('img/icons/abl_jk_se_force_melt.png')"></div>
+                    </div>
+                    <div class="passive-column">
+                        <div class="ability-slot passive"
+                            data-name="Juyo Form"
+                            data-type="Passive"
+                            data-desc="Utilize an offensive lightsaber form, causing your melee attacks to increase all damage dealt by 1% for 15 seconds. Stacks up to 5 times. This effect cannot occur more than once every second. Replaces Shii-Cho Form."
+                            data-abbr="JF"
+                            style="background-image: url('img/icons/juyo.png')"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tooltip" id="tooltip"></div>
+
+    <script>
+        // Mirror abilities mapping (Imperial ID -> Republic ID)
+        const mirrorAbilities = {
+            // Level 73
+            "3974171893694464": "3976280722636800",  // Thirst for Rage <-> Inspired Focus
+            "3423690230333440": "3516783646474240",  // Interceptor <-> Incisor
+            "16141117877425285924": "16141148963471104932",  // Brazen <-> Stoic
+            // Level 68
+            "807754499358720": "1261925816074240",   // Force Choke <-> Force Stasis
+            "3602532668538880": "3618351033090048",  // Mad Dash <-> Blade Blitz
+            "2517052698918912": "2528571801206784",  // Undying Rage <-> Guarded by the Force
+            // Level 64
+            "4502448576135168": "4475085339492352",  // Cloak of Retribution <-> Adjudicator
+            "16141060457060463126": "16140938504010909416",  // Path Carver <-> Trailblazer
+            "16141145086521156085": "16140994428830489100",  // Blood Ward <-> Zealous Ward
+            // Level 51
+            "3566124230770688": "3566128525737984",  // Inexorable <-> Adamant
+            "4630202378354688": "4630219558223872",  // Steel Self <-> Steel Self
+            "16141065591453807333": "16141076493035042237",  // Interloper <-> Intercessor
+            // Level 43
+            "4267054303543296": "4328931897376768",  // Furious Power <-> Force Clarity
+            "4498316817596416": "4470064522723328",  // Bleeding Center <-> Burning Center
+            "4498329702498304": "4470068817690624",  // Blood Fury <-> Burning Zen
+            // Level 39
+            "4498407011909632": "4469819709587456",  // Blood Wave <-> Flaming Wave
+            "4498411306876928": "4469811119652864",  // Force Fracture <-> Force Fracture
+            "4498398421975040": "4469815414620160",  // Rupturing Rage <-> Cauterizing Focus
+            // Level 27
+            "4498359767269376": "4472860546433024",  // Snaring Slash <-> Snaring Slash
+            "4490164969668608": "4489739767906304",  // Overwhelming Slashes <-> Debilitating Slashes
+            "2516812180750336": "2528567506239488",  // Predation <-> Transcendence
+            // Level 23
+            "4498441371648000": "4469798234750976",  // Juyo Rend <-> Juyo Melt
+            "4498389832040448": "4469712335405056",  // Draining Center <-> Melting Center
+            "4498437076680704": "4469802529718272"   // Critical Bleeds <-> Critical Melt
+        };
+
+        // Create reverse mapping
+        Object.keys(mirrorAbilities).forEach(key => {
+            mirrorAbilities[mirrorAbilities[key]] = key;
+        });
+
+        let selectedAbilities = {};
+        let secondaryAbilities = {};
+        const selectedAbilitiesContainer = document.getElementById('selected-abilities');
+        const tooltip = document.getElementById('tooltip');
+
+        function init() {
+            setupEventListeners();
+            loadFromURL();
+        }
+
+        function toggleSidebar() {
+            document.querySelector('.sidebar').classList.toggle('open');
+            document.querySelector('.sidebar-overlay').classList.toggle('active');
+        }
+
+        function changeCombatStyle(style) {
+            if (style !== 'annihilation') {
+                window.location.href = style + '.html';
+            }
+        }
+
+        function setupEventListeners() {
+            document.addEventListener('click', (e) => {
+                const slot = e.target.closest('.ability-slot');
+                if (!slot || slot.classList.contains('passive') || slot.classList.contains('empty')) return;
+
+                const id = slot.dataset.id;
+                const level = slot.dataset.level;
+                const name = slot.dataset.name;
+
+                if (selectedAbilities[id]) {
+                    delete selectedAbilities[id];
+                    slot.classList.remove('selected');
+
+                    if (mirrorAbilities[id]) {
+                        const mirrorSlot = document.querySelector(`[data-id="${mirrorAbilities[id]}"]`);
+                        if (mirrorSlot) {
+                            mirrorSlot.classList.remove('selected');
+                            delete selectedAbilities[mirrorAbilities[id]];
+                        }
+                    }
+                } else {
+                    const side = slot.closest('.combat-style');
+                    const sameLevel = side.querySelectorAll(`[data-level="${level}"]`);
+                    sameLevel.forEach(s => {
+                        if (s.dataset.id && selectedAbilities[s.dataset.id]) {
+                            delete selectedAbilities[s.dataset.id];
+                            s.classList.remove('selected');
+
+                            if (mirrorAbilities[s.dataset.id]) {
+                                const mirrorSlot = document.querySelector(`[data-id="${mirrorAbilities[s.dataset.id]}"]`);
+                                if (mirrorSlot) {
+                                    mirrorSlot.classList.remove('selected');
+                                    delete selectedAbilities[mirrorAbilities[s.dataset.id]];
+                                }
+                            }
+                        }
+                    });
+
+                    selectedAbilities[id] = { name, level };
+                    slot.classList.add('selected');
+
+                    if (mirrorAbilities[id]) {
+                        const mirrorSlot = document.querySelector(`[data-id="${mirrorAbilities[id]}"]`);
+                        if (mirrorSlot) {
+                            mirrorSlot.classList.add('selected');
+                            selectedAbilities[mirrorAbilities[id]] = {
+                                name: mirrorSlot.dataset.name,
+                                level: mirrorSlot.dataset.level
+                            };
+                        }
+                    }
+                }
+
+                updateSelectedDisplay();
+            });
+
+            // Right-click for secondary selection
+            document.addEventListener('contextmenu', (e) => {
+                const slot = e.target.closest('.ability-slot');
+                if (!slot || slot.classList.contains('passive') || slot.classList.contains('empty')) return;
+
+                e.preventDefault();
+
+                const id = slot.dataset.id;
+                const level = slot.dataset.level;
+                const name = slot.dataset.name;
+
+                if (secondaryAbilities[id]) {
+                    delete secondaryAbilities[id];
+                    slot.classList.remove('secondary');
+
+                    if (mirrorAbilities[id]) {
+                        const mirrorSlot = document.querySelector(`[data-id="${mirrorAbilities[id]}"]`);
+                        if (mirrorSlot) {
+                            mirrorSlot.classList.remove('secondary');
+                            delete secondaryAbilities[mirrorAbilities[id]];
+                        }
+                    }
+                } else {
+                    secondaryAbilities[id] = { name, level };
+                    slot.classList.add('secondary');
+
+                    if (mirrorAbilities[id]) {
+                        const mirrorSlot = document.querySelector(`[data-id="${mirrorAbilities[id]}"]`);
+                        if (mirrorSlot) {
+                            mirrorSlot.classList.add('secondary');
+                            secondaryAbilities[mirrorAbilities[id]] = {
+                                name: mirrorSlot.dataset.name,
+                                level: mirrorSlot.dataset.level
+                            };
+                        }
+                    }
+                }
+
+                updateSelectedDisplay();
+            });
+
+            document.addEventListener('mouseover', (e) => {
+                const slot = e.target.closest('.ability-slot');
+                if (!slot || slot.classList.contains('empty')) return;
+
+                showTooltip(slot, e);
+
+                const id = slot.dataset.id;
+                if (id && mirrorAbilities[id]) {
+                    const mirrorSlot = document.querySelector(`[data-id="${mirrorAbilities[id]}"]`);
+                    if (mirrorSlot) {
+                        mirrorSlot.classList.add('mirror-highlight');
+                    }
+                }
+            });
+
+            document.addEventListener('mouseout', (e) => {
+                const slot = e.target.closest('.ability-slot');
+                if (!slot) return;
+
+                hideTooltip();
+                document.querySelectorAll('.mirror-highlight').forEach(el => {
+                    el.classList.remove('mirror-highlight');
+                });
+            });
+
+            document.addEventListener('mousemove', (e) => {
+                if (tooltip.style.display === 'block') {
+                    positionTooltip(e);
+                }
+            });
+
+            document.getElementById('reset-btn').addEventListener('click', () => {
+                selectedAbilities = {};
+                secondaryAbilities = {};
+                document.querySelectorAll('.ability-slot.selected').forEach(el => {
+                    el.classList.remove('selected');
+                });
+                document.querySelectorAll('.ability-slot.secondary').forEach(el => {
+                    el.classList.remove('secondary');
+                });
+                updateSelectedDisplay();
+                updateURL();
+            });
+
+            document.getElementById('copy-link-btn').addEventListener('click', () => {
+                const primaryIds = Object.keys(selectedAbilities).filter(id => {
+                    return document.querySelector(`#imperial-side [data-id="${id}"]`);
+                });
+                const secondaryIds = Object.keys(secondaryAbilities).filter(id => {
+                    return document.querySelector(`#imperial-side [data-id="${id}"]`);
+                });
+
+                let url = `${window.location.origin}${window.location.pathname}`;
+                const params = [];
+                if (primaryIds.length > 0) params.push(`build=${encodeURIComponent(primaryIds.join(','))}`);
+                if (secondaryIds.length > 0) params.push(`secondary=${encodeURIComponent(secondaryIds.join(','))}`);
+                if (params.length > 0) url += '?' + params.join('&');
+
+                navigator.clipboard.writeText(url).then(() => {
+                    alert('Build link copied to clipboard!');
+                });
+            });
+        }
+
+        function showTooltip(slot, e) {
+            const name = slot.dataset.name;
+            const type = slot.dataset.type;
+            const desc = slot.dataset.desc;
+
+            if (!name) return;
+
+            tooltip.innerHTML = `
+                <h3>${name}</h3>
+                <div class="type">${type || ''}</div>
+                <p>${desc || ''}</p>
+            `;
+            tooltip.style.display = 'block';
+            positionTooltip(e);
+        }
+
+        function positionTooltip(e) {
+            const tooltipRect = tooltip.getBoundingClientRect();
+            const padding = 15;
+
+            let x = e.clientX + padding;
+            let y = e.clientY + padding;
+
+            if (x + tooltipRect.width > window.innerWidth) {
+                x = e.clientX - tooltipRect.width - padding;
+            }
+
+            if (y + tooltipRect.height > window.innerHeight) {
+                y = e.clientY - tooltipRect.height - padding;
+            }
+
+            if (x < 0) x = padding;
+            if (y < 0) y = padding;
+
+            tooltip.style.left = x + 'px';
+            tooltip.style.top = y + 'px';
+        }
+
+        function hideTooltip() {
+            tooltip.style.display = 'none';
+        }
+
+        function updateDimmedAbilities() {
+            // Get all unique levels
+            const levels = new Set();
+            document.querySelectorAll('.ability-slot[data-level]').forEach(slot => {
+                if (!slot.classList.contains('passive') && !slot.classList.contains('empty')) {
+                    levels.add(slot.dataset.level);
+                }
+            });
+
+            levels.forEach(level => {
+                const slotsAtLevel = document.querySelectorAll(`.ability-slot[data-level="${level}"]:not(.passive):not(.empty)`);
+                const hasSelectionAtLevel = Array.from(slotsAtLevel).some(slot =>
+                    slot.classList.contains('selected') || slot.classList.contains('secondary')
+                );
+
+                slotsAtLevel.forEach(slot => {
+                    const isSelected = slot.classList.contains('selected') || slot.classList.contains('secondary');
+                    if (hasSelectionAtLevel && !isSelected) {
+                        slot.classList.add('dimmed');
+                    } else {
+                        slot.classList.remove('dimmed');
+                    }
+                });
+            });
+        }
+
+        function updateSelectedDisplay() {
+            const primaryAbilities = new Map();
+            const secondaryAbilitiesMap = new Map();
+
+            Object.entries(selectedAbilities).forEach(([id, data]) => {
+                const isImperial = document.querySelector(`#imperial-side [data-id="${id}"]`);
+                if (isImperial) {
+                    primaryAbilities.set(data.level + '-' + data.name, { ...data, isSecondary: false });
+                }
+            });
+
+            Object.entries(secondaryAbilities).forEach(([id, data]) => {
+                const isImperial = document.querySelector(`#imperial-side [data-id="${id}"]`);
+                if (isImperial) {
+                    const key = data.level + '-' + data.name;
+                    if (!primaryAbilities.has(key)) {
+                        secondaryAbilitiesMap.set(key, { ...data, isSecondary: true });
+                    }
+                }
+            });
+
+            const allAbilities = [...primaryAbilities.values(), ...secondaryAbilitiesMap.values()];
+
+            if (allAbilities.length === 0) {
+                selectedAbilitiesContainer.innerHTML = '<div class="no-selection">No abilities selected</div>';
+            } else {
+                const sorted = allAbilities.sort((a, b) => parseInt(b.level) - parseInt(a.level));
+                selectedAbilitiesContainer.innerHTML = sorted.map(data => `
+                    <div class="selected-item ${data.isSecondary ? 'secondary' : ''}">
+                        <span class="selected-item-name">${data.name}</span>
+                        <span class="selected-item-level">Lv ${data.level}</span>
+                    </div>
+                `).join('');
+            }
+
+            updateURL();
+            updateDimmedAbilities();
+        }
+
+        function updateURL() {
+            const primaryIds = Object.keys(selectedAbilities).filter(id => {
+                return document.querySelector(`#imperial-side [data-id="${id}"]`);
+            });
+            const secondaryIds = Object.keys(secondaryAbilities).filter(id => {
+                return document.querySelector(`#imperial-side [data-id="${id}"]`);
+            });
+
+            const params = [];
+            if (primaryIds.length > 0) params.push(`build=${encodeURIComponent(primaryIds.join(','))}`);
+            if (secondaryIds.length > 0) params.push(`secondary=${encodeURIComponent(secondaryIds.join(','))}`);
+
+            if (params.length > 0) {
+                const newUrl = `${window.location.pathname}?${params.join('&')}`;
+                window.history.replaceState({}, '', newUrl);
+            } else {
+                window.history.replaceState({}, '', window.location.pathname);
+            }
+        }
+
+        function loadFromURL() {
+            const params = new URLSearchParams(window.location.search);
+            const build = params.get('build');
+            const secondary = params.get('secondary');
+
+            if (build) {
+                const ids = build.split(',');
+                ids.forEach(id => {
+                    const slot = document.querySelector(`[data-id="${id}"]`);
+                    if (slot) {
+                        slot.classList.add('selected');
+                        selectedAbilities[id] = {
+                            name: slot.dataset.name,
+                            level: slot.dataset.level
+                        };
+
+                        if (mirrorAbilities[id]) {
+                            const mirrorSlot = document.querySelector(`[data-id="${mirrorAbilities[id]}"]`);
+                            if (mirrorSlot) {
+                                mirrorSlot.classList.add('selected');
+                                selectedAbilities[mirrorAbilities[id]] = {
+                                    name: mirrorSlot.dataset.name,
+                                    level: mirrorSlot.dataset.level
+                                };
+                            }
+                        }
+                    }
+                });
+            }
+
+            if (secondary) {
+                const ids = secondary.split(',');
+                ids.forEach(id => {
+                    const slot = document.querySelector(`[data-id="${id}"]`);
+                    if (slot) {
+                        slot.classList.add('secondary');
+                        secondaryAbilities[id] = {
+                            name: slot.dataset.name,
+                            level: slot.dataset.level
+                        };
+
+                        if (mirrorAbilities[id]) {
+                            const mirrorSlot = document.querySelector(`[data-id="${mirrorAbilities[id]}"]`);
+                            if (mirrorSlot) {
+                                mirrorSlot.classList.add('secondary');
+                                secondaryAbilities[mirrorAbilities[id]] = {
+                                    name: mirrorSlot.dataset.name,
+                                    level: mirrorSlot.dataset.level
+                                };
+                            }
+                        }
+                    }
+                });
+            }
+
+            updateSelectedDisplay();
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+
+    <footer class="site-footer">
+        <div class="footer-credit">
+            <span class="footer-credit-label">Created by</span>
+            <img src="the_mentor_logo.png" alt="The Mentor" class="footer-logo">
+        </div>
+        <a href="https://discord.gg/UQ4EzPFVDa" target="_blank" class="footer-discord">
+            <img src="discord.png" alt="Discord" class="footer-discord-icon">
+            Join Discord
+        </a>
+    </footer>
+</body>
+</html>
